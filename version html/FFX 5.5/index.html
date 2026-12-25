@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head><script data-sitesaver-shim="true" data-sitesaver-prefix="../../" src="../../offline-shim.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AURA FFX Download</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #030b16;
+            --theme-rgb: 0, 229, 255;
+            --glass-bg: rgba(10, 25, 47, 0.7);
+            --glass-border: rgba(var(--theme-rgb), 0.2);
+            --accent-cyan: #00e5ff;
+            --text-main: #f0f6fc;
+            --text-dim: #8b949e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(var(--theme-rgb), 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(var(--theme-rgb), 0.1) 0%, transparent 60%);
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, rgba(var(--theme-rgb), 0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(var(--theme-rgb), 0.05);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .dl-card {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dl-card:last-child { margin-bottom: 0; }
+
+        .dl-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(var(--theme-rgb), 0.15), transparent);
+            transform: skewX(-25deg);
+            transition: all 0.6s ease;
+        }
+
+        .dl-card:hover, .dl-card:active {
+            border-color: rgba(var(--theme-rgb), 0.5);
+            background: rgba(var(--theme-rgb), 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+        
+        .dl-card:hover::before { left: 200%; }
+
+        .dl-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dl-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(var(--theme-rgb), 0.8), rgba(var(--theme-rgb), 0.2));
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            border: 1px solid rgba(var(--theme-rgb), 0.5);
+            box-shadow: 0 0 15px rgba(var(--theme-rgb), 0.3);
+        }
+
+        .dl-text h3 {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .dl-text p {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            font-family: monospace;
+        }
+
+        .dl-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent-cyan);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .dl-card:hover .dl-btn {
+            background: var(--accent-cyan);
+            color: #fff;
+            box-shadow: 0 0 15px var(--accent-cyan);
+            border-color: transparent;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>AURA FFX</h1>
+        <p>SECURE FILE DOWNLOADS</p>
+    </div>
+
+    <div class="glass-panel">
+        
+        <!-- File 1: index.html -->
+        <a href="https://www.dropbox.com/scl/fi/xa5lp75sm0hpcs6ij5hze/index.html?rlkey=xqq83h31uiacnzgcykq6dypl7&amp;st=7epeijv2&amp;dl=1" class="dl-card">
+            <div class="dl-info">
+                <div class="dl-icon">📄</div>
+                <div class="dl-text">
+                    <h3>index.html</h3>
+                    <p>Web Interface</p>
+                </div>
+            </div>
+            <div class="dl-btn">⬇</div>
+        </a>
+
+        <!-- File 2: package.json -->
+        <a href="https://www.dropbox.com/scl/fi/pfsmgvwux0e6fwhpr7uux/package.json?rlkey=mtw8kf6iogs52zc64skskaq2c&amp;st=0b0q9i99&amp;dl=1" class="dl-card">
+            <div class="dl-info">
+                <div class="dl-icon">📦</div>
+                <div class="dl-text">
+                    <h3>package.json</h3>
+                    <p>Dependencies</p>
+                </div>
+            </div>
+            <div class="dl-btn">⬇</div>
+        </a>
+
+        <!-- File 3: server.js -->
+        <a href="https://www.dropbox.com/scl/fi/omryy872jm6haz6lfgm4n/server.js?rlkey=smhhhidl3xydinyegbmcru0du&amp;st=ij5wmtin&amp;dl=1" class="dl-card">
+            <div class="dl-info">
+                <div class="dl-icon">⚙️</div>
+                <div class="dl-text">
+                    <h3>server.js</h3>
+                    <p>Core Backend</p>
+                </div>
+            </div>
+            <div class="dl-btn">⬇</div>
+        </a>
+
+    </div>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2f22d53621574b0f9fa72e49d8caf091&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"></script>
+
+
+</body></html>

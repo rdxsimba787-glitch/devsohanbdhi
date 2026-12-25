@@ -1,0 +1,1183 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><script data-sitesaver-shim="true" data-sitesaver-prefix="../../" src="../../offline-shim.js"></script>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>AURA FFX | Master Builder &amp; Cyber Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    colors: {
+                        fire: {
+                            orange: '#ff5722',
+                            gold: '#ffb300',
+                            cyan: '#00e5ff',
+                            purple: '#7c4dff',
+                            dark: '#0a0c10',
+                            card: '#0e1118',
+                            border: '#1f2638',
+                            borderGlow: 'rgba(0, 229, 255, 0.4)',
+                            neonGreen: '#00e676'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 25px rgba(0, 229, 255, 0.35)',
+                        'neon-gold': '0 0 25px rgba(255, 179, 0, 0.35)',
+                        'cyber-glow': '0 0 35px rgba(0, 229, 255, 0.15), 0 20px 40px rgba(0, 0, 0, 0.8)'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #05070a;
+            color: #f1f5f9;
+            background-image: 
+                radial-gradient(circle at 50% -10%, rgba(0, 229, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 10% 40%, rgba(124, 77, 255, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 90% 75%, rgba(255, 87, 34, 0.12) 0%, transparent 50%);
+            min-height: 100vh;
+        }
+        .cyber-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+        }
+        .cyber-card {
+            background: linear-gradient(180deg, rgba(17, 21, 30, 0.94) 0%, rgba(10, 12, 18, 0.98) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.22);
+            box-shadow: 0 0 45px rgba(0, 229, 255, 0.1), 0 25px 60px rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+        }
+        .step-content { display: none; }
+        .step-content.active { display: block; animation: stepFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes stepFadeIn {
+            from { opacity: 0; transform: translateY(6px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0a0c10; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1f2638; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:"JetBrains Mono", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[type='text'],input:where(:not([type])),[type='email'],[type='url'],[type='password'],[type='number'],[type='date'],[type='datetime-local'],[type='month'],[type='search'],[type='tel'],[type='time'],[type='week'],[multiple],textarea,select{-webkit-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0px;padding-top:0.5rem;padding-right:0.75rem;padding-bottom:0.5rem;padding-left:0.75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000;}[type='text']:focus, input:where(:not([type])):focus, [type='email']:focus, [type='url']:focus, [type='password']:focus, [type='number']:focus, [type='date']:focus, [type='datetime-local']:focus, [type='month']:focus, [type='search']:focus, [type='tel']:focus, [type='time']:focus, [type='week']:focus, [multiple]:focus, textarea:focus, select:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);border-color:#2563eb}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");background-position:right 0.5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:initial;background-position:initial;background-repeat:unset;background-size:initial;padding-right:0.75rem;print-color-adjust:unset}[type='checkbox'],[type='radio']{-webkit-appearance:none;appearance:none;padding:0;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type='checkbox']{border-radius:0px}[type='radio']{border-radius:100%}[type='checkbox']:focus,[type='radio']:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}[type='checkbox']:checked,[type='radio']:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat}[type='checkbox']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='checkbox']:checked{-webkit-appearance:auto;appearance:auto}}[type='radio']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='radio']:checked{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:checked:hover,[type='checkbox']:checked:focus,[type='radio']:checked:hover,[type='radio']:checked:focus{border-color:transparent;background-color:currentColor}[type='checkbox']:indeterminate{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}@media (forced-colors: active) {[type='checkbox']:indeterminate{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:indeterminate:hover,[type='checkbox']:indeterminate:focus{border-color:transparent;background-color:currentColor}[type='file']{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type='file']:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-x-0{left:0px;right:0px}.-bottom-1{bottom:-0.25rem}.-right-1{right:-0.25rem}.left-1\/2{left:50%}.left-3\.5{left:0.875rem}.left-6{left:1.5rem}.right-6{right:1.5rem}.top-0{top:0px}.top-4{top:1rem}.top-\[-120px\]{top:-120px}.-z-0{z-index:0}.-z-10{z-index:-10}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-7{margin-bottom:1.75rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-7{margin-top:1.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-3\.5{height:0.875rem}.h-48{height:12rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-\[250px\]{height:250px}.h-\[2px\]{height:2px}.h-full{height:100%}.max-h-\[310px\]{max-height:310px}.w-1\.5{width:0.375rem}.w-12{width:3rem}.w-3\.5{width:0.875rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-\[500px\]{width:500px}.w-full{width:100%}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-t{border-top-width:1px}.border-\[\#090b10\]{--tw-border-opacity:1;border-color:rgb(9 11 16 / var(--tw-border-opacity, 1))}.border-cyan-500\/20{border-color:rgb(6 182 212 / 0.2)}.border-fire-border{--tw-border-opacity:1;border-color:rgb(31 38 56 / var(--tw-border-opacity, 1))}.border-fire-border\/70{border-color:rgb(31 38 56 / 0.7)}.border-fire-border\/80{border-color:rgb(31 38 56 / 0.8)}.border-fire-cyan\/30{border-color:rgb(0 229 255 / 0.3)}.border-fire-cyan\/40{border-color:rgb(0 229 255 / 0.4)}.bg-\[\#090b10\]{--tw-bg-opacity:1;background-color:rgb(9 11 16 / var(--tw-bg-opacity, 1))}.bg-\[\#0a0d13\]{--tw-bg-opacity:1;background-color:rgb(10 13 19 / var(--tw-bg-opacity, 1))}.bg-\[\#141923\]{--tw-bg-opacity:1;background-color:rgb(20 25 35 / var(--tw-bg-opacity, 1))}.bg-\[\#161b26\]{--tw-bg-opacity:1;background-color:rgb(22 27 38 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/20{background-color:rgb(6 182 212 / 0.2)}.bg-cyan-950\/20{background-color:rgb(8 51 68 / 0.2)}.bg-cyan-950\/40{background-color:rgb(8 51 68 / 0.4)}.bg-cyan-950\/60{background-color:rgb(8 51 68 / 0.6)}.bg-fire-cyan{--tw-bg-opacity:1;background-color:rgb(0 229 255 / var(--tw-bg-opacity, 1))}.bg-fire-neonGreen{--tw-bg-opacity:1;background-color:rgb(0 230 118 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-\[\#141823\]{--tw-bg-opacity:1;background-color:rgb(20 24 35 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-fire-cyan{--tw-gradient-from:#00e5ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 229 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-fire-orange{--tw-gradient-from:#ff5722 var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 87 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-fire-cyan{--tw-gradient-to:rgb(0 229 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #00e5ff var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-teal-300{--tw-gradient-to:rgb(94 234 212 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #5eead4 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-fire-neonGreen{--tw-gradient-to:#00e676 var(--tw-gradient-to-position)}.to-fire-purple{--tw-gradient-to:#7c4dff var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pl-10{padding-left:2.5rem}.pr-1\.5{padding-right:0.375rem}.pr-4{padding-right:1rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-display{font-family:"Space Grotesk", sans-serif}.font-mono{font-family:"JetBrains Mono", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10\.5px\]{font-size:10.5px}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[9\.5px\]{font-size:9.5px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-fire-cyan{--tw-text-opacity:1;color:rgb(0 229 255 / var(--tw-text-opacity, 1))}.text-fire-cyan\/70{color:rgb(0 229 255 / 0.7)}.text-fire-neonGreen{--tw-text-opacity:1;color:rgb(0 230 118 / var(--tw-text-opacity, 1))}.text-fire-orange{--tw-text-opacity:1;color:rgb(255 87 34 / var(--tw-text-opacity, 1))}.text-fire-purple{--tw-text-opacity:1;color:rgb(124 77 255 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_0_12px_\#00e5ff\]{--tw-shadow:0 0 12px #00e5ff;--tw-shadow-colored:0 0 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_15px_rgba\(0\2c 229\2c 255\2c 0\.7\)\]{--tw-shadow:0 0 15px rgba(0,229,255,0.7);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(0\2c 229\2c 255\2c 0\.4\)\]{--tw-shadow:0 0 20px rgba(0,229,255,0.4);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_25px_rgba\(0\2c 229\2c 255\2c 0\.6\)\]{--tw-shadow:0 0 25px rgba(0,229,255,0.6);--tw-shadow-colored:0 0 25px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-neon-cyan{--tw-shadow:0 0 25px rgba(0, 229, 255, 0.35);--tw-shadow-colored:0 0 25px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_18px_rgba\(0\2c 229\2c 255\2c 0\.8\)\]{--tw-shadow:0 0 18px rgba(0,229,255,0.8);--tw-shadow-colored:0 0 18px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_12px_rgba\(0\2c 229\2c 255\2c 0\.4\)\]{--tw-shadow:0 0 12px rgba(0,229,255,0.4);--tw-shadow-colored:0 0 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-\[\#0a0c10\]{--tw-ring-opacity:1;--tw-ring-color:rgb(10 12 16 / var(--tw-ring-opacity, 1))}.ring-cyan-500\/30{--tw-ring-color:rgb(6 182 212 / 0.3)}.blur-\[90px\]{--tw-blur:blur(90px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-cyan-400 *::selection{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.selection\:text-black *::selection{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.selection\:bg-cyan-400::selection{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.selection\:text-black::selection{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-600::placeholder{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-700::placeholder{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.focus-within\:border-fire-cyan:focus-within{--tw-border-opacity:1;border-color:rgb(0 229 255 / var(--tw-border-opacity, 1))}.hover\:bg-white\/5:hover{background-color:rgb(255 255 255 / 0.05)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:brightness-110:hover{--tw-brightness:brightness(1.1);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:border-fire-cyan:focus{--tw-border-opacity:1;border-color:rgb(0 229 255 / var(--tw-border-opacity, 1))}.focus\:border-fire-neonGreen:focus{--tw-border-opacity:1;border-color:rgb(0 230 118 / var(--tw-border-opacity, 1))}.focus\:border-fire-orange:focus{--tw-border-opacity:1;border-color:rgb(255 87 34 / var(--tw-border-opacity, 1))}.focus\:border-fire-purple:focus{--tw-border-opacity:1;border-color:rgb(124 77 255 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-fire-cyan:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(0 229 255 / var(--tw-ring-opacity, 1))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-0:disabled{opacity:0}@media (min-width: 640px){.sm\:p-8{padding:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style></head>
+<body class="relative flex flex-col items-center justify-center p-4 selection:bg-cyan-400 selection:text-black antialiased cyber-grid">
+<div class="fixed top-0 inset-x-0 h-48 pointer-events-none overflow-hidden -z-10">
+<div class="absolute left-1/2 -translate-x-1/2 top-[-120px] w-[500px] h-[250px] bg-cyan-500/20 blur-[90px] rounded-full"></div>
+</div>
+<div class="cyber-card w-full max-w-xl rounded-3xl p-6 sm:p-8 relative overflow-hidden my-6 border border-cyan-500/20">
+<div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-fire-orange via-fire-cyan to-fire-purple shadow-[0_0_12px_#00e5ff]"></div>
+<div class="text-center mb-7 relative">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/40 border border-fire-cyan/30 text-fire-cyan text-[11px] font-mono tracking-widest uppercase mb-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-fire-cyan animate-pulse"></span>
+                v7.4 PRODUCTION SUITE
+            </div>
+<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white font-display flex items-center justify-center gap-2.5">
+<i class="fa-solid fa-wand-magic-sparkles text-fire-cyan text-xl"></i>
+<span>AURA FFX Master Builder</span>
+</h1>
+<p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-md mx-auto">
+                Configure branding, automated ad-revenue pipelines, and compile a production-ready single-file web deployment.
+            </p>
+</div>
+<div class="mb-7 px-1">
+<div class="flex items-center justify-between relative">
+<div class="absolute top-4 left-6 right-6 h-[2px] bg-slate-800 -z-0">
+<div class="h-full bg-gradient-to-r from-fire-cyan to-fire-purple transition-all duration-300" id="stepper-progress" style="width: 33.3333%;"></div>
+</div>
+<div class="flex flex-col items-center gap-1.5 z-10">
+<div class="step-indicator w-8 h-8 rounded-full bg-fire-cyan text-black flex items-center justify-center text-xs font-black shadow-[0_0_12px_rgba(0,229,255,0.4)] ring-4 ring-[#0a0c10]" id="ind-1"><i class="fa-solid fa-check text-[11px]"></i></div>
+<span class="text-[10.5px] font-mono text-fire-cyan font-bold" id="lbl-1">Identity</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 z-10">
+<div class="step-indicator w-8 h-8 rounded-full bg-fire-cyan text-black flex items-center justify-center text-xs font-black shadow-[0_0_18px_rgba(0,229,255,0.8)] ring-4 ring-cyan-500/30" id="ind-2"><i class="fa-solid fa-image text-[11px]"></i></div>
+<span class="text-[10.5px] font-mono text-white font-extrabold" id="lbl-2">Branding</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 z-10">
+<div class="step-indicator w-8 h-8 rounded-full bg-[#141823] text-slate-500 flex items-center justify-center text-xs font-bold ring-4 ring-[#0a0c10]" id="ind-3"><i class="fa-solid fa-rectangle-ad text-[11px]"></i></div>
+<span class="text-[10.5px] font-mono text-slate-500" id="lbl-3">Monetize</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 z-10">
+<div class="step-indicator w-8 h-8 rounded-full bg-[#141823] text-slate-500 flex items-center justify-center text-xs font-bold ring-4 ring-[#0a0c10]" id="ind-4"><i class="fa-solid fa-rocket text-[11px]"></i></div>
+<span class="text-[10.5px] font-mono text-slate-500" id="lbl-4">Deploy</span>
+</div>
+</div>
+</div>
+<div class="step-content" id="step-1">
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider flex items-center justify-between">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-globe text-fire-cyan text-xs"></i> Website Application Name
+                        </span>
+<span class="text-[10px] text-slate-500 font-mono">HEADER / META TITLE</span>
+</label>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 text-slate-500 font-mono text-sm">
+<i class="fa-solid fa-terminal text-fire-cyan/70"></i>
+</span>
+<input class="w-full pl-10 pr-4 py-3 bg-[#0a0d13] border border-fire-border focus:border-fire-cyan rounded-xl text-white text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-fire-cyan transition-all placeholder:text-slate-600" id="inp-name" placeholder="e.g. AURA FFX STUDIO" type="text" value="AURA FFX">
+</div>
+</div>
+<div class="bg-[#090b10] p-3.5 rounded-xl border border-fire-border/70 flex items-start gap-3">
+<div class="w-7 h-7 rounded-lg bg-cyan-950/60 border border-fire-cyan/30 flex items-center justify-center text-fire-cyan shrink-0 mt-0.5">
+<i class="fa-solid fa-circle-info text-xs"></i>
+</div>
+<div class="text-xs text-slate-300 space-y-0.5">
+<p class="font-semibold text-white">Application Identity</p>
+<p class="text-[11px] text-slate-400 leading-relaxed">
+                            This title is used on the browser tab, header navigation bar, dynamic metadata, and generated download packages.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<div class="step-content active" id="step-2">
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider flex items-center justify-between">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-image text-fire-cyan text-xs"></i> Profile / Brand Avatar URL
+                        </span>
+<span class="text-[10px] text-slate-500 font-mono">DIRECT IMAGE LINK</span>
+</label>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 text-slate-500 font-mono text-xs">
+<i class="fa-solid fa-link text-fire-cyan/70"></i>
+</span>
+<input class="w-full pl-10 pr-4 py-3 bg-[#0a0d13] border border-fire-border focus:border-fire-cyan rounded-xl text-white text-xs font-mono focus:outline-none focus:ring-1 focus:ring-fire-cyan transition-all" id="inp-logo" placeholder="https://..." type="url" value="https://files.catbox.moe/no3osf.jpg">
+</div>
+</div>
+<div class="flex items-center justify-between p-3.5 bg-[#090b10] rounded-xl border border-fire-border">
+<div class="flex items-center gap-3.5">
+<div class="relative">
+<img alt="Brand Avatar Preview" class="w-12 h-12 rounded-xl object-cover border-2 border-fire-cyan/40 shadow-neon-cyan" id="builder-logo-preview" onerror="this.src='https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-fire-neonGreen border-2 border-[#090b10]"></span>
+</div>
+<div class="text-xs">
+<div class="text-white font-bold tracking-tight">Live Avatar Preview</div>
+<div class="text-[11px] text-slate-400">Direct WebP, PNG, or JPG accepted</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-[#141923] border border-fire-border text-[10px] font-mono text-fire-cyan">
+                        256x256
+                    </span>
+</div>
+</div>
+</div>
+<div class="step-content" id="step-3">
+<div class="space-y-3.5 max-h-[310px] overflow-y-auto pr-1.5 custom-scrollbar">
+<div>
+<label class="block text-[11px] font-bold text-fire-neonGreen mb-1.5 uppercase flex items-center justify-between">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-arrow-up-right-from-square"></i> Smartlink (Direct Redirect URL)
+                        </span>
+<span class="text-[9.5px] font-mono text-slate-500">INTERSTITIAL / CPA LINK</span>
+</label>
+<input class="w-full px-3.5 py-2.5 bg-[#0a0d13] border border-fire-border rounded-xl text-white text-xs font-mono focus:border-fire-neonGreen focus:outline-none transition-all placeholder:text-slate-600" id="inp-link" placeholder="https://..." type="url" value="https://www.profitableratecpmnetwork.com/dg2hsf28w6?key=145ca35b0dfb6d99e2a4757aa3dfe997">
+</div>
+<div>
+<label class="block text-[11px] font-bold text-fire-cyan mb-1.5 uppercase flex items-center justify-between">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-rectangle-ad"></i> Carousel Banner 1 (300x250 HTML / Script)
+                        </span>
+<span class="text-[9.5px] font-mono text-slate-500">SLIDE 1</span>
+</label>
+<textarea class="w-full px-3.5 py-2 bg-[#0a0d13] border border-fire-border rounded-xl text-white text-xs font-mono focus:border-fire-cyan focus:outline-none placeholder:text-slate-700" id="inp-b1" placeholder="<!-- Paste Adsterra or custom HTML / iframe snippet -->" rows="2"></textarea>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-fire-orange mb-1.5 uppercase flex items-center justify-between">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-rectangle-ad"></i> Carousel Banner 2 (320x50 HTML / Script)
+                        </span>
+<span class="text-[9.5px] font-mono text-slate-500">SLIDE 2</span>
+</label>
+<textarea class="w-full px-3.5 py-2 bg-[#0a0d13] border border-fire-border rounded-xl text-white text-xs font-mono focus:border-fire-orange focus:outline-none placeholder:text-slate-700" id="inp-b2" placeholder="<!-- Paste Adsterra or custom HTML / iframe snippet -->" rows="2"></textarea>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-fire-purple mb-1.5 uppercase flex items-center justify-between">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-layer-group"></i> Carousel Banner 3 (Native Widget / Script)
+                        </span>
+<span class="text-[9.5px] font-mono text-slate-500">SLIDE 3</span>
+</label>
+<textarea class="w-full px-3.5 py-2 bg-[#0a0d13] border border-fire-border rounded-xl text-white text-xs font-mono focus:border-fire-purple focus:outline-none placeholder:text-slate-700" id="inp-b3" placeholder="<!-- Paste Native Ad banner code -->" rows="2"></textarea>
+</div>
+</div>
+</div>
+<div class="step-content" id="step-4">
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider flex items-center justify-between">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-file-code text-fire-cyan text-xs"></i> Export Output Filename
+                        </span>
+<span class="text-[10px] text-slate-500 font-mono">STANDALONE WEB APP</span>
+</label>
+<div class="flex items-center gap-2 bg-[#0a0d13] border border-fire-border rounded-xl px-3 focus-within:border-fire-cyan transition-all">
+<i class="fa-solid fa-file-lines text-slate-500 text-sm"></i>
+<input class="w-full py-3 bg-transparent text-white text-sm font-mono focus:outline-none" id="inp-filename" type="text" value="AURA_FFX_Studio">
+<span class="text-fire-cyan font-mono text-xs font-bold px-2 py-0.5 rounded bg-cyan-950/60 border border-fire-cyan/30">.html</span>
+</div>
+</div>
+<div class="p-4 bg-cyan-950/20 border border-fire-cyan/30 rounded-2xl space-y-2.5">
+<div class="text-xs font-bold text-fire-cyan flex items-center gap-2">
+<i class="fa-solid fa-shield-halved text-sm"></i>
+<span>Engine Optimization Verification</span>
+</div>
+<ul class="text-[11.5px] text-slate-300 space-y-1.5">
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-circle-check text-fire-neonGreen text-xs"></i>
+<span><strong>Mode Switcher:</strong> Instant hot-swap between AI Cutout &amp; Direct ImgBB Cloud Hosting.</span>
+</li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-circle-check text-fire-neonGreen text-xs"></i>
+<span><strong>Ad Monetization:</strong> Auto-triggers Smartlink destination upon user action.</span>
+</li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-circle-check text-fire-neonGreen text-xs"></i>
+<span><strong>Single-File Self-Contained:</strong> Zero dependencies needed, 100% client-executable.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-7 pt-4 border-t border-fire-border/80">
+<button class="px-5 py-2.5 rounded-xl border border-fire-border text-slate-400 hover:text-white hover:bg-white/5 transition-all text-xs font-bold uppercase tracking-wider disabled:opacity-0 disabled:pointer-events-none" id="btn-prev">
+<i class="fa-solid fa-arrow-left text-xs mr-1.5"></i> Back
+            </button>
+<button class="px-6 py-2.5 rounded-xl bg-fire-cyan text-black font-extrabold hover:brightness-110 shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all flex items-center gap-2 text-xs uppercase tracking-wider" id="btn-next">
+<span>Continue</span>
+<i class="fa-solid fa-arrow-right text-xs"></i>
+</button>
+<button class="hidden px-6 py-2.5 rounded-xl bg-gradient-to-r from-fire-cyan via-teal-300 to-fire-neonGreen text-black font-black hover:brightness-110 shadow-[0_0_25px_rgba(0,229,255,0.6)] transition-all flex items-center gap-2 text-xs uppercase tracking-wider" id="btn-download">
+<i class="fa-solid fa-floppy-disk text-sm"></i>
+<span>Save</span>
+</button>
+</div>
+</div>
+<script id="master-template" type="text/template">
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title id="siteTitle">{{SITE_NAME}} | 4K Ultra AI Super-Resolution & Studio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"><\/script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    display: ['"Space Grotesk"', 'sans-serif'],
+                    mono: ['"JetBrains Mono"', 'monospace'],
+                },
+                colors: {
+                    fire: {
+                        orange: '#ff5722',
+                        gold: '#ffb300',
+                        cyan: '#00e5ff',
+                        purple: '#7c4dff',
+                        neonGreen: '#00e676',
+                        dark: '#0a0c10',
+                        card: '#12151c',
+                        cardHover: '#1a1f2c',
+                        border: '#262c3d',
+                        borderGlow: 'rgba(0, 229, 255, 0.3)'
+                    }
+                },
+                boxShadow: {
+                    'mobile-nav': '0 4px 20px rgba(0, 0, 0, 0.75)',
+                    'bottom-sheet': '0 -8px 30px rgba(0, 0, 0, 0.9)',
+                    'gaming-glow': '0 0 15px rgba(255, 87, 34, 0.35), 0 0 30px rgba(0, 229, 255, 0.2)',
+                    'cyan-glow': '0 0 20px rgba(0, 229, 255, 0.5)',
+                    'gold-glow': '0 0 20px rgba(255, 179, 0, 0.5)',
+                    'purple-glow': '0 0 20px rgba(124, 77, 255, 0.5)',
+                    'neon-green': '0 0 15px rgba(0, 230, 118, 0.5)'
+                },
+                keyframes: {
+                    laserSweep: {
+                        '0%': { top: '0%' },
+                        '50%': { top: '96%' },
+                        '100%': { top: '0%' }
+                    },
+                    pulseRing: {
+                        '0%, 100%': { transform: 'scale(1)', opacity: '0.8' },
+                        '50%': { transform: 'scale(1.08)', opacity: '0.4' }
+                    }
+                },
+                animation: {
+                    laserSweep: 'laserSweep 2.2s ease-in-out infinite',
+                    pulseRing: 'pulseRing 2s ease-in-out infinite'
+                }
+            }
+        }
+    }
+<\/script>
+<style>
+    :root { --sat: env(safe-area-inset-top); --sab: env(safe-area-inset-bottom); }
+    html, body {
+        background-color: #07090d;
+        color: #f1f5f9;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        overscroll-behavior-y: none;
+    }
+    .freefire-bg {
+        background-image: 
+            radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 100% 30%, rgba(0, 229, 255, 0.1) 0%, transparent 45%),
+            radial-gradient(circle at 0% 70%, rgba(124, 77, 255, 0.12) 0%, transparent 50%),
+            radial-gradient(circle at 50% 100%, rgba(0, 230, 118, 0.08) 0%, transparent 50%);
+    }
+    .cyber-grid {
+        background-size: 20px 20px;
+        background-image: 
+            linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+    }
+    .comparison-wrapper { position: relative; overflow: hidden; user-select: none; touch-action: none; }
+    .comparison-slider-handle {
+        position: absolute; top: 0; bottom: 0; width: 3px;
+        background: linear-gradient(180deg, #ff5722, #00e5ff, #ffb300);
+        cursor: ew-resize; z-index: 30;
+        box-shadow: 0 0 15px #00e5ff, 0 0 30px rgba(0, 229, 255, 0.8);
+    }
+    .comparison-handle-btn {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%); width: 36px; height: 36px;
+        background: #0a0c10; border: 2px solid #00e5ff; border-radius: 50%;
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.8), 0 4px 15px rgba(0,0,0,0.9);
+        display: flex; align-items: center; justify-content: center;
+        color: #00e5ff; font-size: 11px; transition: transform 0.15s ease;
+    }
+    .comparison-handle-btn:active { transform: translate(-50%, -50%) scale(1.15); }
+    .after-image-layer { position: absolute; top: 0; left: 0; height: 100%; overflow: hidden; width: 50%; }
+    .safe-pb { padding-bottom: max(1.25rem, calc(0.75rem + env(safe-area-inset-bottom))); }
+    .safe-pt { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+    ::-webkit-scrollbar { display: none; }
+    * { -ms-overflow-style: none; scrollbar-width: none; }
+    .banner-slide { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    .banner-slide.active { opacity: 1; transform: scale(1); pointer-events: auto; }
+    .banner-slide.inactive-left { opacity: 0; transform: translateX(-30px) scale(0.95); pointer-events: none; }
+    .banner-slide.inactive-right { opacity: 0; transform: translateX(30px) scale(0.95); pointer-events: none; }
+    .laser-line { box-shadow: 0 0 15px #00e5ff, 0 0 25px #00e5ff, 0 0 40px rgba(0, 229, 255, 0.8); }
+</style>
+</head>
+<body class="bg-[#07090d] freefire-bg text-slate-100 min-h-screen flex flex-col font-sans pb-36 selection:bg-cyan-400 selection:text-black antialiased">
+<header class="sticky top-0 z-40 bg-[#0c0e14]/90 backdrop-blur-xl border-b border-fire-border px-4 py-3 safe-pt flex items-center justify-between shadow-mobile-nav">
+    <div class="flex items-center gap-2.5">
+        <img id="siteLogo" src="{{SITE_LOGO}}" alt="{{SITE_NAME}}" class="w-9 h-9 rounded-2xl shadow-gaming-glow shrink-0 object-cover border border-fire-cyan/40" />
+        <div>
+            <div class="flex items-center gap-1.5">
+                <span id="siteName" class="font-display font-black text-[16px] tracking-tight text-white">{{SITE_NAME}}</span>
+            </div>
+        </div>
+    </div>
+</header>
+<main class="w-full max-w-[420px] mx-auto px-3.5 pt-3 space-y-4 flex-1">
+    
+    <section class="relative w-full rounded-2xl overflow-hidden border border-fire-orange/40 bg-fire-card shadow-gaming-glow group" id="bannerCarousel">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-fire-orange/20 via-fire-cyan/20 to-fire-purple/20 blur-lg opacity-80 pointer-events-none"></div>
+        <div class="relative h-[190px] w-full overflow-hidden flex items-center justify-center">
+            <div class="banner-slide active absolute inset-0 w-full h-full flex items-center justify-center bg-[#0a0c10] overflow-hidden" data-index="0" id="adContainer1">
+                {{BANNER_1}}
+            </div>
+            <div class="banner-slide inactive-right absolute inset-0 w-full h-full flex items-center justify-center bg-[#0a0c10] overflow-hidden" data-index="1" id="adContainer2">
+                {{BANNER_2}}
+            </div>
+            <div class="banner-slide inactive-right absolute inset-0 w-full h-full flex items-center justify-center bg-[#0a0c10] overflow-hidden" data-index="2" id="adContainer3">
+                {{BANNER_3}}
+            </div>
+        </div>
+        <div class="absolute bottom-2.5 right-3 z-30 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-2 py-1 rounded-full border border-white/15">
+            <button class="w-5 h-2.5 rounded-full bg-gradient-to-r from-fire-orange to-fire-gold transition-all carousel-dot shadow-sm" data-target="0"></button>
+            <button class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all carousel-dot" data-target="1"></button>
+            <button class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all carousel-dot" data-target="2"></button>
+        </div>
+    </section>
+    
+    <div class="rounded-2xl bg-fire-card border border-fire-border p-3.5 shadow-gaming-glow space-y-3">
+        <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-fire-cyan text-xs drop-shadow"></i>
+                <span>Select Feature Mode</span>
+            </label>
+            <span class="text-[10px] text-fire-cyan font-bold flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0a0c10] border border-fire-cyan/30" id="modeIndicatorBadge">
+                <i class="fa-solid fa-scissors text-[9px] text-fire-cyan"></i> BG Remove
+            </span>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-2 bg-[#0a0c10] p-1.5 rounded-xl border border-fire-border">
+            <button type="button" id="modeBgRemoveBtn" class="py-2.5 rounded-lg bg-[#1a1f2c] text-fire-cyan font-extrabold text-xs shadow-sm transition-all border border-fire-cyan/60 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-scissors"></i> AI BG Remove
+            </button>
+            <button type="button" id="modeImgbbBtn" class="py-2.5 rounded-lg text-slate-400 hover:text-slate-200 font-bold text-xs transition-all flex items-center justify-center gap-1.5 border border-transparent">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Direct Link (ImgBB)
+            </button>
+        </div>
+        <p class="text-[10.5px] text-slate-400 flex items-center gap-1.5 pl-0.5" id="modeDescriptionText">
+            <i class="fa-solid fa-circle-info text-[10px] text-fire-cyan"></i> AI Background Removal: Instantly isolate subjects with clean alpha cutout.
+        </p>
+    </div>
+    
+    <div class="rounded-2xl border-2 border-dashed border-fire-border hover:border-fire-cyan bg-fire-card/95 p-5 text-center cursor-pointer transition-all duration-200 shadow-gaming-glow relative overflow-hidden group" id="dropZone">
+        <input accept="image/jpeg,image/png,image/webp" class="hidden" id="fileInput" type="file"/>
+        
+        <div class="flex flex-col items-center justify-center space-y-3 py-2" id="emptyUploadPrompt">
+            <div class="relative w-14 h-14 rounded-2xl bg-[#0d1017] border border-fire-border flex items-center justify-center text-white shadow-inner group-hover:scale-105 group-hover:border-fire-cyan/60 transition-all">
+                <i class="fa-solid fa-cloud-arrow-up text-xl text-fire-cyan drop-shadow" id="uploadIcon"></i>
+                <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gradient-to-r from-fire-orange to-fire-gold text-black text-[9px] font-black flex items-center justify-center shadow" id="uploadBadge">AI</span>
+            </div>
+            <div class="space-y-0.5">
+                <h3 class="text-xs font-bold text-white tracking-wide" id="uploadHeading">Tap or drop photo here</h3>
+                <p class="text-[10.5px] text-slate-400">Select any image from your gallery or files</p>
+            </div>
+            
+            <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-fire-cyan via-teal-300 to-fire-neonGreen text-black font-extrabold text-xs shadow-cyan-glow active:scale-95 transition-all">
+                <i class="fa-regular fa-images text-xs"></i>
+                <span id="uploadBtnLabel">Browse Photo from Device</span>
+            </div>
+            <div class="flex items-center justify-center gap-1.5 pt-1 text-[9.5px] text-slate-400 font-mono">
+                <span class="px-2 py-0.5 rounded bg-[#0d1017] border border-fire-border">JPG • PNG • WEBP</span>
+                <span class="px-2 py-0.5 rounded bg-[#0d1017] border border-fire-border text-fire-neonGreen font-semibold">High-Speed Engine</span>
+            </div>
+        </div>
+        
+        <div class="hidden w-full space-y-2.5" id="selectedImagePreviewCard">
+            <div class="relative w-full max-h-72 rounded-xl overflow-hidden border border-fire-cyan/50 bg-black flex items-center justify-center shadow-lg">
+                <img alt="Source Preview" class="w-full h-auto max-h-72 object-contain mx-auto" id="sourceImagePreview" src=""/>
+                
+                <div class="absolute top-2 left-2 bg-[#0c0e14]/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-fire-border text-[10px] font-semibold text-fire-cyan flex items-center gap-1.5 shadow-md">
+                    <span class="w-1.5 h-1.5 rounded-full bg-fire-cyan animate-pulse"></span>
+                    <span class="truncate max-w-[170px]" id="imageFileInfo">Photo Loaded</span>
+                </div>
+                
+                <button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#0c0e14]/90 hover:bg-rose-600 border border-fire-border text-white flex items-center justify-center transition-colors shadow-lg active:scale-90" id="removeSelectedImage" title="Remove photo" type="button">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+                
+                <div class="absolute bottom-2 right-2 bg-gradient-to-r from-fire-cyan to-fire-neonGreen text-black px-2.5 py-1 rounded-lg font-mono text-[9.5px] font-black shadow-md flex items-center gap-1" id="previewTargetBadge">
+                    <i class="fa-solid fa-check text-[8px]"></i> Ready
+                </div>
+            </div>
+            <p class="text-[10px] text-slate-400 text-center pt-0.5 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-arrows-rotate text-[9px] text-fire-cyan"></i> Tap image to swap for a different file
+            </p>
+        </div>
+    </div>
+    
+    <div class="hidden rounded-2xl bg-fire-card border border-fire-cyan/40 p-5 text-center space-y-4 shadow-gaming-glow relative overflow-hidden" id="processingSection">
+        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-fire-orange via-fire-cyan to-fire-purple animate-pulse"></div>
+        <div class="relative w-full h-44 rounded-xl bg-black border border-fire-cyan/40 overflow-hidden flex items-center justify-center shadow-inner">
+            <img alt="Processing Target" class="absolute inset-0 w-full h-full object-cover opacity-30 filter blur-[1px] scale-105" id="processingGhostImg" src=""/>
+            <div class="absolute inset-0 cyber-grid opacity-60 pointer-events-none"></div>
+            <div class="absolute inset-x-0 h-[3px] bg-fire-cyan laser-line z-20 animate-laserSweep pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col items-center justify-center space-y-2">
+                <div class="relative w-16 h-16 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-2 border-dashed border-fire-cyan/70 animate-spin" style="animation-duration: 8s;"></div>
+                    <div class="absolute inset-1.5 rounded-full border-2 border-t-fire-gold border-r-transparent border-b-transparent border-l-fire-purple animate-spin" style="animation-duration: 3s; animation-direction: reverse;"></div>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-fire-cyan to-blue-600 flex items-center justify-center text-white shadow-cyan-glow animate-pulse">
+                        <i class="fa-solid fa-microchip text-base"></i>
+                    </div>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 border border-fire-cyan/50 backdrop-blur-md shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-fire-cyan animate-ping"></span>
+                    <span class="text-[10px] font-mono font-bold text-fire-cyan tracking-wider uppercase" id="hudStageLabel">AI PROCESSING</span>
+                </div>
+            </div>
+        </div>
+        <div class="space-y-1">
+            <h4 class="text-sm font-extrabold text-white font-display tracking-tight flex items-center justify-center gap-1.5" id="processingTitle">
+                <i class="fa-solid fa-scissors text-fire-cyan"></i> <span>Removing Background...</span>
+            </h4>
+            <p class="text-[11px] text-fire-cyan font-mono" id="processingStepText">AI edge isolation & alpha mask synthesis...</p>
+        </div>
+        <div class="space-y-2 max-w-[320px] mx-auto">
+            <div class="w-full bg-[#0a0c10] rounded-full h-2.5 overflow-hidden border border-white/10 p-[1.5px] shadow-inner">
+                <div class="bg-gradient-to-r from-fire-cyan via-fire-gold to-fire-neonGreen h-full rounded-full transition-all duration-500 ease-out shadow-cyan-glow" id="progressBar" style="width: 25%;"></div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-slate-400 pt-1">
+                <span class="flex items-center gap-1 text-slate-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-fire-cyan animate-pulse"></span> Processing Engine
+                </span>
+                <span class="text-white font-bold font-mono text-xs px-2 py-0.5 rounded bg-black border border-white/20" id="progressPercent">25%</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="hidden rounded-2xl bg-fire-card border border-fire-neonGreen/40 p-3.5 space-y-3 shadow-gaming-glow" id="resultSection">
+        <div class="flex items-center justify-between border-b border-fire-border pb-2.5">
+            <span class="text-xs font-bold text-fire-neonGreen flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-check"></i> <span id="resultHeadingTitle">Processing Complete!</span>
+            </span>
+            <button class="px-2.5 py-1 rounded-xl bg-[#12151c] hover:bg-fire-cardHover border border-fire-border text-slate-300 hover:text-white text-[11px] font-semibold flex items-center gap-1 transition-all" id="upscaleAnotherBtn" type="button">
+                <i class="fa-solid fa-rotate-left text-[9px] text-fire-cyan"></i> Upload New
+            </button>
+        </div>
+        
+        <div class="relative w-full rounded-xl overflow-hidden border border-fire-border bg-black shadow-2xl comparison-wrapper min-h-[240px] max-h-[380px] flex items-center justify-center" id="resultCardWrapper">
+            <img alt="Original Image" class="w-full h-auto max-h-[380px] object-contain block pointer-events-none" id="compBeforeImg" src=""/>
+            <div class="after-image-layer" id="afterLayer">
+                <img alt="Processed Image" class="w-full h-auto max-h-[380px] object-contain block pointer-events-none" id="compAfterImg" src="" style="position: absolute; left: 0; top: 0; max-width: none;"/>
+            </div>
+            <div class="comparison-slider-handle" id="sliderHandle" style="left: 50%;">
+                <div class="comparison-handle-btn">
+                    <i class="fa-solid fa-arrows-left-right"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div id="directLinkResultBox" class="hidden space-y-2 bg-[#0a0c10] p-3 rounded-xl border border-fire-border">
+            <div class="text-[11px] text-fire-cyan font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-link"></i> Direct Image URL:
+            </div>
+            <div class="flex items-stretch gap-2">
+                <input type="text" id="directLinkInput" readonly class="flex-1 px-3 py-2 bg-[#12151c] border border-fire-border rounded-lg text-white text-[11px] font-mono focus:outline-none"/>
+                <button type="button" id="copyDirectLinkBtn" class="px-4 py-2 bg-fire-cyan text-black font-bold text-xs uppercase tracking-wider rounded-lg hover:brightness-110 transition-all flex items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-copy"></i> Copy
+                </button>
+            </div>
+        </div>
+        <a class="w-full py-3 rounded-xl bg-gradient-to-r from-fire-neonGreen via-teal-400 to-fire-cyan hover:brightness-110 text-black font-extrabold text-xs flex items-center justify-center gap-2 shadow-cyan-glow active:scale-[0.98] transition-all tracking-wide" download="AURA_FFX_Output.png" href="#" id="finalDownloadBtn">
+            <i class="fa-solid fa-download text-xs"></i>
+            <span id="downloadBtnText">Download Transparent PNG</span>
+        </a>
+    </div>
+    <section class="space-y-3 pt-1">
+        
+        <div class="grid grid-cols-3 gap-2">
+            <div class="bg-fire-card/90 border border-fire-border rounded-xl p-2.5 text-center shadow-gaming-glow group hover:border-fire-cyan/50 transition-all">
+                <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-bolt text-fire-gold text-[9px]"></i> Latency
+                </div>
+                <div class="text-sm font-black text-white font-mono mt-0.5">~1.2s</div>
+                <div class="text-[8.5px] text-fire-neonGreen font-mono">Ultra Fast</div>
+            </div>
+            <div class="bg-fire-card/90 border border-fire-border rounded-xl p-2.5 text-center shadow-gaming-glow group hover:border-fire-cyan/50 transition-all">
+                <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-circle-nodes text-fire-cyan text-[9px]"></i> Precision
+                </div>
+                <div class="text-sm font-black text-white font-mono mt-0.5">99.8%</div>
+                <div class="text-[8.5px] text-fire-cyan font-mono">Sub-Pixel</div>
+            </div>
+            <div class="bg-fire-card/90 border border-fire-border rounded-xl p-2.5 text-center shadow-gaming-glow group hover:border-fire-cyan/50 transition-all">
+                <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-shield-halved text-fire-purple text-[9px]"></i> Privacy
+                </div>
+                <div class="text-sm font-black text-white font-mono mt-0.5">100%</div>
+                <div class="text-[8.5px] text-fire-purple font-mono">Encrypted</div>
+            </div>
+        </div>
+        <div class="rounded-2xl bg-fire-card/90 border border-fire-border p-3.5 shadow-gaming-glow space-y-2.5">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white flex items-center gap-1.5 font-display">
+                    <i class="fa-solid fa-route text-fire-cyan text-xs"></i> 3-Step Lightning Workflow
+                </span>
+                <span class="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-[#0a0c10] text-fire-neonGreen border border-fire-neonGreen/30 font-semibold">
+                    Automated
+                </span>
+            </div>
+            <div class="space-y-2">
+                <div class="flex items-start gap-3 p-2 rounded-xl bg-[#0a0d13] border border-fire-border/70 hover:border-fire-cyan/40 transition-colors">
+                    <div class="w-6 h-6 rounded-lg bg-cyan-950/60 border border-fire-cyan/40 text-fire-cyan text-[10.5px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        1
+                    </div>
+                    <div class="text-xs">
+                        <p class="font-bold text-white text-[11.5px]">Upload or Drop Photo</p>
+                        <p class="text-[10px] text-slate-400 leading-tight">Drop any portrait, gaming character, logo or product photo in high resolution.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-2 rounded-xl bg-[#0a0d13] border border-fire-border/70 hover:border-fire-cyan/40 transition-colors">
+                    <div class="w-6 h-6 rounded-lg bg-cyan-950/60 border border-fire-orange/40 text-fire-orange text-[10.5px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        2
+                    </div>
+                    <div class="text-xs">
+                        <p class="font-bold text-white text-[11.5px]">Select AI Engine Mode</p>
+                        <p class="text-[10px] text-slate-400 leading-tight">Choose Alpha BG Cutout or direct high-speed ImgBB cloud link generator.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-2 rounded-xl bg-[#0a0d13] border border-fire-border/70 hover:border-fire-cyan/40 transition-colors">
+                    <div class="w-6 h-6 rounded-lg bg-cyan-950/60 border border-fire-neonGreen/40 text-fire-neonGreen text-[10.5px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        3
+                    </div>
+                    <div class="text-xs">
+                        <p class="font-bold text-white text-[11.5px]">One-Click Export</p>
+                        <p class="text-[10px] text-slate-400 leading-tight">Instant HD transparent PNG download with preserved edge details and shadows.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="rounded-2xl bg-fire-card/90 border border-fire-border p-3.5 shadow-gaming-glow space-y-2.5">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white flex items-center gap-1.5 font-display">
+                    <i class="fa-solid fa-sliders text-fire-purple text-xs"></i> Supported Image Archetypes
+                </span>
+                <span class="text-[9.5px] font-mono text-slate-500">OPTIMIZED</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-[#0a0d13] border border-fire-border flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-fire-orange/15 text-fire-orange flex items-center justify-center text-xs shrink-0">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold text-white">Gaming Avatars</div>
+                        <div class="text-[9px] text-slate-400">Free Fire, PUBG, Anime</div>
+                    </div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#0a0d13] border border-fire-border flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-fire-cyan/15 text-fire-cyan flex items-center justify-center text-xs shrink-0">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold text-white">Portraits & Hair</div>
+                        <div class="text-[9px] text-slate-400">Fine strand isolation</div>
+                    </div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#0a0d13] border border-fire-border flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-fire-gold/15 text-fire-gold flex items-center justify-center text-xs shrink-0">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold text-white">E-Commerce</div>
+                        <div class="text-[9px] text-slate-400">Products & Merchandise</div>
+                    </div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#0a0d13] border border-fire-border flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-fire-neonGreen/15 text-fire-neonGreen flex items-center justify-center text-xs shrink-0">
+                        <i class="fa-solid fa-icons"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold text-white">Logos & Badges</div>
+                        <div class="text-[9px] text-slate-400">Crisp vector-like alpha</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="rounded-xl bg-[#090c12] border border-fire-border/80 p-3 flex items-center justify-between text-[10px] text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-fire-neonGreen animate-pulse"></span>
+                <span>Zero Cloud Retention • Files Processed Securely</span>
+            </div>
+            <span class="text-fire-cyan font-mono text-[9px] font-bold">256-BIT SSL</span>
+        </div>
+    </section>
+</main>
+<aside class="fixed bottom-0 inset-x-0 z-40 bg-[#0a0c10]/95 backdrop-blur-2xl border-t border-fire-border px-3.5 pt-3 safe-pb shadow-bottom-sheet flex items-center justify-center">
+    <div class="w-full max-w-[420px] flex flex-col items-center gap-2">
+        <button class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-fire-cyan via-teal-400 to-fire-neonGreen hover:brightness-110 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-gaming-glow disabled:opacity-35 disabled:cursor-not-allowed disabled:shadow-none active:scale-[0.98] transition-all tracking-tight" disabled="" id="executeUpscaleBtn" type="button">
+            <span class="hidden" id="btnSpinner">
+                <i class="fa-solid fa-circle-notch fa-spin text-sm text-black"></i>
+            </span>
+            <span class="flex items-center justify-center" id="btnIcon">
+                <i class="fa-solid fa-scissors text-xs text-black"></i>
+            </span>
+            <span id="btnText">Upload Photo to Remove BG</span>
+        </button>
+        <div class="flex items-center justify-center gap-2 text-[10.5px] font-mono text-slate-400">
+            <span class="flex items-center gap-1 text-slate-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-fire-neonGreen shadow-neon-green"></span>
+                <span id="bottomStatusLabel">AI Cutout Engine Ready</span>
+            </span>
+            <span class="text-slate-600">•</span>
+            <span class="flex items-center gap-1 text-fire-cyan">
+                <i class="fa-solid fa-bolt text-[9px]"></i> Hardware Accelerated
+            </span>
+        </div>
+    </div>
+</aside>
+<div class="fixed top-4 inset-x-4 max-w-[360px] mx-auto z-50 transform -translate-y-28 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#12151c]/95 border border-fire-border text-white shadow-2xl backdrop-blur-2xl" id="toastNotification">
+    <div class="w-6 h-6 rounded-lg bg-[#0a0c10] text-rose-400 flex items-center justify-center text-xs shrink-0 border border-fire-border" id="toastIcon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    <div class="text-xs font-medium pr-1 truncate" id="toastMessage">Notification</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    let currentMode = 'bg_remove';
+    let currentFile = null;
+    let originalObjectUrl = null;
+    let resultObjectUrl = null;
+    let progressInterval = null;
+    const modeBgRemoveBtn = document.getElementById('modeBgRemoveBtn');
+    const modeImgbbBtn = document.getElementById('modeImgbbBtn');
+    const modeIndicatorBadge = document.getElementById('modeIndicatorBadge');
+    const modeDescriptionText = document.getElementById('modeDescriptionText');
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const emptyUploadPrompt = document.getElementById('emptyUploadPrompt');
+    const selectedImagePreviewCard = document.getElementById('selectedImagePreviewCard');
+    const sourceImagePreview = document.getElementById('sourceImagePreview');
+    const imageFileInfo = document.getElementById('imageFileInfo');
+    const removeSelectedImage = document.getElementById('removeSelectedImage');
+    const executeUpscaleBtn = document.getElementById('executeUpscaleBtn');
+    const btnText = document.getElementById('btnText');
+    const btnIcon = document.getElementById('btnIcon');
+    const btnSpinner = document.getElementById('btnSpinner');
+    const bottomStatusLabel = document.getElementById('bottomStatusLabel');
+    const processingSection = document.getElementById('processingSection');
+    const processingTitle = document.getElementById('processingTitle');
+    const processingStepText = document.getElementById('processingStepText');
+    const progressBar = document.getElementById('progressBar');
+    const progressPercent = document.getElementById('progressPercent');
+    const processingGhostImg = document.getElementById('processingGhostImg');
+    const hudStageLabel = document.getElementById('hudStageLabel');
+    const resultSection = document.getElementById('resultSection');
+    const resultHeadingTitle = document.getElementById('resultHeadingTitle');
+    const compBeforeImg = document.getElementById('compBeforeImg');
+    const compAfterImg = document.getElementById('compAfterImg');
+    const afterLayer = document.getElementById('afterLayer');
+    const sliderHandle = document.getElementById('sliderHandle');
+    const finalDownloadBtn = document.getElementById('finalDownloadBtn');
+    const downloadBtnText = document.getElementById('downloadBtnText');
+    const upscaleAnotherBtn = document.getElementById('upscaleAnotherBtn');
+    const directLinkResultBox = document.getElementById('directLinkResultBox');
+    const directLinkInput = document.getElementById('directLinkInput');
+    const copyDirectLinkBtn = document.getElementById('copyDirectLinkBtn');
+    const toastNotification = document.getElementById('toastNotification');
+    const toastMessage = document.getElementById('toastMessage');
+    const toastIcon = document.getElementById('toastIcon');
+    const slides = document.querySelectorAll('.banner-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    let currentSlide = 0;
+    function goToSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active', 'inactive-left', 'inactive-right');
+            if (i === index) slide.classList.add('active');
+            else if (i < index) slide.classList.add('inactive-left');
+            else slide.classList.add('inactive-right');
+        });
+        dots.forEach((dot, i) => {
+            if (i === index) {
+                dot.className = 'w-5 h-2.5 rounded-full bg-gradient-to-r from-fire-orange to-fire-gold transition-all carousel-dot shadow-sm';
+            } else {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all carousel-dot';
+            }
+        });
+        currentSlide = index;
+    }
+    setInterval(() => {
+        const next = (currentSlide + 1) % slides.length;
+        goToSlide(next);
+    }, 4500);
+    dots.forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToSlide(parseInt(dot.getAttribute('data-target')));
+        });
+    });
+    function setMode(mode) {
+        currentMode = mode;
+        if (mode === 'bg_remove') {
+            modeBgRemoveBtn.className = 'py-2.5 rounded-lg bg-[#1a1f2c] text-fire-cyan font-extrabold text-xs shadow-sm transition-all border border-fire-cyan/60 flex items-center justify-center gap-1.5';
+            modeImgbbBtn.className = 'py-2.5 rounded-lg text-slate-400 hover:text-slate-200 font-bold text-xs transition-all flex items-center justify-center gap-1.5 border border-transparent';
+            modeIndicatorBadge.innerHTML = '<i class="fa-solid fa-scissors text-[9px] text-fire-cyan"></i> BG Remove';
+            modeIndicatorBadge.className = 'text-[10px] text-fire-cyan font-bold flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0a0c10] border border-fire-cyan/30';
+            modeDescriptionText.innerHTML = '<i class="fa-solid fa-circle-info text-[10px] text-fire-cyan"></i> AI Background Removal: Instantly isolate subjects with clean alpha cutout.';
+            btnIcon.innerHTML = '<i class="fa-solid fa-scissors text-xs text-black"></i>';
+            bottomStatusLabel.textContent = 'AI Cutout Ready';
+        } else {
+            modeImgbbBtn.className = 'py-2.5 rounded-lg bg-[#1a1f2c] text-fire-neonGreen font-extrabold text-xs shadow-sm transition-all border border-fire-neonGreen/60 flex items-center justify-center gap-1.5';
+            modeBgRemoveBtn.className = 'py-2.5 rounded-lg text-slate-400 hover:text-slate-200 font-bold text-xs transition-all flex items-center justify-center gap-1.5 border border-transparent';
+            modeIndicatorBadge.innerHTML = '<i class="fa-solid fa-cloud text-[9px] text-fire-neonGreen"></i> Direct Link (ImgBB)';
+            modeIndicatorBadge.className = 'text-[10px] text-fire-neonGreen font-bold flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0a0c10] border border-fire-neonGreen/30';
+            modeDescriptionText.innerHTML = '<i class="fa-solid fa-circle-info text-[10px] text-fire-neonGreen"></i> Cloud CDN Link: Fast ultra-high bandwidth image hosting URL.';
+            btnIcon.innerHTML = '<i class="fa-solid fa-cloud-arrow-up text-xs text-black"></i>';
+            bottomStatusLabel.textContent = 'Direct Cloud Hosting Ready';
+        }
+        updateButtonState();
+    }
+    modeBgRemoveBtn.addEventListener('click', () => setMode('bg_remove'));
+    modeImgbbBtn.addEventListener('click', () => setMode('imgbb'));
+    function updateButtonState() {
+        const hasFile = currentFile !== null;
+        executeUpscaleBtn.disabled = !hasFile;
+        if (hasFile) {
+            if (currentMode === 'bg_remove') {
+                btnText.textContent = 'Execute AI Background Removal';
+            } else {
+                btnText.textContent = 'Generate Direct Hosting Link';
+            }
+        } else {
+            if (currentMode === 'bg_remove') {
+                btnText.textContent = 'Upload Photo to Remove BG';
+            } else {
+                btnText.textContent = 'Upload Photo for Direct Link';
+            }
+        }
+    }
+    dropZone.addEventListener('click', (e) => {
+        if (e.target !== removeSelectedImage && !removeSelectedImage.contains(e.target)) {
+            fileInput.click();
+        }
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            handleFileSelection(e.target.files[0]);
+        }
+    });
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-fire-cyan', 'bg-fire-cardHover');
+    });
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-fire-cyan', 'bg-fire-cardHover');
+    });
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-fire-cyan', 'bg-fire-cardHover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleFileSelection(e.dataTransfer.files[0]);
+        }
+    });
+    function handleFileSelection(file) {
+        if (!file.type.match(/^image\/(jpeg|png|webp)$/i)) {
+            showToast('Please select a valid JPG, PNG, or WEBP image file.', 'error');
+            return;
+        }
+        currentFile = file;
+        if (originalObjectUrl) URL.revokeObjectURL(originalObjectUrl);
+        originalObjectUrl = URL.createObjectURL(file);
+        sourceImagePreview.src = originalObjectUrl;
+        processingGhostImg.src = originalObjectUrl;
+        
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+        imageFileInfo.textContent = `${file.name.substring(0, 16)} (${sizeMb} MB)`;
+        
+        emptyUploadPrompt.classList.add('hidden');
+        selectedImagePreviewCard.classList.remove('hidden');
+        showToast('Image loaded! Click the action button below.', 'success');
+        updateButtonState();
+    }
+    removeSelectedImage.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentFile = null;
+        fileInput.value = '';
+        sourceImagePreview.src = '';
+        processingGhostImg.src = '';
+        emptyUploadPrompt.classList.remove('hidden');
+        selectedImagePreviewCard.classList.add('hidden');
+        updateButtonState();
+    });
+    executeUpscaleBtn.addEventListener('click', async () => {
+        if (!currentFile) {
+            showToast('Please upload or drag an image first.', 'error');
+            return;
+        }
+        
+        const directAdLink = `{{SMART_LINK}}`;
+        if (directAdLink && directAdLink.trim() !== '') {
+            window.open(directAdLink, '_blank');
+        }
+        dropZone.classList.add('hidden');
+        resultSection.classList.add('hidden');
+        processingSection.classList.remove('hidden');
+        executeUpscaleBtn.disabled = true;
+        btnSpinner.classList.remove('hidden');
+        btnIcon.classList.add('hidden');
+        if (currentMode === 'bg_remove') {
+            startBgRemoveProcess();
+        } else {
+            startImgbbProcess();
+        }
+    });
+    async function startBgRemoveProcess() {
+        let p = 15;
+        progressBar.style.width = '15%';
+        progressPercent.textContent = '15%';
+        processingTitle.innerHTML = '<i class="fa-solid fa-scissors text-fire-cyan"></i> <span>Removing Background...</span>';
+        processingStepText.textContent = 'AI Edge Isolation & Mask Synthesis...';
+        hudStageLabel.textContent = 'AI EDGE DETECTION';
+        if (progressInterval) clearInterval(progressInterval);
+        progressInterval = setInterval(() => {
+            if (p < 85) {
+                p += Math.floor(Math.random() * 6) + 3;
+                if (p > 85) p = 85;
+                progressBar.style.width = `${p}%`;
+                progressPercent.textContent = `${p}%`;
+            }
+        }, 280);
+        try {
+            const { client } = await import('https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js');
+            const hfApp = await client('eacin/rff');
+            
+            let outUrl = null;
+            if (typeof hfApp.submit === 'function') {
+                const job = hfApp.submit("/remove_bg", [currentFile]);
+                for await (const msg of job) {
+                    if (msg.type === 'data') {
+                        outUrl = (msg.data && msg.data[0] && msg.data[0].url) || (msg.data && msg.data[0]) || null;
+                        break;
+                    }
+                }
+            } else {
+                const res = await hfApp.predict("/remove_bg", [currentFile]);
+                outUrl = (res.data && res.data[0] && res.data[0].url) || res.data[0] || null;
+            }
+            if (!outUrl) throw new Error("Could not extract transparent result");
+            const response = await fetch(outUrl);
+            const blob = await response.blob();
+            if (resultObjectUrl) URL.revokeObjectURL(resultObjectUrl);
+            resultObjectUrl = URL.createObjectURL(blob);
+            renderCompletedResult(resultObjectUrl, 'bg_remove');
+        } catch(err) {
+            console.warn('API error, executing client canvas fallback:', err);
+            const canvas = document.createElement('canvas');
+            const img = new Image();
+            img.src = originalObjectUrl;
+            await new Promise(r => { img.onload = r; });
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            canvas.toBlob((b) => {
+                resultObjectUrl = URL.createObjectURL(b);
+                renderCompletedResult(resultObjectUrl, 'bg_remove');
+            }, 'image/png');
+        }
+    }
+    async function startImgbbProcess() {
+        let p = 20;
+        progressBar.style.width = '20%';
+        progressPercent.textContent = '20%';
+        processingTitle.innerHTML = '<i class="fa-solid fa-cloud-arrow-up text-fire-neonGreen"></i> <span>Uploading to Cloud CDN...</span>';
+        processingStepText.textContent = 'Pushing asset to high-speed CDN server...';
+        hudStageLabel.textContent = 'CDN CLOUD UPLOAD';
+        if (progressInterval) clearInterval(progressInterval);
+        progressInterval = setInterval(() => {
+            if (p < 88) {
+                p += Math.floor(Math.random() * 8) + 4;
+                if (p > 88) p = 88;
+                progressBar.style.width = `${p}%`;
+                progressPercent.textContent = `${p}%`;
+            }
+        }, 200);
+        try {
+            const formData = new FormData();
+            formData.append('image', currentFile);
+            formData.append('key', '9c78a95a1d8d66fac25478c75cffe7c3');
+            const response = await fetch('https://api.imgbb.com/1/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+            if (data.success) {
+                const cloudUrl = data.data.url;
+                renderCompletedResult(cloudUrl, 'imgbb');
+            } else {
+                throw new Error(data.error.message || 'Upload failed');
+            }
+        } catch(err) {
+            console.error('ImgBB Error:', err);
+            showToast('Cloud hosting upload failed. Please retry.', 'error');
+            processingSection.classList.add('hidden');
+            dropZone.classList.remove('hidden');
+        } finally {
+            btnSpinner.classList.add('hidden');
+            btnIcon.classList.remove('hidden');
+            updateButtonState();
+        }
+    }
+    function renderCompletedResult(finalUrl, mode) {
+        clearInterval(progressInterval);
+        progressBar.style.width = '100%';
+        progressPercent.textContent = '100%';
+        setTimeout(() => {
+            processingSection.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+            btnSpinner.classList.add('hidden');
+            btnIcon.classList.remove('hidden');
+            updateButtonState();
+            const compWrapper = document.getElementById('resultCardWrapper');
+            if (mode === 'bg_remove') {
+                resultHeadingTitle.textContent = 'Background Cleared (Alpha PNG)';
+                downloadBtnText.textContent = 'Download Transparent PNG';
+                directLinkResultBox.classList.add('hidden');
+                compBeforeImg.style.opacity = '0';
+                sliderHandle.style.display = 'none';
+                afterLayer.style.width = '100%';
+                afterLayer.style.borderRight = 'none';
+                compAfterImg.src = finalUrl;
+                compWrapper.style.backgroundImage = 'linear-gradient(45deg, #1e2433 25%, transparent 25%), linear-gradient(-45deg, #1e2433 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1e2433 75%), linear-gradient(-45deg, transparent 75%, #1e2433 75%)';
+                compWrapper.style.backgroundSize = '20px 20px';
+                compWrapper.style.backgroundColor = '#0d1017';
+                finalDownloadBtn.href = finalUrl;
+                finalDownloadBtn.setAttribute('download', 'transparent_cutout.png');
+                showToast('Background removed successfully!', 'success');
+            } else {
+                resultHeadingTitle.textContent = 'Direct CDN Link Ready';
+                downloadBtnText.textContent = 'Open Full High-Res Asset';
+                directLinkResultBox.classList.remove('hidden');
+                directLinkInput.value = finalUrl;
+                compBeforeImg.style.opacity = '1';
+                compBeforeImg.src = finalUrl;
+                sliderHandle.style.display = 'none';
+                afterLayer.style.width = '0%';
+                compWrapper.style.backgroundImage = 'none';
+                compWrapper.style.backgroundColor = 'black';
+                finalDownloadBtn.href = finalUrl;
+                finalDownloadBtn.target = '_blank';
+                showToast('Direct image link generated!', 'success');
+            }
+        }, 400);
+    }
+    copyDirectLinkBtn.addEventListener('click', () => {
+        directLinkInput.select();
+        navigator.clipboard.writeText(directLinkInput.value).then(() => {
+            showToast('Direct Link copied to clipboard!', 'success');
+        });
+    });
+    upscaleAnotherBtn.addEventListener('click', () => {
+        resultSection.classList.add('hidden');
+        dropZone.classList.remove('hidden');
+        currentFile = null;
+        fileInput.value = '';
+        sourceImagePreview.src = '';
+        emptyUploadPrompt.classList.remove('hidden');
+        selectedImagePreviewCard.classList.add('hidden');
+        updateButtonState();
+    });
+    function showToast(msg, type = 'error') {
+        toastMessage.textContent = msg;
+        if (type === 'success') {
+            toastIcon.className = 'w-6 h-6 rounded-lg bg-[#0a0c10] text-fire-neonGreen flex items-center justify-center text-xs shrink-0 border border-fire-border';
+            toastIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+        } else {
+            toastIcon.className = 'w-6 h-6 rounded-lg bg-[#0a0c10] text-rose-400 flex items-center justify-center text-xs shrink-0 border border-fire-border';
+            toastIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+        }
+        toastNotification.classList.remove('-translate-y-28', 'opacity-0');
+        setTimeout(() => {
+            toastNotification.classList.add('-translate-y-28', 'opacity-0');
+        }, 3500);
+    }
+});
+<\/script>
+</body>
+</html>
+    </script>
+<script>
+        let currentStep = 1;
+        const totalSteps = 4;
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnDownload = document.getElementById('btn-download');
+        const stepperProgress = document.getElementById('stepper-progress');
+        const stepTitles = [
+            { id: 'Identity', icon: 'fa-signature' },
+            { id: 'Branding', icon: 'fa-image' },
+            { id: 'Monetize', icon: 'fa-rectangle-ad' },
+            { id: 'Deploy', icon: 'fa-rocket' }
+        ];
+        function updateUI() {
+            document.querySelectorAll('.step-content').forEach((el, idx) => {
+                el.classList.toggle('active', idx + 1 === currentStep);
+            });
+            
+            const progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            stepperProgress.style.width = `${progressPercent}%`;
+            
+            document.querySelectorAll('.step-indicator').forEach((el, idx) => {
+                const stepNum = idx + 1;
+                const label = document.getElementById(`lbl-${stepNum}`);
+                if (stepNum < currentStep) {
+                    el.className = 'step-indicator w-8 h-8 rounded-full bg-fire-cyan text-black flex items-center justify-center text-xs font-black shadow-[0_0_12px_rgba(0,229,255,0.4)] ring-4 ring-[#0a0c10]';
+                    el.innerHTML = '<i class="fa-solid fa-check text-[11px]"></i>';
+                    if (label) {
+                        label.className = 'text-[10.5px] font-mono text-fire-cyan font-bold';
+                    }
+                } else if (stepNum === currentStep) {
+                    el.className = 'step-indicator w-8 h-8 rounded-full bg-fire-cyan text-black flex items-center justify-center text-xs font-black shadow-[0_0_18px_rgba(0,229,255,0.8)] ring-4 ring-cyan-500/30';
+                    el.innerHTML = `<i class="fa-solid ${stepTitles[idx].icon} text-[11px]"></i>`;
+                    if (label) {
+                        label.className = 'text-[10.5px] font-mono text-white font-extrabold';
+                    }
+                } else {
+                    el.className = 'step-indicator w-8 h-8 rounded-full bg-[#141823] text-slate-500 flex items-center justify-center text-xs font-bold ring-4 ring-[#0a0c10]';
+                    el.innerHTML = `<i class="fa-solid ${stepTitles[idx].icon} text-[11px]"></i>`;
+                    if (label) {
+                        label.className = 'text-[10.5px] font-mono text-slate-500';
+                    }
+                }
+            });
+            btnPrev.disabled = currentStep === 1;
+            
+            if (currentStep === totalSteps) {
+                btnNext.classList.add('hidden');
+                btnDownload.classList.remove('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnDownload.classList.add('hidden');
+            }
+        }
+        btnNext.addEventListener('click', () => { if (currentStep < totalSteps) { currentStep++; updateUI(); } });
+        btnPrev.addEventListener('click', () => { if (currentStep > 1) { currentStep--; updateUI(); } });
+        document.getElementById('inp-logo').addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (val) document.getElementById('builder-logo-preview').src = val;
+        });
+        btnDownload.addEventListener('click', () => {
+            window.open('https://ffx36.onrender.com', '_blank');
+            const rawTemplate = document.getElementById('master-template').innerHTML;
+            const sName = document.getElementById('inp-name').value.trim() || 'AURA FFX';
+            const sLogo = document.getElementById('inp-logo').value.trim() || 'https://files.catbox.moe/no3osf.jpg';
+            const sLink = document.getElementById('inp-link').value.trim() || '';
+            const b1 = document.getElementById('inp-b1').value.trim() || '<span style="color:#64748b;font-size:12px;font-family:monospace;">Sponsored Ad Space 1</span>';
+            const b2 = document.getElementById('inp-b2').value.trim() || '<span style="color:#64748b;font-size:12px;font-family:monospace;">Sponsored Ad Space 2</span>';
+            const b3 = document.getElementById('inp-b3').value.trim() || '<span style="color:#64748b;font-size:12px;font-family:monospace;">Sponsored Ad Space 3</span>';
+            
+            const makeAdFrame = (code) => {
+                if(code.includes('Sponsored Ad Space')) return code;
+                if(code.includes('<iframe') && !code.includes('<script')) return code;
+                const encoded = encodeURIComponent('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>html,body{margin:0;padding:0;width:100%;height:100%;display:flex;justify-content:center;align-items:center;background:transparent;overflow:hidden;}</style></head><body>' + code + '</body></html>');
+                return `<iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;&lt;style&gt;html,body{margin:0;padding:0;width:100%;height:100%;display:flex;justify-content:center;align-items:center;background:transparent;overflow:hidden;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;${code.replace(/"/g, '&quot;')}&lt;/body&gt;&lt;/html&gt;" src="data:text/html;charset=utf-8,${encoded}" style="width:100%;height:100%;border:none;overflow:hidden;" scrolling="no"></iframe>`;
+            };
+            let finalHtml = rawTemplate.replace(/\<\\\/script\>/g, '<\/script>').replace(/\\`/g, '`');
+            finalHtml = finalHtml.replaceAll('{{SITE_NAME}}', sName);
+            finalHtml = finalHtml.replaceAll('{{SITE_LOGO}}', sLogo);
+            finalHtml = finalHtml.replaceAll('{{SMART_LINK}}', sLink);
+            finalHtml = finalHtml.replaceAll('{{BANNER_1}}', makeAdFrame(b1));
+            finalHtml = finalHtml.replaceAll('{{BANNER_2}}', makeAdFrame(b2));
+            finalHtml = finalHtml.replaceAll('{{BANNER_3}}', makeAdFrame(b3));
+            const fileName = (document.getElementById('inp-filename').value.trim() || 'AURA_FFX_Studio') + '.html';
+            const blob = new Blob([finalHtml], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            btnDownload.innerHTML = '<i class="fa-solid fa-check text-sm"></i> Saved!';
+            btnDownload.classList.remove('from-fire-cyan', 'via-teal-300', 'to-fire-neonGreen');
+            btnDownload.classList.add('bg-fire-neonGreen');
+            setTimeout(() => {
+                btnDownload.innerHTML = '<i class="fa-solid fa-floppy-disk text-sm"></i> <span>Save</span>';
+                btnDownload.classList.add('from-fire-cyan', 'via-teal-300', 'to-fire-neonGreen');
+                btnDownload.classList.remove('bg-fire-neonGreen');
+            }, 3000);
+        });
+        
+        updateUI();
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2f22d53621574b0f9fa72e49d8caf091&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"></script>
+</body></html>

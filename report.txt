@@ -1,0 +1,37 @@
+SiteSaver Offline Archive Report
+================================
+Target URL        : https://devsohan.online/
+Domain            : devsohan.online
+Started           : 2026-12-24T06:40:52.308Z
+Elapsed Time      : 4246.2s
+Pages Crawled     : 45
+Unique Assets     : 70
+Retries Executed  : 0
+Recovery Passes   : 0
+Fixpoint Cycles   : 4
+Wayback Fallbacks : 0
+Failed Items      : 0
+Missing Offline   : 31
+Total Data        : 285.31 MB
+
+File Type Breakdown:
+  HTML Pages      : 82
+  Images          : 8
+  Audio           : 0
+  Video           : 1
+  Fonts           : 0
+  CSS             : 6
+  JavaScript      : 18
+  Data & Other    : 0
+
+Archive Structure:
+  /index.html                Main entry point (with offline-shim.js)
+  /offline-shim.js           Runtime fetch/XHR/Audio/Image URL mapper
+  /offline-map.json          URL -> local path lookup index
+  /_external/<host>/...      Third-party hosted assets
+  /_data/                    Captured IndexedDB, storage & WebSocket logs
+  /_sources/                 Extracted source-map original sources
+  /report.txt                Summary report
+  /failed-files.txt          List of failed URLs + reasons + attempts
+  /missing-from-offline.txt  Offline verification missing-request report
+  /debug.log                 Detailed diagnostic log

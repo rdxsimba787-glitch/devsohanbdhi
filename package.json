@@ -1,0 +1,16 @@
+{
+  "name": "dev-sohan",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dev Sohan - Creative Developer",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"console.log('Static site build ready')\"",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en"><head><script data-sitesaver-shim="true" data-sitesaver-prefix="../../" src="../../offline-shim.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dev Sohan — file downloads.">
+    <meta name="robots" content="index, follow">
+    <title>Downloads | Dev Sohan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Orbitron:wght@400;700;900&amp;display=swap" rel="stylesheet">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+    <style>
+        :root {
+            --bg-color: #030b16;
+            --border-color: rgba(var(--primary-rgb), 0.2);
+            --primary-accent: #00e5ff;
+            --primary-rgb: 0, 229, 255;
+            --secondary-accent: #3a86ff;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(var(--primary-rgb), 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(58, 134, 255, 0.08), transparent 25%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: rgba(var(--primary-rgb), 0.25); border-radius: 10px; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in-down { animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-fade-in-up { opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Navbar */
+        nav {
+            padding: 0.4rem 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            background: rgba(3, 11, 22, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img {
+            width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
+            border: 2px solid rgba(var(--primary-rgb), 0.3);
+            box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.2);
+        }
+        .logo-text { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+        .brand-name { font-weight: 800; font-size: 1.3rem; color: #fff; white-space: nowrap; }
+        .brand-tagline { font-weight: 600; font-size: 0.64rem; letter-spacing: 3px; text-transform: uppercase; color: var(--primary-accent); text-shadow: 0 0 8px rgba(var(--primary-rgb), 0.5); white-space: nowrap; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; border-radius: 10px;
+            color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+            transition: all 0.3s ease;
+        }
+        .back-link:hover { border-color: var(--primary-accent); color: var(--primary-accent); transform: translateX(-3px); }
+
+        main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 3rem 5% 2rem; }
+
+        .category-header { text-align: center; margin-bottom: 2rem; width: 100%; }
+        .category-header h2 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.4rem; color: var(--primary-accent);
+            text-transform: uppercase; letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(var(--primary-rgb), 0.3);
+            display: inline-flex; align-items: center; gap: 14px;
+        }
+        .category-header h2::before, .category-header h2::after {
+            content: ''; width: clamp(18px, 9vw, 34px); height: 2px; border-radius: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-accent));
+            box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.7);
+        }
+        .category-header h2::after { background: linear-gradient(270deg, transparent, var(--primary-accent)); }
+        .category-header p { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.8rem; }
+
+        /* Panel */
+        .api-panel {
+            position: relative;
+            width: 100%; max-width: 560px;
+            border-radius: 22px;
+            padding: 1.2rem;
+            background:
+                linear-gradient(180deg, rgba(var(--primary-rgb), 0.08) 0%, transparent 38%),
+                radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1.2px) 0 0 / 14px 14px,
+                linear-gradient(135deg, #061426, #030a14);
+            border: 1px solid rgba(var(--primary-rgb), 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 34px rgba(var(--primary-rgb), 0.08), inset 0 1px 0 rgba(255,255,255,0.07);
+        }
+        .api-list { display: flex; flex-direction: column; gap: 0; }
+        .api-item {
+            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.08), rgba(58,134,255,0.04));
+            border: 1px solid rgba(var(--primary-rgb), 0.18);
+            border-radius: 14px;
+            padding: 0.9rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .api-item:hover { border-color: rgba(var(--primary-rgb), 0.45); box-shadow: 0 0 18px rgba(var(--primary-rgb), 0.12); }
+        .api-item-head { display: flex; align-items: center; gap: 10px; }
+
+        /* Logo lockup */
+        .api-logo { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+        .api-emblem { position: relative; width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .api-emblem svg { width: 100%; height: 100%; position: relative; z-index: 2; filter: drop-shadow(0 0 6px rgba(var(--primary-rgb), 0.55)); animation: apiLgFloat 3s ease-in-out infinite alternate; }
+        .api-emblem-ring { position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid var(--primary-accent); opacity: 0; animation: apiLgPulse 2.6s ease-out infinite; }
+        .api-logo-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; line-height: 1; }
+        .api-logo-top { font-weight: 700; font-size: 0.58rem; letter-spacing: 4px; color: var(--primary-accent); text-shadow: 0 0 8px rgba(var(--primary-rgb), 0.6); white-space: nowrap; }
+        .api-logo-main { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.86rem; letter-spacing: 1px; white-space: nowrap; background: linear-gradient(100deg, #ffffff 30%, #a6f7ff 55%, var(--primary-accent) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 8px rgba(var(--primary-rgb), 0.35)); }
+        .api-logo-main b { font-weight: 900; background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        @keyframes apiLgFloat { 0% { transform: translateY(-1.5px) scale(1); } 100% { transform: translateY(1.5px) scale(1.04); } }
+        @keyframes apiLgPulse { 0% { opacity: 0.55; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.35); } }
+
+        /* Copy button */
+        .api-copy-btn {
+            position: relative; overflow: hidden; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+            height: 40px; min-width: 112px; padding: 0 14px;
+            border-radius: 12px; cursor: pointer;
+            font-family: 'Orbitron', sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+            color: var(--primary-accent);
+            background: linear-gradient(145deg, rgba(var(--primary-rgb), 0.16), rgba(58,134,255,0.08));
+            border: 1px solid rgba(var(--primary-rgb), 0.5);
+            box-shadow: 0 0 14px rgba(var(--primary-rgb), 0.18), inset 0 1px 0 rgba(255,255,255,0.12);
+            transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .api-copy-btn:hover, .api-copy-btn.copied {
+            color: #02070f;
+            background: linear-gradient(100deg, var(--primary-accent), var(--secondary-accent));
+            border-color: var(--primary-accent);
+            box-shadow: 0 8px 22px rgba(var(--primary-rgb), 0.45);
+        }
+        .api-copy-btn:hover { transform: translateY(-2px); }
+        .api-copy-btn:active { transform: scale(0.94); }
+        .api-copy-btn.copied { transform: none; }
+        .api-copy-btn .ic-check { display: none; }
+        .api-copy-btn.copied .ic-copy { display: none; }
+        .api-copy-btn.copied .ic-check { display: block; animation: apiCheckPop 0.35s ease-out; }
+        .api-copy-shine { position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transform: translateX(-160%) skewX(-20deg); animation: cardShine 4s ease-in-out infinite; pointer-events: none; }
+        .api-copy-btn span, .api-copy-btn svg { position: relative; z-index: 1; }
+        @keyframes cardShine { 0%, 55% { transform: translateX(-160%) skewX(-20deg); } 85%, 100% { transform: translateX(330%) skewX(-20deg); } }
+        @keyframes apiCheckPop { 0% { transform: scale(0.3); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+        .api-item .api-copy-btn { width: 140px; }
+        @media (max-width: 480px) { .api-item .api-copy-btn { width: 124px; } }
+        .api-copy-btn .ic-dl { display: block; }
+        .api-copy-btn.copied .ic-dl { display: none; }
+        .api-logo-main { overflow: hidden; text-overflow: ellipsis; }
+        .api-type { margin-bottom: 0.7rem; }
+        .api-type span {
+            display: inline-block; padding: 3px 10px; border-radius: 7px;
+            font-size: 0.6rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--primary-accent);
+            background: rgba(var(--primary-rgb), 0.1);
+            border: 1px solid rgba(var(--primary-rgb), 0.28);
+        }
+        .api-list .api-item + .api-item { margin-top: 0; }
+        .api-sep { position: relative; height: 1px; margin: 1.1rem 6% 1.1rem; background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.55), transparent); box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.5); }
+        .api-sep::before { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; background: var(--primary-accent); box-shadow: 0 0 10px var(--primary-accent); transform: translate(-50%, -50%) rotate(45deg); animation: apiSepDiamond 2.6s ease-in-out infinite; }
+        @keyframes apiSepDiamond { 0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) rotate(45deg) scale(0.8); } 50% { opacity: 1; transform: translate(-50%, -50%) rotate(45deg) scale(1.25); } }
+        .api-url-mini { margin-top: 0.7rem; padding: 0.5rem 0.7rem; border-radius: 9px; background: rgba(0,0,0,0.3); border: 1px solid rgba(var(--primary-rgb), 0.12); font-family: Consolas, 'Courier New', monospace; font-size: 0.66rem; color: var(--text-muted); word-break: break-all; overflow-wrap: anywhere; line-height: 1.4; }
+        .api-note { text-align: center; color: var(--text-muted); font-size: 0.72rem; margin-top: 1.1rem; opacity: 0.8; }
+
+        footer { text-align: center; padding: 1.5rem 0 2.5rem; color: rgba(139, 148, 158, 0.6); font-size: 0.8rem; letter-spacing: 1px; }
+
+        @media (max-width: 768px) {
+            nav { padding: 0.5rem 3%; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+            .logo-img { width: 42px; height: 42px; }
+            .brand-name { font-size: 1.05rem; }
+            .brand-tagline { font-size: 0.52rem; letter-spacing: 2px; }
+            main { padding: 2rem 3% 1.5rem; }
+            .category-header h2 { font-size: 1.1rem; }
+            .api-panel { padding: 0.8rem; }
+        }
+        @media (max-width: 480px) {
+            .api-item { padding: 0.75rem; }
+            .api-emblem { width: 38px; height: 38px; }
+            .api-logo { gap: 8px; }
+            .api-logo-top { font-size: 0.5rem; letter-spacing: 3px; }
+            .api-logo-main { font-size: 0.7rem; letter-spacing: 0.5px; }
+            .api-copy-btn { height: 36px; min-width: 84px; padding: 0 11px; font-size: 0.6rem; }
+            .back-link { padding: 7px 10px; font-size: 0.72rem; }
+        }
+
+        /* ---- performance (no visual change) ---- */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        button, a { touch-action: manipulation; }
+        nav { transform: translateZ(0); }
+        .api-item { contain: layout style; }
+        .api-emblem { contain: layout; }
+        .api-emblem svg, .api-emblem-ring, .api-copy-shine, .api-sep::before { backface-visibility: hidden; }
+        .is-off .api-emblem svg,
+        .is-off .api-emblem-ring,
+        .is-off .api-copy-shine,
+        .api-sep.is-off::before { animation-play-state: paused; }
+
+        /* ---- Prompt box (inside download list) ---- */
+        .lp-input {
+            flex: 1; min-width: 0; height: 40px; padding: 0 14px; font-size: 0.9rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+            color: #fff; background: rgba(0,0,0,0.3); border: 1px solid rgba(var(--primary-rgb), 0.5); border-radius: 12px; outline: none;
+            font-family: 'Orbitron', sans-serif;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .lp-input:focus { border-color: var(--primary-accent); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2); }
+        .lp-input::placeholder { color: #4a5f8f; font-weight: 400; text-transform: none; letter-spacing: 0; }
+        @media (max-width: 480px) { .lp-input { height: 36px; font-size: 0.74rem; padding: 0 10px; } }
+    </style>
+</head>
+<body>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="dlS" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00e5ff"></stop><stop offset="1" stop-color="#3a86ff"></stop></linearGradient>
+            <linearGradient id="dlF" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00e5ff" stop-opacity="0.35"></stop><stop offset="1" stop-color="#3a86ff" stop-opacity="0.08"></stop></linearGradient>
+        </defs>
+    </svg>
+
+    <nav class="animate-fade-in-down">
+        <a href="../../index.html" class="logo" title="Dev Sohan">
+            <img decoding="async" src="../../profile.jpg" alt="Logo Profile" class="logo-img" width="50" height="50" fetchpriority="high">
+            <div class="logo-text">
+                <span class="brand-name">Dev Sohan</span>
+                <span class="brand-tagline">Official Website</span>
+            </div>
+        </a>
+    </nav>
+
+    <main>
+        <div class="category-header animate-fade-in-up" style="animation-delay: 0.1s;">
+            <h2>Downloads</h2>
+            <p>Free Fire TOPUP website part 3</p>
+        </div>
+
+        <div class="api-panel animate-fade-in-up" style="animation-delay: 0.2s;">
+            <div class="api-list">
+
+                <!-- FILE : FFX.html -->
+                <div class="api-item">
+                    <div class="api-item-head">
+                        <div class="api-logo">
+                            <div class="api-emblem">
+                                <span class="api-emblem-ring"></span>
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="url(#dlF)" stroke="url(#dlS)" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                                    <path d="M17 12h10l6 6v18H17z" fill="#fff"></path><path d="M27 12v6h6" fill="#00e5ff"></path><path d="M20 25h10M20 29h10M20 33h6" stroke="#030b16" stroke-width="1.6" stroke-linecap="round"></path>
+                                </svg>
+                            </div>
+                            <div class="api-logo-text">
+                                <span class="api-logo-top">FILE 01</span>
+                                <span class="api-logo-main">FFX.html</span>
+                            </div>
+                        </div>
+                        <button type="button" class="api-copy-btn dl-btn" data-dl-url="https://www.dropbox.com/scl/fi/u6i37dlfukoaup5fu8jm0/FFX.html?rlkey=yvlmzme1zcvapwuzwz3o8sels&amp;st=7b1cwjmj&amp;dl=1" data-dl-name="FFX.html" aria-label="Download FFX.html">
+                            <i class="api-copy-shine"></i>
+                            <svg class="ic-dl" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><polyline points="7 11 12 16 17 11"></polyline><path d="M5 20h14"></path></svg>
+                            <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg>
+                            <span>Download</span>
+                        </button>
+                    </div>
+                </div>
+
+<div class="api-sep"></div>
+
+                <!-- LINK : cron-job.org -->
+                <div class="api-item">
+                    <div class="api-item-head">
+                        <div class="api-logo">
+                            <div class="api-emblem">
+                                <span class="api-emblem-ring"></span>
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="url(#dlF)" stroke="url(#dlS)" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                                    <circle cx="24" cy="24" r="9" fill="#fff"></circle><path d="M24 18v6l4 3" stroke="#030b16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </div>
+                            <div class="api-logo-text">
+                                <span class="api-logo-top">LINK</span>
+                                <span class="api-logo-main">cron-job.org</span>
+                            </div>
+                        </div>
+                        <a class="api-copy-btn" href="https://cron-job.org/en/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" aria-label="Open cron-job.org">
+                            <i class="api-copy-shine"></i>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4L10 14"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+                            <span>Open</span>
+                        </a>
+                    </div>
+                </div>
+
+<div class="api-sep"></div>
+
+                <!-- LINK : render.com -->
+                <div class="api-item">
+                    <div class="api-item-head">
+                        <div class="api-logo">
+                            <div class="api-emblem">
+                                <span class="api-emblem-ring"></span>
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="url(#dlF)" stroke="url(#dlS)" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                                    <path d="M16 32a5 5 0 0 1-.5-9.97A7.5 7.5 0 0 1 30 20a5.5 5.5 0 0 1 1 10.9V32z" fill="#fff"></path>
+                                </svg>
+                            </div>
+                            <div class="api-logo-text">
+                                <span class="api-logo-top">LINK</span>
+                                <span class="api-logo-main">render.com</span>
+                            </div>
+                        </div>
+                        <a class="api-copy-btn" href="https://render.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" aria-label="Open render.com">
+                            <i class="api-copy-shine"></i>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4L10 14"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+                            <span>Open</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="api-sep"></div>
+
+                <!-- LINK : github.com -->
+                <div class="api-item">
+                    <div class="api-item-head">
+                        <div class="api-logo">
+                            <div class="api-emblem">
+                                <span class="api-emblem-ring"></span>
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="url(#dlF)" stroke="url(#dlS)" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                                    <path d="M20 17l-6 7 6 7M28 17l6 7-6 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </div>
+                            <div class="api-logo-text">
+                                <span class="api-logo-top">LINK</span>
+                                <span class="api-logo-main">github.com</span>
+                            </div>
+                        </div>
+                        <a class="api-copy-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" aria-label="Open github.com">
+                            <i class="api-copy-shine"></i>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4L10 14"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+                            <span>Open</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Dev Sohan. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        (function () {
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        e.target.classList.toggle('is-off', !e.isIntersecting);
+                    });
+                }, { rootMargin: '150px 0px' });
+                document.querySelectorAll('.api-item, .api-sep').forEach(function (el) { io.observe(el); });
+            }
+            document.querySelectorAll('.dl-btn[data-dl-url]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var a = document.createElement('a');
+                    a.href = btn.getAttribute('data-dl-url');
+                    a.setAttribute('download', btn.getAttribute('data-dl-name') || '');
+                    a.rel = 'noopener';
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(function () { document.body.removeChild(a); }, 1000);
+                    var label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Started!';
+                    setTimeout(function () {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Download';
+                    }, 1600);
+                });
+            });
+        })();
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2f22d53621574b0f9fa72e49d8caf091&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"></script>
+
+
+</body></html>

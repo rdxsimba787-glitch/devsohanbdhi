@@ -1,0 +1,8 @@
+[
+  {
+    "url": "wss://0.peerjs.com/peerjs?key=peerjs&id=devsohan-drop-v1-816082&token=6r6g5vckvmw&version=1.5.4",
+    "direction": "received",
+    "timestamp": "2026-12-24T06:45:43.219Z",
+    "payload": "{\"type\":\"OPEN\"}"
+  }
+]

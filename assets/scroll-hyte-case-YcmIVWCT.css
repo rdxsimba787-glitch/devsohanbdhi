@@ -1,0 +1,1 @@
+body:has(.case-inspection){overflow-x:clip}.case-inspection{z-index:1;background:#03040a;height:700vh;position:relative}.case-inspection-stage{background:radial-gradient(at 50% 52%,#19253b 0,#0a0e19 43%,#03050a 78%);height:100vh;position:sticky;top:0;overflow:hidden}.case-inspection-stage canvas{width:100%;height:100%;display:block}

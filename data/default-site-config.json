@@ -1,0 +1,361 @@
+{
+  "siteTitle": "Dev Sohan",
+  "siteDescription": "Dev Sohan - Creative Developer",
+  "maintenanceMode": false,
+  "maintenanceMessage": "We are currently updating the site. Please check back shortly.",
+  "telegramPopup": {
+    "enabled": true,
+    "title": "Join Official Channel",
+    "message": "Get latest updates, tools, and new versions directly on Telegram.",
+    "buttonText": "Join Telegram",
+    "url": "https://t.me/DevSohanAura"
+  },
+  "versions": [
+    {
+      "id": "web-1",
+      "label": "Version 1.0",
+      "description": "bio link website",
+      "dataVersion": "2.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-2",
+      "label": "Version 1.5",
+      "description": "ai website",
+      "dataVersion": "3.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-3",
+      "label": "Version 2.0",
+      "description": "Background Removal Tool",
+      "dataVersion": "4.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-4",
+      "label": "Version 2.5",
+      "description": "Premium Resources",
+      "dataVersion": "5.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-5",
+      "label": "Version 3.0",
+      "description": "Html security",
+      "dataVersion": "5.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-6",
+      "label": "Version 3.5",
+      "description": "YouTube video download",
+      "dataVersion": "6.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-7",
+      "label": "Version 4.0",
+      "description": "Premium bio",
+      "dataVersion": "6.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-8",
+      "label": "Version 4.5",
+      "description": "Picture direct link",
+      "dataVersion": "7.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-9",
+      "label": "Version 5.0",
+      "description": "Free website tools",
+      "dataVersion": "7.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-10",
+      "label": "Version 5.5",
+      "description": "Weather Web",
+      "dataVersion": "8.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-11",
+      "label": "Version 6.0",
+      "description": "Anime Web",
+      "dataVersion": "8.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-12",
+      "label": "Version 6.5",
+      "description": "temp web",
+      "dataVersion": "9.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-13",
+      "label": "Version 7.0",
+      "description": "Make download web",
+      "dataVersion": "9.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-14",
+      "label": "Version 7.5",
+      "description": "calling website",
+      "dataVersion": "10.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-15",
+      "label": "Version 8.0",
+      "description": "nasa web",
+      "dataVersion": "10.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-16",
+      "label": "Version 8.5",
+      "description": "web hosting",
+      "dataVersion": "11.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-17",
+      "label": "Version 9.0",
+      "description": "ff name style web",
+      "dataVersion": "11.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-18",
+      "label": "Version 9.5",
+      "description": "ff info checker",
+      "dataVersion": "12.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-19",
+      "label": "Version 10.0",
+      "description": "Free Fire TOPUP website",
+      "dataVersion": "12.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-20",
+      "label": "Version 10.5",
+      "description": "Free Fire TOPUP website 2",
+      "dataVersion": "13.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-21",
+      "label": "Version 11.0",
+      "description": "Free Fire TOPUP website 3",
+      "dataVersion": "13.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-22",
+      "label": "Version 11.5",
+      "description": "Free Fire TOPUP website 4",
+      "dataVersion": "14.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-23",
+      "label": "Version 12.0",
+      "description": "Free Fire TOPUP website 5",
+      "dataVersion": "14.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-24",
+      "label": "Version 12.5",
+      "description": "Free Fire TOPUP website 6",
+      "dataVersion": "15.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-25",
+      "label": "Version 13.0",
+      "description": "Free Fire TOPUP website 7",
+      "dataVersion": "15.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-26",
+      "label": "Version 13.5",
+      "description": "Free Fire TOPUP website 8",
+      "dataVersion": "16.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-27",
+      "label": "Version 14.0",
+      "description": "Free Fire TOPUP website 9",
+      "dataVersion": "16.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-28",
+      "label": "Version 14.5",
+      "description": "Nickname website",
+      "dataVersion": "17.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-29",
+      "label": "Version 15.0",
+      "description": "4v CPU 8GB Server Free",
+      "dataVersion": "17.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-30",
+      "label": "Version 15.5",
+      "description": "Unlimited file share",
+      "dataVersion": "18.0",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "web-31",
+      "label": "Version 16.0",
+      "description": "Guild Glory bot",
+      "dataVersion": "18.5",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    }
+  ],
+  "botVersions": [
+    {
+      "id": "bot-1",
+      "label": "Version 1.0",
+      "description": "Bot Version 1.0",
+      "dataBotVersion": "1",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "bot-2",
+      "label": "Version 2.0",
+      "description": "UID Checker bot",
+      "dataBotVersion": "2",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "bot-3",
+      "label": "Version 2.5",
+      "description": "temp bot",
+      "dataBotVersion": "25",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "bot-4",
+      "label": "Version 3.0",
+      "description": "Bot Version 3.0",
+      "dataBotVersion": "",
+      "href": "#",
+      "buttonText": "VIEW",
+      "visible": true
+    }
+  ],
+  "extras": [
+    {
+      "id": "extra-security",
+      "modal": "securityModal",
+      "label": "Version 1.0",
+      "description": "App Security",
+      "href": "https://t.me/DevSohanAura",
+      "buttonText": "VIEW",
+      "visible": true
+    },
+    {
+      "id": "extra-apk",
+      "modal": "customApkVersionsModal",
+      "label": "Version 1.0",
+      "description": "Custom VPN",
+      "href": "version%20html/custom%20apk%201.0/index.html",
+      "buttonText": "OPEN",
+      "visible": true
+    },
+    {
+      "id": "extra-github",
+      "modal": "githubProjectModal",
+      "label": "UID Checker Prompt For Ai",
+      "description": "Free Fire UID Checker API",
+      "href": "https://github.com/devsohanx/free-fire-uid-checker-api/",
+      "buttonText": "OPEN",
+      "visible": true
+    }
+  ]
+}

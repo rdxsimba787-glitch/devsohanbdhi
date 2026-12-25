@@ -1,0 +1,839 @@
+<!DOCTYPE html><html lang="en"><head><script data-sitesaver-shim="true" data-sitesaver-prefix="../../" src="../../offline-shim.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>AURA FFX — Create Your VPN App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --glass: rgba(255,255,255,0.07);
+      --glass-2: rgba(255,255,255,0.06);
+      --line: rgba(255,255,255,0.18);
+      --text: #ffffff;
+      --muted: #c4c4cc;
+      --accent: #ffffff;
+      --ok: #4ade9a;
+      --warn: #ffc761;
+      --err: #ff7b8a;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    /* soft light behind the glass, so the transparency is visible on black */
+    .scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; transform: translateZ(0); }
+    .scene i { position: absolute; border-radius: 50%; background: linear-gradient(145deg, #ffffff, #55555c 55%, #0c0c0e); -webkit-mask-image: radial-gradient(closest-side, #000 76%, transparent); mask-image: radial-gradient(closest-side, #000 76%, transparent); }
+    .scene i:nth-child(1) { width: 300px; height: 300px; left: calc(50% - 600px); top: 20px; opacity: .55; }
+    .scene i:nth-child(2) { width: 260px; height: 260px; right: calc(50% - 580px); top: 42%; opacity: .45; }
+    .scene i:nth-child(3) { width: 320px; height: 320px; left: calc(50% - 330px); bottom: -130px; opacity: .4; }
+    @media (max-width: 800px) {
+      .scene i:nth-child(1) { width: 240px; height: 240px; left: -80px; }
+      .scene i:nth-child(2) { width: 200px; height: 200px; right: -80px; }
+      .scene i:nth-child(3) { left: -60px; }
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 40px; }
+    .glass {
+      background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.035));
+      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+      border: 1px solid var(--line); border-top-color: rgba(255,255,255,.32);
+      border-radius: 26px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      background: rgba(255,255,255,.14); border: 1px solid var(--line); }
+    .status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 10px currentColor; color: var(--warn); }
+    .dot.ready { background: var(--ok); color: var(--ok); }
+    .dot.err { background: var(--err); color: var(--err); }
+
+    .grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 16px; align-items: start; }
+    .card { padding: 22px; }
+    .preview { position: sticky; top: 16px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: minmax(0,1fr); } .preview { position: static; } }
+
+    h1 { font-size: 22px; line-height: 1.35; margin: 0 0 20px; font-weight: 700; }
+    h2 { font-size: 16px; margin: 0 0 14px; font-weight: 600; }
+    .field { margin-bottom: 22px; }
+    .label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .counter, .help { font-size: 13px; font-weight: 400; color: var(--muted); }
+    .help { margin: -4px 0 10px; }
+
+    input[type="text"], input[type="password"] {
+      width: 100%; font: inherit; font-size: 16px; color: var(--text);
+      background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 15px;
+      padding: 13px 15px; outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,255,255,.14); }
+    input::placeholder { color: #8e8e96; }
+
+    .photo-row { position: relative; }
+    .photo-box { display: flex; align-items: center; gap: 13px; padding: 12px 14px; cursor: pointer;
+      background: var(--glass-2); border: 1px dashed rgba(255,255,255,.28); border-radius: 17px; transition: background .2s, border-color .2s; }
+    .photo-box:hover { background: rgba(255,255,255,.11); border-color: var(--accent); }
+    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .file-input:focus-visible + .photo-box { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .thumb { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; background: rgba(255,255,255,.1); border: 1px solid var(--line); }
+    .photo-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .photo-text { flex: 1; min-width: 0; }
+    .clear-btn { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      font: inherit; font-size: 13px; color: var(--text); background: rgba(0,0,0,.7); border: 1px solid var(--line);
+      border-radius: 10px; padding: 5px 12px; cursor: pointer; }
+    .clear-btn:hover { border-color: var(--err); }
+    .photo-row.has-photo .photo-box { padding-right: 90px; }
+
+    .preset-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 9px; }
+    .preset-btn { aspect-ratio: 1; display: grid; place-items: center; cursor: pointer; color: var(--text);
+      background: var(--glass-2); border: 1px solid var(--line); border-radius: 17px; transition: background .2s, box-shadow .2s, transform .15s; }
+    .preset-btn:hover { background: rgba(255,255,255,.13); }
+    .preset-btn:active { transform: scale(.95); }
+    .preset-btn.active { background: rgba(255,255,255,.22); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 22px rgba(255,255,255,.32); }
+    .preset-btn:focus-visible, .btn-primary:focus-visible, .btn-download:focus-visible, .clear-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .empty { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+
+    .btn-primary { width: 100%; padding: 15px 18px; font: inherit; cursor: pointer; }
+
+    /* main button: glass pill with a light rim that travels around it */
+    .btn-wrap { position: relative; isolation: isolate; overflow: hidden; contain: paint; padding: 2px; border-radius: 999px; background: #55555c;
+      box-shadow: 0 0 28px rgba(255,255,255,.2), 0 12px 30px rgba(0,0,0,.6); transition: transform .18s; }
+    .btn-spin { position: absolute; z-index: -1; left: -5%; top: 50%; width: 110%; aspect-ratio: 1; margin-top: -55%; pointer-events: none;
+      background: conic-gradient(from 120deg, #55555c, #fff 18%, #55555c 36%, #55555c 56%, #fff 72%, #55555c);
+      animation: spin 4s linear infinite; will-change: transform; }
+    .btn-primary {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 58px; border-radius: 999px; border: 0;
+      color: #fff; font-size: 18px; font-weight: 800; letter-spacing: .02em;
+      background: linear-gradient(180deg, #38383e, #121214 55%, #1d1d21);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -10px 20px rgba(255,255,255,.05);
+      touch-action: manipulation;
+    }
+    .btn-primary::before { content: ""; width: 21px; height: 21px; flex-shrink: 0; background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h6l-1 8 9-12h-6l1-8z'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h6l-1 8 9-12h-6l1-8z'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .btn-primary::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%);
+      transform: translateX(-100%); transition: transform .7s ease; }
+    @media (hover: hover) {
+      .btn-wrap:hover { transform: translateY(-2px); box-shadow: 0 0 44px rgba(255,255,255,.34), 0 16px 36px rgba(0,0,0,.65); }
+      .btn-primary:hover:not(:disabled)::after { transform: translateX(100%); }
+    }
+    .btn-wrap:active { transform: scale(.975); }
+    .btn-primary:active:not(:disabled)::after { transform: translateX(100%); }
+    .btn-primary:disabled { color: rgba(255,255,255,.55); cursor: not-allowed; }
+    .btn-primary:disabled ~ .btn-spin { animation-play-state: paused; opacity: .35; }
+    .btn-primary:focus-visible { outline-offset: -6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .queue-card { display: none; margin-top: 16px; padding: 15px; border-radius: 18px; background: rgba(0,0,0,.35); border: 1px solid var(--line); }
+    .queue-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .queue-title { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+    .queue-badge { font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .queue-sub { font-size: 13px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+    .bar-bg { height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); margin-top: 12px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0; border-radius: 99px; background-color: #fff; transition: width .4s ease; }
+
+    /* download button */
+    .btn-download { display: none; position: relative; isolation: isolate; overflow: hidden; margin-top: 16px; padding: 2px; border-radius: 24px;
+      background: rgba(74,222,154,.35); color: #fff; text-decoration: none; box-shadow: 0 0 34px rgba(74,222,154,.28), 0 14px 32px rgba(0,0,0,.55); transition: transform .18s; }
+    .btn-download::before { content: ""; position: absolute; z-index: -1; left: -5%; top: 50%; width: 110%; aspect-ratio: 1; margin-top: -55%;
+      background: conic-gradient(transparent, #4ade9a 18%, transparent 36%, transparent 56%, #b9ffdc 72%, transparent); animation: spin 3.5s linear infinite; }
+    .btn-download.show { display: block; animation: pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+    .btn-download:active { transform: scale(.975); }
+    .btn-download:focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; }
+    .dl-in { display: flex; align-items: center; gap: 13px; padding: 13px 14px; border-radius: 22px; background: linear-gradient(160deg, #12291f, #07100c 70%); box-shadow: inset 0 1px 0 rgba(255,255,255,.16); }
+    .dl-icon { width: 50px; height: 50px; border-radius: 15px; }
+    .dl-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .dl-title { font-size: 17px; font-weight: 800; white-space: nowrap; }
+    .dl-file { font-size: 12px; color: #a9d8c1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dl-arrow { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: var(--ok); box-shadow: 0 0 22px rgba(74,222,154,.55); }
+    @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+
+    /* richer download button: light sweep, bigger arrow with pulse rings */
+    .dl-in { position: relative; overflow: hidden; text-align: left; }
+    .dl-in::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(185,255,220,.28) 50%, transparent 62%); transform: translateX(-110%); animation: sweep 2.6s ease-in-out infinite; }
+    .dl-arrow { position: relative; width: 54px; height: 54px; }
+    .dl-arrow::before, .dl-arrow::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ok); pointer-events: none; animation: ping 2s ease-out infinite; }
+    .dl-arrow::after { animation-delay: 1s; }
+    /* premium arrow: turning light ring around a glossy emerald orb */
+    .dl-arrow { width: 62px; height: 62px; background: none; box-shadow: none; }
+    .dl-halo { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 5%, #4ade9a 30%, #fff 42%, transparent 50%, transparent 55%, #4ade9a 80%, #fff 92%, transparent);
+      -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); animation: spin 2.4s linear infinite; }
+    .dl-orb { position: absolute; inset: 6px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+      background: radial-gradient(circle at 32% 24%, #f0fff7, #8dffc6 28%, #34d98b 62%, #0f9d63);
+      box-shadow: 0 0 24px rgba(74,222,154,.7), 0 6px 12px rgba(0,0,0,.45), inset 0 2px 2px rgba(255,255,255,.85), inset 0 -5px 9px rgba(0,70,44,.55); }
+    .dl-orb::after { content: ""; position: absolute; left: 18%; right: 18%; top: 5%; height: 34%; border-radius: 50%; background: linear-gradient(rgba(255,255,255,.65), rgba(255,255,255,0)); pointer-events: none; }
+    .dl-orb svg { position: relative; z-index: 1; }
+    .dl-fall { animation: fall 1.7s cubic-bezier(.5,0,.3,1) infinite; }
+    .dl-tray { animation: catch 1.7s ease infinite; }
+    @keyframes fall { 0% { transform: translateY(-15px); opacity: 0; } 25% { opacity: 1; } 45%, 68% { transform: translateY(0); opacity: 1; } 55% { transform: translateY(1.5px); } 92%, 100% { transform: translateY(9px); opacity: 0; } }
+    @keyframes catch { 0%, 42%, 75%, 100% { transform: translateY(0); } 54% { transform: translateY(1.8px); } }
+    @media (max-width: 360px) { .dl-in { gap: 9px; padding: 11px 10px; } .dl-icon { width: 42px; height: 42px; } .dl-arrow { width: 52px; height: 52px; } .dl-title { font-size: 15px; } }
+    @keyframes sweep { 55%, 100% { transform: translateX(110%); } }
+    @keyframes ping { from { transform: scale(1); opacity: .8; } to { transform: scale(1.55); opacity: 0; } }
+
+    /* reveal screen when the app is ready */
+    .loader.finishing .stage { animation: charge .9s ease-in both; }
+    .loader.won { cursor: pointer; }
+    .loader.won .loader-box { display: none; }
+    .win { display: none; position: relative; z-index: 1; margin: auto; width: 100%; max-width: 390px; padding: 18px 20px 24px; flex-direction: column; align-items: center; text-align: center; }
+    .loader.won .win { display: flex; }
+    .loader.won::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 35%, rgba(74,222,154,.28), transparent 62%); animation: fade .8s ease both; }
+    .loader.won .spark { background: #8affc4; }
+    .flash { position: fixed; inset: 0; pointer-events: none; background: #eafff4; opacity: 0; }
+    .loader.won .flash { animation: flash .7s ease-out; }
+    .hero { position: relative; width: 230px; height: 220px; display: grid; place-items: center; flex-shrink: 0; }
+    .hero > * { position: absolute; }
+    .rays { width: 330px; height: 330px; border-radius: 50%; pointer-events: none; background: repeating-conic-gradient(rgba(138,255,196,.3) 0 7deg, transparent 7deg 24deg);
+      -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent); mask-image: radial-gradient(closest-side, #000 20%, transparent); animation: spin 14s linear infinite; }
+    .shock { width: 130px; height: 130px; border-radius: 50%; border: 2px solid var(--ok); opacity: 0; pointer-events: none; animation: shock 1.1s .1s ease-out both; }
+    .shock.late { animation-delay: .35s; }
+    .badge-wrap { animation: arrive .8s .1s cubic-bezier(.2,1.5,.4,1) both; }
+    .prize { width: 124px; height: 124px; border-radius: 36px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(160deg, #1d4635, #09140f); border: 2px solid rgba(138,255,196,.8); box-shadow: 0 0 50px rgba(74,222,154,.55); animation: hover 3s ease-in-out infinite; }
+    .prize img { width: 100%; height: 100%; object-fit: cover; }
+    .prize svg { width: 70px; height: 70px; }
+    .tick { position: absolute; right: -12px; bottom: -12px; width: 46px; height: 46px; border-radius: 50%; background: var(--ok); border: 3px solid #04140c; display: grid; place-items: center; animation: arrive .6s .65s cubic-bezier(.2,1.6,.4,1) both; }
+    .tick path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw .5s 1s ease forwards; }
+    .bit { left: 50%; top: 50%; width: 8px; height: 14px; margin: -7px 0 0 -4px; border-radius: 3px; opacity: 0; pointer-events: none; animation: burst 1.5s cubic-bezier(.15,.7,.35,1) both; }
+    .win-title { margin: 6px 0 0; font-size: 28px; font-weight: 800; animation: up .6s .55s ease both; }
+    .win-name { max-width: 100%; color: #a9d8c1; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: up .6s .7s ease both; }
+    .win-slot { width: 100%; margin-top: 8px; min-height: 90px; animation: up .7s .9s cubic-bezier(.2,1.4,.4,1) both; }
+    @keyframes charge { 55% { transform: scale(1.12); } 100% { transform: scale(.25); opacity: 0; } }
+    @keyframes flash { 0% { opacity: .75; } 100% { opacity: 0; } }
+    @keyframes shock { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+    @keyframes arrive { from { transform: scale(0) rotate(-25deg); opacity: 0; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes up { from { transform: translateY(34px); opacity: 0; } }
+    @keyframes burst { 0% { transform: translate(0,0) rotate(0) scale(.4); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); opacity: 0; } }
+
+    /* full screen waiting animation */
+    body.busy { overflow: hidden; }
+    body.busy .wrap { filter: blur(12px); }
+    body.busy .btn-spin { animation-play-state: paused; }
+    .loader { position: fixed; inset: 0; z-index: 10; display: flex; overflow: auto; background: rgba(0,0,0,.82); animation: fade .35s ease both; touch-action: manipulation; }
+    .loader[hidden] { display: none; }
+    .loader-box { position: relative; margin: auto; padding: 24px 20px; width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .stage { position: relative; width: 230px; height: 230px; display: grid; place-items: center; }
+    .stage > * { position: absolute; }
+    .halo { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.4), transparent); animation: breathe 2.8s ease-in-out infinite; }
+    .orbit { inset: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); animation: spin 5s linear infinite; }
+    .orbit::before { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 3px rgba(255,255,255,.8); }
+    .orbit.two { inset: 26px; animation-duration: 3.2s; animation-direction: reverse; }
+    .orbit.two::before { width: 6px; height: 6px; margin-left: -3px; top: -3px; }
+    .ring { width: 150px; height: 150px; transform: rotate(-90deg); }
+    .ring circle { fill: none; stroke-width: 4; }
+    .ring .track { stroke: rgba(255,255,255,.12); }
+    .ring .fill { stroke: #fff; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .3s linear; }
+    .core { width: 104px; height: 104px; border-radius: 32px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.35); animation: hover 3s ease-in-out infinite; }
+    .core img { width: 100%; height: 100%; object-fit: cover; }
+    .percent { margin-top: 18px; font-size: 46px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .load-name { max-width: 100%; font-size: 15px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .load-step { margin-top: 16px; min-height: 27px; font-size: 18px; font-weight: 700; }
+    .load-step.swap { animation: swap .5s ease both; }
+    .wave { display: flex; align-items: center; gap: 5px; height: 30px; margin-top: 12px; }
+    .wave i { width: 4px; height: 26px; border-radius: 4px; background: #fff; animation: wave 1.1s ease-in-out infinite; }
+    .queue-chip { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 10px 20px 10px 10px; border-radius: 99px; background: rgba(255,199,97,.14); border: 1px solid rgba(255,199,97,.55); font-size: 14px; font-weight: 600; animation: pop .4s ease both; }
+    .queue-chip[hidden] { display: none; }
+    .queue-chip b { min-width: 42px; height: 42px; padding: 0 8px; border-radius: 99px; display: grid; place-items: center; background: var(--warn); color: #201400; font-size: 18px; font-weight: 800; }
+    .load-hint { margin-top: 18px; font-size: 13px; color: #8e8e96; }
+    .spark { position: absolute; bottom: -10px; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: 0; pointer-events: none; animation: rise linear infinite; }
+    .ripple { position: fixed; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 2px solid #fff; pointer-events: none; animation: ripple .7s ease-out forwards; }
+    @keyframes fade { from { opacity: 0; } }
+    @keyframes breathe { 0%,100% { transform: scale(.85); opacity: .55; } 50% { transform: scale(1.35); opacity: 1; } }
+    @keyframes hover { 0%,100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
+    @keyframes swap { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes wave { 0%,100% { transform: scaleY(.25); opacity: .45; } 50% { transform: scaleY(1); opacity: 1; } }
+    @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .7; } 100% { transform: translateY(-100vh); opacity: 0; } }
+    @keyframes ripple { from { transform: scale(.15); opacity: .9; } to { transform: scale(1.4); opacity: 0; } }
+
+    .phone-frame { max-width: 320px; margin: 0 auto; padding: 14px 12px 18px; border-radius: 36px;
+      background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.28); }
+    .notch { width: 70px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.2); margin: 0 auto 14px; }
+    .mock { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 12px; margin-top: 11px; }
+    .caption { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .row { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .icon-box { width: 52px; height: 52px; border-radius: 15px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; background: rgba(255,255,255,.12); border: 1px solid var(--line); }
+    .logo-box { width: 36px; height: 36px; border-radius: 10px; }
+    .clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 14px; font-weight: 700; }
+    .grow { flex: 1; }
+    .mock-badge { font-size: 11px; font-weight: 700; color: #06281a; background: var(--ok); padding: 2px 9px; border-radius: 99px; }
+    .qs-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .qs-item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); min-width: 0; }
+    .qs-item span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qs-item.mine { color: #fff; font-weight: 700; }
+    .qs-circle { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fff; }
+    .qs-circle.off { background: rgba(255,255,255,.1); border: 1px solid var(--line); }
+
+    @media (max-width: 800px), (pointer: coarse) {
+      .glass { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 8px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08); }
+    }
+    .preset-btn, .photo-box { touch-action: manipulation; }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: rgba(22,22,24,.94); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .tick path { stroke-dashoffset: 0; } }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="wrap">
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"></path><path d="M9 12l2.2 2.2L15.5 10"></path></svg>
+        </div>
+        AURA FFX
+      </div>
+      <div class="status" role="status">
+        <span class="dot ready" id="statusDot"></span>
+        <span id="serverStatus">Server online</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card glass">
+        <h1>Create your own VPN app</h1>
+        <form id="buildForm">
+          <div class="field">
+            <label class="label" for="appNameInput">App name <span class="counter" id="nameCount">0/24</span></label>
+            <input id="appNameInput" type="text" maxlength="24" placeholder="Enter your name..." pattern=".*\S.*" title="Enter your name" autocomplete="off" required="">
+          </div>
+
+          <div class="field">
+            <div class="label">App photo <span class="counter">Optional</span></div>
+            <div class="photo-row" id="photoRow">
+              <input id="photoInput" class="file-input" type="file" accept="image/*">
+              <label class="photo-box" for="photoInput">
+                <div class="thumb" id="uploadThumb"><span style="font-size:24px;">+</span></div>
+                <div class="photo-text">
+                  <div class="photo-name" id="photoName">Choose a photo</div>
+                  <div class="counter">This becomes your app icon</div>
+                </div>
+              </label>
+              <button type="button" class="clear-btn" id="clearPhotoBtn">Remove</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label">Button style</div>
+            <p class="help">This symbol appears in your phone's Quick Settings panel.</p>
+            <div class="preset-grid" id="presetGrid"><button type="button" data-id="1" class="preset-btn" aria-label="Style 1" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12,2 A10,10 0 1,0 12,22 A10,10 0 1,0 12,2 Z M3.5,9.2 H7.8 L6.8,11.4 H3.0 Z M20.5,9.2 H16.2 L17.2,11.4 H21.0 Z M12,5.2 L6.6,18.2 H9.6 L10.6,15.6 H13.4 L14.4,18.2 H17.4 L12,5.2 Z M12,9.1 L12.8,13.0 H11.2 L12,9.1 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button><button type="button" data-id="2" class="preset-btn" aria-label="Style 2" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12,2 A10,10 0 1,0 12,22 A10,10 0 1,0 12,2 Z M4.4,14.8 A8.2,8.2 0 0,1 11.4,3.8 V5.5 A6.5,6.5 0 0,0 5.9,14.1 Z M19.6,9.2 A8.2,8.2 0 0,1 12.6,20.2 V18.5 A6.5,6.5 0 0,0 18.1,9.9 Z M12,6.0 L7.2,17.6 H9.9 L12,12.2 L14.1,17.6 H16.8 L12,6.0 Z M10.2,14.8 L12,13.4 L13.8,14.8 L13.0,16.5 H11.0 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button><button type="button" data-id="3" class="preset-btn" aria-label="Style 3" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12,1.8 L20.8,5.2 V12.2 C20.8,17.4 16.9,21.3 12,22.4 C7.1,21.3 3.2,17.4 3.2,12.2 V5.2 L12,1.8 Z M5.1,6.4 V12.1 C5.1,16.0 8.0,19.2 12,20.3 C16.0,19.2 18.9,16.0 18.9,12.1 V6.4 L12,3.7 L5.1,6.4 Z M6.4,7.4 L12,5.2 L17.6,7.4 V12.0 C17.6,15.1 15.3,17.8 12,18.8 C8.7,17.8 6.4,15.1 6.4,12.0 V7.4 Z M12,7.2 L8.0,16.4 H10.3 L11.1,14.3 H12.9 L13.7,16.4 H16.0 L12,7.2 Z M12,10.2 L12.5,12.6 H11.5 L12,10.2 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button><button type="button" data-id="4" class="preset-btn" aria-label="Style 4" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12,2 A10,10 0 1,0 12,22 A10,10 0 1,0 12,2 Z M12,5.4 L6.9,17.4 H9.9 L14.6,11.6 L12.6,6.8 L12,5.4 Z M15.3,13.0 L11.6,17.4 H17.1 L15.3,13.0 Z M12,9.2 L12.7,11.2 L10.7,13.6 L12,9.2 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button><button type="button" data-id="5" class="preset-btn" aria-label="Style 5" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12,2 A10,10 0 1,0 12,22 A10,10 0 1,0 12,2 Z M10.7,5.6 H12.8 L14.5,10.7 L13.1,11.6 L11.9,8.1 L9.9,13.1 L8.7,13.2 L11.4,6.4 Z M8.1,15.3 L9.0,15.4 L8.4,16.9 L9.3,17.4 H6.3 L7.3,16.9 Z M13.9,13.6 L15.3,12.6 L16.6,16.9 L17.6,17.4 H14.1 L14.9,16.9 Z M6.7,12.5 C7.1,11.8 7.9,11.9 7.6,12.5 C7.0,13.7 8.4,14.3 10.8,13.7 C13.5,12.9 15.7,11.2 17.7,9.6 C16.2,11.7 14.1,13.7 11.3,14.8 C8.2,15.9 6.0,14.6 6.7,12.5 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button><button type="button" data-id="6" class="preset-btn" aria-label="Style 6" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12,2 L19.1,4.9 L22,12 L19.1,19.1 L12,22 L4.9,19.1 L2,12 L4.9,4.9 L12,2 Z M12,4.1 L6.4,6.4 L4.1,12 L6.4,17.6 L12,19.9 L17.6,17.6 L19.9,12 L17.6,6.4 L12,4.1 Z M12,5.5 L7.1,17.3 H10.0 L12,12.2 L14.0,17.3 H16.9 L12,5.5 Z M10.1,14.3 L12,12.9 L13.9,14.3 L13.1,16.1 H10.9 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button><button type="button" data-id="7" class="preset-btn" aria-label="Style 7" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12,2 A10,10 0 1,0 12,22 A10,10 0 1,0 12,2 Z M3.4,15.8 L15.8,3.4 L17.2,4.6 L4.6,17.2 Z M11.4,5.8 L6.6,17.8 H9.5 L11.4,12.6 V5.8 Z M12.8,6.4 V12.6 L14.6,17.8 H17.4 L12.8,6.4 Z M9.6,14.6 H14.4 L13.6,16.5 H10.4 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button><button type="button" data-id="8" class="preset-btn" aria-label="Style 8" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12,2 A10,10 0 1,0 12,22 A10,10 0 1,0 12,2 Z M8.4,6.2 L10.3,4.3 L12,5.8 L13.7,4.3 L15.6,6.2 L14.4,7.7 H9.6 Z M12,8.4 L6.8,18.4 H9.8 L12,13.4 L14.2,18.4 H17.2 L12,8.4 Z M4.0,12.0 L6.8,10.6 L6.0,13.5 Z M20.0,12.0 L17.2,10.6 L18.0,13.5 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button><button type="button" data-id="9" class="preset-btn" aria-label="Style 9" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12,2 A10,10 0 1,0 12,22 A10,10 0 1,0 12,2 Z M12,3.4 A8.6,8.6 0 1,0 12,20.6 A8.6,8.6 0 1,0 12,3.4 Z M12,4.3 A7.7,7.7 0 1,0 12,19.7 A7.7,7.7 0 1,0 12,4.3 Z M12,6.2 L7.3,17.2 H9.9 L12,11.9 L14.1,17.2 H16.7 L12,6.2 Z M12,13.7 L10.2,15.8 L12,17.8 L13.8,15.8 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button><button type="button" data-id="10" class="preset-btn active" aria-label="Style 10" aria-pressed="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M10.4,2 H13.6 L14.2,3.8 C15.1,4.0 15.9,4.4 16.6,4.9 L18.3,4.0 L20.5,6.2 L19.5,7.9 C20.0,8.6 20.3,9.4 20.5,10.3 L22.2,10.9 V13.9 L20.4,14.5 C20.2,15.4 19.8,16.2 19.3,16.9 L20.2,18.6 L18.0,20.8 L16.3,19.8 C15.6,20.3 14.8,20.6 13.9,20.8 L13.3,22.4 H10.3 L9.7,20.6 C8.8,20.4 8.0,20.0 7.3,19.5 L5.6,20.4 L3.4,18.2 L4.4,16.5 C3.9,15.8 3.6,15.0 3.4,14.1 L1.8,13.5 V10.5 L3.6,9.9 C3.8,9.0 4.2,8.2 4.7,7.5 L3.8,5.8 L6.0,3.6 L7.7,4.6 C8.4,4.1 9.2,3.8 10.1,3.6 L10.4,2 Z M12,6.0 L7.2,17.6 H9.9 L10.8,15.3 H13.2 L14.1,17.6 H16.8 L12,6.0 Z M12,9.4 L12.7,13.1 H11.3 L12,9.4 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div>
+          </div>
+
+          <div id="passcodeWrap" class="field" style="display:none;">
+            <label class="label" for="passcodeInput">Passcode</label>
+            <input id="passcodeInput" type="password" placeholder="Enter passcode">
+          </div>
+
+          <div class="btn-wrap">
+            <button type="submit" class="btn-primary" id="buildBtn">Create App</button>
+            <i class="btn-spin" aria-hidden="true"></i>
+          </div>
+        </form>
+
+        <div class="queue-card" id="queueCard" aria-live="polite">
+          <div class="queue-top">
+            <div class="queue-title" id="qTitle"></div>
+            <div class="queue-badge" id="qBadge"></div>
+          </div>
+          <div class="queue-sub" id="qSub"></div>
+          <div class="bar-bg"><div class="bar-fill" id="qBar"></div></div>
+        </div>
+
+        <!--download button--><a id="downloadBtn" class="btn-download" href="#" download="">
+          <span class="dl-in">
+            <span class="icon-box dl-icon" id="dlIcon"></span>
+            <span class="dl-text"><span class="dl-title">Download APK</span><span class="dl-file" id="dlName"></span></span>
+            <span class="dl-arrow" aria-hidden="true">
+              <span class="dl-halo"></span>
+              <span class="dl-orb"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#03251a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><g class="dl-fall"><path d="M12 3.5v10.5M7.5 9.7L12 14.2l4.5-4.5"></path></g><path class="dl-tray" d="M5 16.5V18a2.5 2.5 0 002.5 2.5h9A2.5 2.5 0 0019 18v-1.5"></path></svg></span>
+            </span>
+          </span>
+        </a>
+      </section>
+
+      <aside class="card preview glass">
+        <h2>Preview</h2>
+        <div class="phone-frame">
+          <div class="notch"></div>
+          <div class="caption">Inside the app</div>
+          <div class="mock row" style="margin-top:0">
+            <div class="thumb logo-box" id="mockHeaderLogo" style="border-radius: 10px;"><svg viewBox="0 0 24 24" width="23" height="23"><path d="M10.4,2 H13.6 L14.2,3.8 C15.1,4.0 15.9,4.4 16.6,4.9 L18.3,4.0 L20.5,6.2 L19.5,7.9 C20.0,8.6 20.3,9.4 20.5,10.3 L22.2,10.9 V13.9 L20.4,14.5 C20.2,15.4 19.8,16.2 19.3,16.9 L20.2,18.6 L18.0,20.8 L16.3,19.8 C15.6,20.3 14.8,20.6 13.9,20.8 L13.3,22.4 H10.3 L9.7,20.6 C8.8,20.4 8.0,20.0 7.3,19.5 L5.6,20.4 L3.4,18.2 L4.4,16.5 C3.9,15.8 3.6,15.0 3.4,14.1 L1.8,13.5 V10.5 L3.6,9.9 C3.8,9.0 4.2,8.2 4.7,7.5 L3.8,5.8 L6.0,3.6 L7.7,4.6 C8.4,4.1 9.2,3.8 10.1,3.6 L10.4,2 Z M12,6.0 L7.2,17.6 H9.9 L10.8,15.3 H13.2 L14.1,17.6 H16.8 L12,6.0 Z M12,9.4 L12.7,13.1 H11.3 L12,9.4 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></div>
+            <div class="clip grow" id="mockHeaderName">Your Name</div>
+            <div class="mock-badge">On</div>
+          </div>
+
+          <div class="caption" style="margin-top:16px">Home screen</div>
+          <div class="mock row" style="margin-top:0">
+            <div class="icon-box" id="mockAppIcon"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M10.4,2 H13.6 L14.2,3.8 C15.1,4.0 15.9,4.4 16.6,4.9 L18.3,4.0 L20.5,6.2 L19.5,7.9 C20.0,8.6 20.3,9.4 20.5,10.3 L22.2,10.9 V13.9 L20.4,14.5 C20.2,15.4 19.8,16.2 19.3,16.9 L20.2,18.6 L18.0,20.8 L16.3,19.8 C15.6,20.3 14.8,20.6 13.9,20.8 L13.3,22.4 H10.3 L9.7,20.6 C8.8,20.4 8.0,20.0 7.3,19.5 L5.6,20.4 L3.4,18.2 L4.4,16.5 C3.9,15.8 3.6,15.0 3.4,14.1 L1.8,13.5 V10.5 L3.6,9.9 C3.8,9.0 4.2,8.2 4.7,7.5 L3.8,5.8 L6.0,3.6 L7.7,4.6 C8.4,4.1 9.2,3.8 10.1,3.6 L10.4,2 Z M12,6.0 L7.2,17.6 H9.9 L10.8,15.3 H13.2 L14.1,17.6 H16.8 L12,6.0 Z M12,9.4 L12.7,13.1 H11.3 L12,9.4 Z" fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd"></path></svg></div>
+            <div class="clip" id="mockHomeName">Your Name</div>
+          </div>
+
+          <div class="caption" style="margin-top:16px">Quick Settings</div>
+          <div class="mock qs-row" style="margin-top:0">
+            <div class="qs-item">
+              <div class="qs-circle off"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#fff" d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm4-8h2v-4h-2v4z"></path></svg></div>
+              <span>Mobile Data</span>
+            </div>
+            <div class="qs-item mine">
+              <div class="qs-circle" id="mockQsTile"><svg viewBox="0 0 24 24" width="25" height="25"><path d="M10.4,2 H13.6 L14.2,3.8 C15.1,4.0 15.9,4.4 16.6,4.9 L18.3,4.0 L20.5,6.2 L19.5,7.9 C20.0,8.6 20.3,9.4 20.5,10.3 L22.2,10.9 V13.9 L20.4,14.5 C20.2,15.4 19.8,16.2 19.3,16.9 L20.2,18.6 L18.0,20.8 L16.3,19.8 C15.6,20.3 14.8,20.6 13.9,20.8 L13.3,22.4 H10.3 L9.7,20.6 C8.8,20.4 8.0,20.0 7.3,19.5 L5.6,20.4 L3.4,18.2 L4.4,16.5 C3.9,15.8 3.6,15.0 3.4,14.1 L1.8,13.5 V10.5 L3.6,9.9 C3.8,9.0 4.2,8.2 4.7,7.5 L3.8,5.8 L6.0,3.6 L7.7,4.6 C8.4,4.1 9.2,3.8 10.1,3.6 L10.4,2 Z M12,6.0 L7.2,17.6 H9.9 L10.8,15.3 H13.2 L14.1,17.6 H16.8 L12,6.0 Z M12,9.4 L12.7,13.1 H11.3 L12,9.4 Z" fill="#08080a" fill-rule="evenodd" clip-rule="evenodd"></path></svg></div>
+              <span id="mockTileName">Your Name</span>
+            </div>
+            <div class="qs-item">
+              <div class="qs-circle off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9.5a12 12 0 0 1 16 0M7.5 13.5a7 7 0 0 1 9 0M12 18h.01"></path></svg></div>
+              <span>Wi-Fi</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="loader" id="loader" role="dialog" aria-modal="true" aria-label="Creating your app" tabindex="-1" hidden="">
+    <div class="loader-box">
+      <div class="stage">
+        <div class="halo"></div>
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+        <svg class="ring" viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="47"></circle><circle class="fill" id="ringFill" cx="50" cy="50" r="47" pathLength="100"></circle></svg>
+        <div class="core" id="loadIcon"></div>
+      </div>
+      <div class="percent" id="loadPct">0%</div>
+      <div class="load-name" id="loadName"></div>
+      <div class="load-step" id="loadStep" aria-live="polite"></div>
+      <div class="wave" aria-hidden="true"><i style="animation-delay: 0s;"></i><i style="animation-delay: -0.13s;"></i><i style="animation-delay: -0.26s;"></i><i style="animation-delay: -0.39s;"></i><i style="animation-delay: -0.52s;"></i><i style="animation-delay: -0.65s;"></i><i style="animation-delay: -0.78s;"></i><i style="animation-delay: 0s;"></i><i style="animation-delay: -0.13s;"></i><i style="animation-delay: -0.26s;"></i><i style="animation-delay: -0.39s;"></i><i style="animation-delay: -0.52s;"></i><i style="animation-delay: -0.65s;"></i></div>
+      <div class="queue-chip" id="queueChip" aria-live="polite" hidden=""><b id="queuePos"></b> Your position in line</div>
+      <div class="load-hint">Keep this page open. Tap anywhere to play.</div>
+    </div>
+    <div class="flash" aria-hidden="true"></div>
+    <div class="win">
+      <div class="hero" id="hero">
+        <div class="rays"></div>
+        <div class="shock"></div>
+        <div class="shock late"></div>
+        <div class="badge-wrap">
+          <div class="prize" id="prize"></div>
+          <div class="tick"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#04140c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+        </div>
+      </div>
+      <h2 class="win-title">Your app is ready</h2>
+      <div class="win-name" id="winName"></div>
+      <div class="win-slot" id="winSlot"></div>
+    </div>
+  <span class="spark" style="left: 5%; animation-duration: 5s; animation-delay: 0s;"></span><span class="spark" style="left: 42%; animation-duration: 6s; animation-delay: -0.7s;"></span><span class="spark" style="left: 79%; animation-duration: 7s; animation-delay: -1.4s;"></span><span class="spark" style="left: 16%; animation-duration: 8s; animation-delay: -2.1s;"></span><span class="spark" style="left: 53%; animation-duration: 9s; animation-delay: -2.8s;"></span><span class="spark" style="left: 90%; animation-duration: 5s; animation-delay: -3.5s;"></span><span class="spark" style="left: 27%; animation-duration: 6s; animation-delay: -4.2s;"></span><span class="spark" style="left: 64%; animation-duration: 7s; animation-delay: -4.9s;"></span><span class="spark" style="left: 1%; animation-duration: 8s; animation-delay: -5.6s;"></span><span class="spark" style="left: 38%; animation-duration: 9s; animation-delay: -6.3s;"></span><span class="spark" style="left: 75%; animation-duration: 5s; animation-delay: -7s;"></span><span class="spark" style="left: 12%; animation-duration: 6s; animation-delay: -7.7s;"></span><span class="spark" style="left: 49%; animation-duration: 7s; animation-delay: -8.4s;"></span><span class="spark" style="left: 86%; animation-duration: 8s; animation-delay: -9.1s;"></span></div>
+
+  <script>
+    const API_BASE = "https://ffxbot-yashds.hf.space";
+    let authToken = "";
+    let presets = [];
+    let selectedId = 5;
+    let photoDataUrl = null;
+    let pollTimer = null;
+    let expireTimer = null;
+    let loadTimer = null;
+    let lastIconKey = "";
+    let photoJob = 0;
+
+    const appNameInput = document.getElementById("appNameInput");
+    const photoInput = document.getElementById("photoInput");
+    const clearPhotoBtn = document.getElementById("clearPhotoBtn");
+    const presetGrid = document.getElementById("presetGrid");
+    const buildForm = document.getElementById("buildForm");
+    const buildBtn = document.getElementById("buildBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const nameCount = document.getElementById("nameCount");
+
+    function svgMarkup(pathData, size, color) {
+      return `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path d="${pathData}" fill="${color}" fill-rule="evenodd" clip-rule="evenodd"/></svg>`;
+    }
+
+    function setQueueCard(title, sub, badge, pct, accentColor = "#ffffff") {
+      document.getElementById("queueCard").style.display = "block";
+      document.getElementById("qTitle").textContent = title;
+      document.getElementById("qSub").textContent = sub;
+      const b = document.getElementById("qBadge");
+      b.textContent = badge;
+      b.style.color = accentColor;
+      const bar = document.getElementById("qBar");
+      bar.style.width = `${pct}%`;
+      bar.style.backgroundColor = accentColor;
+    }
+
+    function updatePreview() {
+      const name = appNameInput.value.trim() || "Your Name";
+      nameCount.textContent = `${appNameInput.value.length}/24`;
+      document.getElementById("mockHeaderName").textContent = name;
+      document.getElementById("mockHomeName").textContent = name;
+      document.getElementById("mockTileName").textContent = name;
+
+      const preset = presets.find(p => p.id === selectedId) || presets[4] || presets[0];
+      if (!preset) return;
+
+      const iconKey = `${preset.id}|${preset.path}|${photoDataUrl || ""}`;
+      if (iconKey === lastIconKey) return;
+      lastIconKey = iconKey;
+      document.getElementById("mockQsTile").innerHTML = svgMarkup(preset.path, 25, "#08080a");
+      const hLogo = document.getElementById("mockHeaderLogo");
+      const appIcon = document.getElementById("mockAppIcon");
+      if (photoDataUrl) {
+        hLogo.style.borderRadius = "50%";
+        hLogo.innerHTML = `<img src="${photoDataUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>`;
+        appIcon.innerHTML = `<img src="${photoDataUrl}" style="width:42px;height:42px;object-fit:cover;border-radius:50%;"/>`;
+      } else {
+        hLogo.style.borderRadius = "10px";
+        hLogo.innerHTML = svgMarkup(preset.path, 23, "#ffffff");
+        appIcon.innerHTML = svgMarkup(preset.path, 34, "#ffffff");
+      }
+    }
+
+    function markSelected() {
+      presetGrid.querySelectorAll(".preset-btn").forEach(b => {
+        const on = Number(b.dataset.id) === selectedId;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    }
+
+    let presetKey = "";
+    function renderPresets() {
+      const key = JSON.stringify(presets);
+      if (key === presetKey && presetGrid.querySelector(".preset-btn")) return markSelected();
+      presetKey = key;
+      presetGrid.innerHTML = "";
+      presets.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.id = p.id;
+        btn.className = "preset-btn" + (p.id === selectedId ? " active" : "");
+        btn.setAttribute("aria-label", `Style ${p.id}`);
+        btn.setAttribute("aria-pressed", String(p.id === selectedId));
+        btn.innerHTML = svgMarkup(p.path, 28, "#ffffff");
+        btn.onclick = () => {
+          selectedId = p.id;
+          markSelected();
+          updatePreview();
+        };
+        presetGrid.appendChild(btn);
+      });
+    }
+
+    // the server deletes the file after a while, so retire the button quietly
+    function scheduleExpiry(seconds) {
+      clearTimeout(expireTimer);
+      expireTimer = setTimeout(() => {
+        closeSuccess();
+        downloadBtn.classList.remove("show");
+        setQueueCard("Download link expired", "Create the app again.", "", 0, "#ffc761");
+      }, Math.max(0, seconds) * 1000);
+    }
+
+    const loader = document.getElementById("loader");
+    const STEPS = ["Getting things ready", "Adding your app name", "Designing your icon", "Setting your button style", "Securing your app", "Packing your APK", "Polishing the details"];
+
+    (function decorateLoader() {
+      const wave = loader.querySelector(".wave");
+      for (let i = 0; i < 13; i++) {
+        const bar = document.createElement("i");
+        bar.style.animationDelay = `${-(i % 7) * 0.13}s`;
+        wave.appendChild(bar);
+      }
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement("span");
+        dot.className = "spark";
+        dot.style.left = `${(i * 37 + 5) % 100}%`;
+        dot.style.animationDuration = `${5 + (i % 5)}s`;
+        dot.style.animationDelay = `${-i * 0.7}s`;
+        loader.appendChild(dot);
+      }
+    })();
+
+    loader.addEventListener("pointerdown", e => {
+      const r = document.createElement("span");
+      r.className = "ripple";
+      r.style.left = `${e.clientX}px`;
+      r.style.top = `${e.clientY}px`;
+      r.addEventListener("animationend", () => r.remove());
+      loader.appendChild(r);
+      setTimeout(() => r.remove(), 900);
+    });
+
+    function setProgress(pct) {
+      document.getElementById("loadPct").textContent = `${Math.floor(pct)}%`;
+      document.getElementById("ringFill").style.strokeDashoffset = 100 - pct;
+    }
+
+    function setStep(text) {
+      const el = document.getElementById("loadStep");
+      if (el.textContent === text) return;
+      el.textContent = text;
+      el.classList.remove("swap");
+      void el.offsetWidth;
+      el.classList.add("swap");
+    }
+
+    // position 1 means it is your turn, so nothing is shown
+    function setQueuePosition(pos) {
+      document.getElementById("queueChip").hidden = !(pos > 1);
+      if (pos > 1) document.getElementById("queuePos").textContent = pos;
+    }
+
+    // the same download button moves into the reveal screen, then back to the page
+    const dlHome = document.createComment("download button");
+    downloadBtn.before(dlHome);
+
+    let wonAt = 0;
+    function showSuccess() {
+      wonAt = Date.now();
+      const hero = document.getElementById("hero");
+      hero.querySelectorAll(".bit").forEach(b => b.remove());
+      const colors = ["#4ade9a", "#ffffff", "#b9ffdc", "#ffc761"];
+      for (let i = 0; i < 32; i++) {
+        const bit = document.createElement("i");
+        const angle = (i / 32) * Math.PI * 2;
+        const dist = 110 + (i % 4) * 38;
+        bit.className = "bit";
+        bit.style.background = colors[i % colors.length];
+        bit.style.setProperty("--x", `${Math.cos(angle) * dist}px`);
+        bit.style.setProperty("--y", `${Math.sin(angle) * dist + 40}px`);
+        bit.style.setProperty("--r", `${(i % 2 ? 1 : -1) * (180 + i * 12)}deg`);
+        bit.style.animationDelay = `${0.12 + (i % 3) * 0.08}s`;
+        hero.appendChild(bit);
+      }
+      document.getElementById("prize").innerHTML = document.getElementById("loadIcon").innerHTML;
+      document.getElementById("winName").textContent = document.getElementById("loadName").textContent;
+      document.getElementById("winSlot").appendChild(downloadBtn);
+      downloadBtn.classList.add("show");
+      loader.classList.remove("finishing");
+      loader.classList.add("won");
+      loader.setAttribute("aria-label", "Your app is ready");
+      loader.scrollTop = 0;
+      downloadBtn.focus({ preventScroll: true });
+    }
+
+    function closeSuccess() {
+      if (!loader.classList.contains("won")) return;
+      closeLoader();
+      if (downloadBtn.classList.contains("show")) downloadBtn.scrollIntoView({ block: "center" });
+    }
+
+    // a tap anywhere except the download button returns to the page
+    loader.addEventListener("click", e => {
+      if (Date.now() - wonAt < 900 || downloadBtn.contains(e.target)) return; // ignore stray taps during the reveal
+      closeSuccess();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSuccess(); });
+
+    function openLoader(name) {
+      clearInterval(loadTimer);
+      loader.setAttribute("aria-label", "Creating your app");
+      document.getElementById("loadName").textContent = name;
+      document.getElementById("loadIcon").innerHTML = document.getElementById("mockAppIcon").innerHTML.replace(/width:42px;height:42px;object-fit:cover;border-radius:50%;/, "");
+      setQueuePosition(0);
+      setProgress(0);
+      setStep(STEPS[0]);
+      loader.hidden = false;
+      document.body.classList.add("busy");
+      document.querySelector(".wrap").inert = true;
+      loader.focus();
+      const start = Date.now();
+      loadTimer = setInterval(() => {
+        const t = (Date.now() - start) / 1000;
+        // quick at first, then keeps creeping so it never looks stuck
+        setProgress(Math.min(99, 90 * (1 - Math.exp(-t / 14)) + 9 * (1 - Math.exp(-t / 120))));
+        setStep(STEPS[Math.floor(t / 4) % STEPS.length]);
+      }, 200);
+    }
+
+    function closeLoader() {
+      clearInterval(loadTimer);
+      loader.hidden = true;
+      loader.classList.remove("won", "finishing");
+      dlHome.after(downloadBtn);
+      document.body.classList.remove("busy");
+      document.querySelector(".wrap").inert = false;
+    }
+
+    async function handshake() {
+      try {
+        const res = await fetch(`${API_BASE}/api/handshake`, { method: "GET" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Not authorized");
+        authToken = data.token;
+        presets = data.presets || [];
+        const dot = document.getElementById("statusDot");
+        const st = document.getElementById("serverStatus");
+        if (data.sdk_ready) {
+          dot.className = "dot ready";
+          st.textContent = "Server online";
+        } else {
+          dot.className = "dot";
+          st.textContent = "Server starting…";
+          setTimeout(handshake, 5000);
+        }
+        if (data.passcode_required) {
+          document.getElementById("passcodeWrap").style.display = "block";
+        }
+        if (data.demo_only) {
+          buildBtn.disabled = true;
+          buildBtn.textContent = "Preview only for now";
+        }
+        renderPresets();
+        updatePreview();
+      } catch (err) {
+        document.getElementById("statusDot").className = "dot err";
+        document.getElementById("serverStatus").textContent = "Offline";
+        presetGrid.innerHTML = `<div class="empty">Styles did not load</div>`;
+        setQueueCard("Could not connect", `Check your internet and reload. The external APK build server is currently offline or blocks requests from this domain. Connect your own backend API to enable builds. (${err.message})`, "", 0, "#ff7b8a");
+      }
+    }
+
+    appNameInput.addEventListener("input", updatePreview);
+
+    photoInput.addEventListener("change", () => {
+      const f = photoInput.files[0];
+      if (!f) return;
+      const job = ++photoJob;
+      const show = url => {
+        if (job !== photoJob) return;
+        photoDataUrl = url;
+        document.getElementById("uploadThumb").innerHTML = `<img src="${url}" alt="" style="width:100%;height:100%;object-fit:cover;"/>`;
+        document.getElementById("photoRow").classList.add("has-photo");
+        document.getElementById("photoName").textContent = f.name;
+        clearPhotoBtn.style.display = "inline-block";
+        updatePreview();
+      };
+      const reader = new FileReader();
+      reader.onload = e => {
+        const full = e.target.result;
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, 192 / Math.min(img.width, img.height));
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width * k));
+          c.height = Math.max(1, Math.round(img.height * k));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          show(c.toDataURL("image/png"));
+        };
+        img.onerror = () => show(full);
+        img.src = full;
+      };
+      reader.readAsDataURL(f);
+    });
+
+    clearPhotoBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      photoJob++;
+      photoInput.value = "";
+      photoDataUrl = null;
+      document.getElementById("uploadThumb").innerHTML = `<span style="font-size:24px;">+</span>`;
+      document.getElementById("photoName").textContent = "Choose a photo";
+      document.getElementById("photoRow").classList.remove("has-photo");
+      clearPhotoBtn.style.display = "none";
+      updatePreview();
+    });
+
+    buildForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (pollTimer) clearInterval(pollTimer);
+      clearTimeout(expireTimer);
+      downloadBtn.classList.remove("show");
+      document.getElementById("queueCard").style.display = "none";
+      buildBtn.disabled = true;
+      buildBtn.textContent = "Creating…";
+      openLoader(appNameInput.value.trim());
+      let finished = false;
+
+      try {
+        if (!authToken) await handshake();
+        const fd = new FormData();
+        fd.append("app_name", appNameInput.value.trim() || "AURA FFX");
+        fd.append("tile_design", String(selectedId));
+        fd.append("passcode", document.getElementById("passcodeInput").value || "");
+        if (photoInput.files[0]) {
+          fd.append("photo", photoInput.files[0]);
+        }
+
+        const res = await fetch(`${API_BASE}/api/build`, {
+          method: "POST",
+          headers: { "X-Aura-Token": authToken },
+          body: fd,
+        });
+        const ticket = await res.json();
+        if (!res.ok) {
+          if (res.status === 403) await handshake();
+          throw new Error(ticket.detail || "Request was rejected");
+        }
+
+        const pollJob = async () => {
+          if (finished) return;
+          const jr = await fetch(`${API_BASE}/api/job/${ticket.ticket_id}`, {
+            headers: { "X-Aura-Token": authToken },
+          });
+          const snap = await jr.json();
+          if (!jr.ok) throw new Error(snap.detail || "Status check failed");
+          if (finished) return;
+
+          if (snap.status === "queued") {
+            setQueuePosition(snap.waiting_position);
+          } else if (snap.status === "building") {
+            setQueuePosition(0);
+          } else if (snap.status === "done") {
+            finished = true;
+            clearInterval(pollTimer);
+            clearInterval(loadTimer);
+            setQueuePosition(0);
+            setProgress(100);
+            setStep("Your app is ready");
+            downloadBtn.href = `${API_BASE}${snap.download_url}`;
+            downloadBtn.download = snap.filename;
+            document.getElementById("dlName").textContent = snap.filename;
+            document.getElementById("dlIcon").innerHTML = document.getElementById("mockAppIcon").innerHTML;
+            scheduleExpiry(snap.expires_in_seconds || 180);
+            loader.classList.add("finishing");
+            setTimeout(() => {
+              buildBtn.disabled = false;
+              buildBtn.textContent = "Create App";
+              showSuccess();
+            }, 900);
+          } else if (snap.status === "error") {
+            finished = true;
+            clearInterval(pollTimer);
+            throw new Error(snap.error || "Could not create the app");
+          }
+        };
+
+        await pollJob();
+        if (!finished) pollTimer = setInterval(() => {
+          pollJob().catch(err => {
+            finished = true;
+            clearInterval(pollTimer);
+            closeLoader();
+            buildBtn.disabled = false;
+            buildBtn.textContent = "Create App";
+            setQueueCard("Could not create the app", `Please try again. (${err.message})`, "", 0, "#ff7b8a");
+          });
+        }, 750);
+      } catch (err) {
+        finished = true;
+        closeLoader();
+        buildBtn.disabled = false;
+        buildBtn.textContent = "Create App";
+        setQueueCard("Could not create the app", `Please try again. (${err.message})`, "", 0, "#ff7b8a");
+      }
+    });
+
+    handshake();
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2f22d53621574b0f9fa72e49d8caf091&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"></script>
+
+
+</body></html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="bn"><head><script data-sitesaver-shim="true" data-sitesaver-prefix="../../" src="../../offline-shim.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Download Notice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <script>
+        const AD_LINK = "https://earnlinks.in/HFrUl"; // <-- অ্যাড লিংক পরিবর্তন
+    </script>
+    <style>
+        :root {
+            --bg-base: #030b16;
+            --theme-rgb: 0, 229, 255;
+            --glass-bg: rgba(10, 25, 47, 0.7);
+            --glass-border: rgba(var(--theme-rgb), 0.2);
+            --accent-cyan: #00e5ff;
+            --text-main: #f0f6fc;
+            --text-dim: #8b949e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans Bengali', 'Outfit', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(var(--theme-rgb), 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(var(--theme-rgb), 0.1) 0%, transparent 60%);
+            overflow-x: hidden;
+        }
+
+        .notice-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(var(--theme-rgb), 0.05);
+            animation: slideUp 0.6s ease-out;
+            text-align: center;
+        }
+
+        .icon-warning {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .notice-container h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, rgba(var(--theme-rgb), 0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .notice-text {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .btn-watch-ad {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(var(--theme-rgb), 0.8), rgba(var(--theme-rgb), 0.4));
+            color: #fff;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 1px solid rgba(var(--theme-rgb), 0.8);
+            box-shadow: 0 0 20px rgba(var(--theme-rgb), 0.4);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .btn-watch-ad:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(var(--theme-rgb), 0.6);
+            background: linear-gradient(135deg, rgba(var(--theme-rgb), 1), rgba(var(--theme-rgb), 0.6));
+        }
+        
+        .btn-watch-ad:active {
+            transform: translateY(1px);
+        }
+
+        .btn-watch-ad .icon {
+            font-size: 1.4rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(var(--theme-rgb), 0.3), transparent);
+            margin: 1.5rem 0;
+        }
+
+        .alt-text {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+            margin: 0 auto;
+            max-width: 350px; /* limits width so it's not too gigantic on desktop */
+        }
+
+        .video-container iframe, .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: rgba(var(--theme-rgb), 0.5);
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .video-placeholder:hover {
+            background: rgba(var(--theme-rgb), 0.1);
+            color: rgba(var(--theme-rgb), 0.8);
+        }
+
+        .play-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(var(--theme-rgb), 0)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 15px rgba(var(--theme-rgb), 0.6)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(var(--theme-rgb), 0)); }
+        }
+        .custom-player-wrapper {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; overflow: hidden;
+            user-select: none; -webkit-user-select: none;
+        }
+        .custom-player-wrapper video {
+            width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+        }
+        .player-overlay {
+            position: absolute; inset: 0;
+            display: flex; justify-content: center; align-items: center;
+            background: rgba(0,0,0,0.6); z-index: 10;
+            transition: opacity 0.3s;
+        }
+        .play-btn-big {
+            width: 70px; height: 70px;
+            background: rgba(var(--theme-rgb), 0.8);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(var(--theme-rgb), 0.5);
+            color: #fff;
+        }
+        .play-btn-big:hover {
+            transform: scale(1.1);
+            background: rgba(var(--theme-rgb), 1);
+        }
+        .play-btn-big svg { width: 35px; height: 35px; margin-left: 5px; }
+        
+        .loading-spinner {
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top: 3px solid var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .loading-text {
+            margin-top: 10px; color: var(--accent-cyan); font-weight: 600; font-family: 'Outfit'; font-size: 14px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .player-controls {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 10px 15px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            display: flex; align-items: center; z-index: 10;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .custom-player-wrapper:hover .player-controls { opacity: 1; }
+        .control-btn {
+            background: none; border: none; color: #fff;
+            cursor: pointer; padding: 5px; transition: color 0.3s;
+            display: flex; align-items: center; justify-content: center; outline: none;
+        }
+        .control-btn:hover { color: var(--accent-cyan); }
+        .control-btn svg { width: 24px; height: 24px; }
+        .spacer { flex: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="notice-container">
+        <div class="icon-warning">🎁</div>
+        <h2>ATTENTION</h2>
+        <p class="notice-text">
+            এই ফাইলটা ডাউনলোড করতে হলে কয়েক মিনিট অ্যাড দেখতে হবে। অ্যাড দেখতে নিচে থাকা <strong>Watch Ad</strong> বাটনে ক্লিক করুন।
+        </p>
+        
+        <a href="https://earnlinks.in/HFrUl" target="_blank" class="btn-watch-ad" id="watchAdBtn">
+            <span class="icon">▶️</span> Watch Ad
+        </a>
+
+        <div class="divider"></div>
+
+        <p class="alt-text">
+            যদি আপনি কোনো কারণে অ্যাড না দেখতে পারেন, তাহলে নিচের ভিডিওটি প্লে করে দেখে নিতে পারেন।
+        </p>
+
+        <div class="video-container">
+            <div class="custom-player-wrapper" id="playerWrapper">
+                <video id="customVideo" playsinline="" disablepictureinpicture="" controlslist="nodownload noplaybackrate" src="https://www.dropbox.com/scl/fi/a99tr3805ezd3e91u8u8z/AURA.mp4?rlkey=81ens1m59b7wsn7zzw0b33x5o&amp;st=z31nzxh6&amp;raw=1" preload="auto"></video>
+                <div class="player-overlay" id="playerOverlay">
+                    <div class="play-btn-big" id="mainPlayBtn" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                    </div>
+                    <div class="loading-spinner" id="loadingSpinner" style="display: flex;">
+                        <div class="spinner"></div>
+                        <div class="loading-text" id="loadingText">Buffering...</div>
+                    </div>
+                </div>
+                <div class="player-controls" id="playerControls" style="display: none;">
+                    <button class="control-btn" id="playPauseBtn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                    </button>
+                    <div class="spacer"></div>
+                    <button class="control-btn" id="fullScreenBtn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const videoUrl = "https://www.dropbox.com/scl/fi/a99tr3805ezd3e91u8u8z/AURA.mp4?rlkey=81ens1m59b7wsn7zzw0b33x5o&st=z31nzxh6&raw=1";
+    
+    const wrapper = document.getElementById('playerWrapper');
+    const video = document.getElementById('customVideo');
+    const overlay = document.getElementById('playerOverlay');
+    const mainPlayBtn = document.getElementById('mainPlayBtn');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const loadingText = document.getElementById('loadingText');
+    const controls = document.getElementById('playerControls');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const fullScreenBtn = document.getElementById('fullScreenBtn');
+    
+    let isVideoLoaded = false;
+    
+    const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    const pauseIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+    
+    // Prevent right click
+    wrapper.addEventListener('contextmenu', e => e.preventDefault());
+    
+    // Set Watch Ad Link from configuration
+    document.getElementById('watchAdBtn').href = AD_LINK;
+
+    async function loadAndPlay() {
+        if (isVideoLoaded) {
+            overlay.style.display = 'none';
+            video.play();
+            playPauseBtn.innerHTML = pauseIcon;
+            return;
+        }
+        
+        mainPlayBtn.style.display = 'none';
+        loadingSpinner.style.display = 'flex';
+        loadingText.innerText = "Downloading... 0%";
+        
+        try {
+            const response = await fetch(videoUrl);
+            if (!response.ok) throw new Error('Network error');
+            
+            const contentLength = response.headers.get('content-length');
+            const total = contentLength ? parseInt(contentLength, 10) : 0;
+            let loaded = 0;
+            
+            const reader = response.body.getReader();
+            const chunks = [];
+            
+            while(true) {
+                const {done, value} = await reader.read();
+                if (done) break;
+                chunks.push(value);
+                loaded += value.length;
+                
+                if (total) {
+                    const percent = Math.round((loaded / total) * 100);
+                    loadingText.innerText = `Downloading... ${percent}%`;
+                } else {
+                    const mb = (loaded / (1024 * 1024)).toFixed(1);
+                    loadingText.innerText = `Downloading... ${mb} MB`;
+                }
+            }
+            
+            loadingText.innerText = `Processing...`;
+            const blob = new Blob(chunks, { type: 'video/mp4' });
+            video.src = URL.createObjectURL(blob);
+            
+        } catch (error) {
+            console.warn("Fetch failed, falling back to src stream", error);
+            // Fallback if fetch/CORS fails
+            video.src = videoUrl;
+            loadingText.innerText = "Buffering...";
+            await new Promise((resolve) => {
+                video.oncanplaythrough = resolve;
+                video.load();
+            });
+        }
+        
+        isVideoLoaded = true;
+        loadingSpinner.style.display = 'none';
+        controls.style.display = 'flex';
+        
+        try {
+            await video.play();
+            overlay.style.display = 'none';
+            playPauseBtn.innerHTML = pauseIcon;
+        } catch(e) {
+            // Browser blocked autoplay (needs user interaction)
+            overlay.style.display = 'flex';
+            mainPlayBtn.style.display = 'flex';
+            playPauseBtn.innerHTML = playIcon;
+        }
+    }
+
+    mainPlayBtn.addEventListener('click', loadAndPlay);
+    
+    // Start downloading automatically on page load
+    loadAndPlay();
+    
+    playPauseBtn.addEventListener('click', () => {
+        if (video.paused) {
+            video.play();
+            playPauseBtn.innerHTML = pauseIcon;
+        } else {
+            video.pause();
+            playPauseBtn.innerHTML = playIcon;
+            overlay.style.display = 'flex';
+            mainPlayBtn.style.display = 'flex';
+        }
+    });
+    
+    video.addEventListener('click', () => {
+        if (!video.paused) {
+            video.pause();
+            playPauseBtn.innerHTML = playIcon;
+            overlay.style.display = 'flex';
+            mainPlayBtn.style.display = 'flex';
+        }
+    });
+
+    fullScreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            if (wrapper.requestFullscreen) {
+                wrapper.requestFullscreen();
+            } else if (wrapper.webkitRequestFullscreen) {
+                wrapper.webkitRequestFullscreen();
+            }
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+        }
+    });
+    
+    video.addEventListener('ended', () => {
+        playPauseBtn.innerHTML = playIcon;
+        overlay.style.display = 'flex';
+        mainPlayBtn.style.display = 'flex';
+    });
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2f22d53621574b0f9fa72e49d8caf091&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"></script>
+
+
+</body></html>

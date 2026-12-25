@@ -1,0 +1,1203 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><script data-sitesaver-shim="true" data-sitesaver-prefix="../../" src="../../offline-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050508">
+<title>AURA FFX — Website Creator</title>
+<script>
+(function(){
+  var r=document.documentElement;
+  r.setAttribute("data-theme","dark");
+  var weak=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+  if(weak||/[?&]lite=1/.test(location.search)) r.classList.add("lite");
+})();
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
+<style>
+:root{
+  --bg:#000000;
+  --card:#0a0910;
+  --card-hi:rgba(255,255,255,0.055);
+  --surface:#100f18;
+  --surface-2:#171522;
+  --field-bg:#07060b;
+  --hairline:rgba(212,216,228,0.12);
+  --rim:rgba(212,216,228,0.22);
+  --text:#f7f7f5;
+  --text-2:rgba(232,235,244,0.74);
+  --text-3:rgba(190,196,214,0.52);
+  --gold:#f5a623;
+  --gold-hi:#ffd166;
+  --gold-bg:rgba(245,166,35,0.12);
+  --gold-bd:rgba(245,166,35,0.38);
+  --cyan:#22d3ee;
+  --cyan-bg:rgba(34,211,238,0.11);
+  --cyan-bd:rgba(34,211,238,0.34);
+  --danger:#f87171;
+  --danger-bg:rgba(239,68,68,0.14);
+  --danger-bd:rgba(239,68,68,0.42);
+  --btn-bg:linear-gradient(135deg,#ffd166 0%,#f5a623 55%,#d9820b 100%);
+  --btn-ink:#0b0803;
+  --shadow:0 50px 110px -48px rgba(0,0,0,0.98),0 0 0 1px rgba(255,255,255,0.04),inset 0 1px 0 rgba(255,255,255,0.09);
+  --ring-a:#f5a623;
+  --ring-b:#22d3ee;
+  --modal-bg:#08070e;
+  --line-tex:rgba(255,255,255,0.025);
+  --card-border:linear-gradient(155deg,rgba(245,166,35,0.46),rgba(255,255,255,0.07) 30%,rgba(255,255,255,0.04) 64%,rgba(34,211,238,0.30));
+  --pv-bg:linear-gradient(125deg,rgba(245,166,35,0.09),rgba(255,255,255,0.02) 55%),#07060c;
+  --pn-grad:linear-gradient(180deg,#ffffff 30%,#f5d996 100%);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{color-scheme:dark;overflow-x:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Inter,sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;min-height:100dvh;
+  display:grid;grid-template-columns:minmax(0,1fr);place-items:center;
+  padding:calc(16px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-font-smoothing:antialiased;line-height:1.45;
+}
+button,input,textarea{font-family:inherit;color:inherit}
+button{touch-action:manipulation;cursor:pointer}
+
+.aura-canvas{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  transform:translateZ(0);contain:strict;
+}
+.aura-canvas::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:
+    radial-gradient(680px 420px at 88% -8%,rgba(245,166,35,0.12),transparent 62%),
+    radial-gradient(560px 380px at -10% 102%,rgba(34,211,238,0.08),transparent 60%);
+}
+.aura-canvas::after{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,transparent 0 26px,var(--line-tex) 26px 27px);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 0,transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 45%,#000 0,transparent 72%);
+}
+
+.g-shell{position:relative;z-index:1;width:100%;max-width:468px;min-width:0;margin:auto}
+.g-card{
+  position:relative;width:100%;min-width:0;
+  padding:24px 22px 22px;border-radius:32px;
+  background:linear-gradient(180deg,var(--card-hi),transparent 42%),var(--card);
+  box-shadow:var(--shadow);
+  animation:gin .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.g-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--card-border);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+@keyframes gin{from{opacity:0;transform:translateY(18px) scale(0.985)}to{opacity:1;transform:none}}
+
+.g-pv{
+  position:relative;display:flex;align-items:center;gap:16px;
+  padding:16px 18px;margin-bottom:24px;border-radius:24px;overflow:hidden;isolation:isolate;
+  background:var(--pv-bg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),0 22px 46px -30px rgba(0,0,0,0.9);
+  border:1px solid var(--hairline);
+}
+.g-pv::before{
+  content:"";position:absolute;z-index:-1;right:-66px;top:-86px;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,166,35,0.16),transparent 68%);
+}
+.g-pv::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.07) 50%,transparent 60%);
+  transform:translateX(-130%);
+}
+@media(hover:hover) and (pointer:fine){
+  .g-pv::after{animation:gsheen 7s 1s ease-in-out infinite}
+}
+@keyframes gsheen{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+
+.g-logo{
+  position:relative;margin-left:5px;width:64px;height:64px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#252230,#09080d);
+  box-shadow:0 12px 26px -8px rgba(0,0,0,0.75),inset 0 1px 0 rgba(255,255,255,0.16);
+}
+.g-logo::before{
+  content:"";position:absolute;inset:-5px;border-radius:50%;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from 210deg,var(--gold-hi),rgba(245,166,35,0) 30%,rgba(34,211,238,0.14) 50%,var(--cyan) 74%,var(--gold-hi));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+.g-logo i{font-size:22px;color:var(--gold);opacity:.82;transition:opacity .22s ease}
+.g-logo img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;
+  opacity:0;transform:scale(0.8);
+  transition:opacity .35s ease,transform .42s cubic-bezier(.2,.9,.3,1.3);
+}
+.g-logo.has img{opacity:1;transform:none}
+.g-logo.has i{opacity:0}
+
+.g-pt{min-width:0;flex:1}
+.g-pn{
+  font-size:1.5rem;font-weight:820;line-height:1.1;letter-spacing:-0.035em;overflow-wrap:anywhere;
+  background:var(--pn-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.g-pn.ph{background:none;-webkit-text-fill-color:var(--text-3)}
+.g-ps{
+  margin-top:6px;font-size:10px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--text-3);display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.g-ps .dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);flex-shrink:0}
+
+.g-step{animation:gstep .38s cubic-bezier(.2,.8,.2,1) both}
+.g-step.back{animation-name:gstepb}
+@keyframes gstep{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes gstepb{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+
+.g-kicker{
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:9px;
+  font-size:10px;font-weight:780;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+}
+.g-kicker.cyan{color:var(--cyan)}
+.g-step h2{font-size:1.78rem;font-weight:820;letter-spacing:-0.042em;line-height:1.1;color:var(--text)}
+.g-step > p{margin:9px 0 20px;font-size:0.9rem;line-height:1.55;color:var(--text-2)}
+
+.g-field{
+  display:flex;align-items:center;gap:12px;height:60px;padding:0 16px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.035),transparent),var(--field-bg);
+  border:1px solid var(--rim);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.g-field:focus-within{border-color:var(--gold-bd);box-shadow:0 0 0 4px rgba(245,166,35,0.12)}
+.g-field.bad{border-color:var(--danger-bd);box-shadow:0 0 0 4px rgba(239,68,68,0.14)}
+.g-field .g-ico{width:19px;text-align:center;color:var(--gold);font-size:16px;flex-shrink:0}
+.g-field input{
+  flex:1;min-width:0;width:auto;height:100%;padding:0;margin:0;border:0;background:transparent;
+  outline:0;color:var(--text);font-size:1.05rem;font-weight:600;
+}
+.g-field input::placeholder{color:var(--text-3);font-weight:500}
+.g-cnt{font-size:11px;font-weight:700;color:var(--text-3);flex-shrink:0;font-variant-numeric:tabular-nums}
+.g-eye{
+  width:38px;height:38px;border:0;border-radius:11px;background:transparent;
+  color:var(--text-3);display:grid;place-items:center;flex-shrink:0;
+}
+.g-eye:hover{color:var(--text)}
+
+.g-ta-wrap{
+  padding:12px 14px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.035),transparent),var(--field-bg);
+  border:1px solid var(--rim);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.g-ta-wrap:focus-within{border-color:var(--cyan-bd);box-shadow:0 0 0 4px rgba(34,211,238,0.12)}
+.g-ta-wrap.bad{border-color:var(--danger-bd);box-shadow:0 0 0 4px rgba(239,68,68,0.14)}
+.g-ta{
+  width:100%;min-height:112px;border:0;background:transparent;outline:0;resize:vertical;
+  color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;line-height:1.5;
+}
+.g-ta::placeholder{color:var(--text-3)}
+
+.g-msg{
+  min-height:20px;margin:12px 4px 0;font-size:12px;color:var(--text-3);
+  display:flex;align-items:flex-start;gap:7px;line-height:1.45;font-weight:560;
+}
+.g-msg i{margin-top:2px;flex-shrink:0}
+.g-msg.ok{color:var(--cyan)}
+.g-msg.gold{color:var(--gold)}
+.g-msg.err{color:var(--danger)}
+
+.g-up{
+  position:relative;display:flex;align-items:center;gap:15px;width:100%;min-height:96px;
+  padding:15px 16px;border-radius:22px;border:1.5px dashed var(--rim);
+  background:linear-gradient(180deg,rgba(255,255,255,0.035),transparent),var(--field-bg);
+  color:var(--text);text-align:left;cursor:pointer;
+  transition:border-color .18s ease,transform .1s ease;
+}
+.g-up:active{transform:scale(0.99)}
+.g-up:hover,.g-up.over{border-color:var(--gold-bd)}
+.g-up.has{border-style:solid;border-color:var(--gold-bd)}
+.g-up.bad{border-color:var(--danger-bd)}
+.g-up input{display:none}
+.g-up-ic{
+  width:60px;height:60px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;overflow:hidden;
+  background:var(--surface-2);border:1px solid var(--hairline);color:var(--gold);font-size:21px;
+}
+.g-up-ic img{width:100%;height:100%;object-fit:cover;display:none}
+.g-up.has .g-up-ic img{display:block}
+.g-up.has .g-up-ic i{display:none}
+.g-up-tx{flex:1;min-width:0}
+.g-up-tx b{display:block;font-size:15px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-up-tx small{display:block;margin-top:3px;font-size:12px;color:var(--text-3)}
+.g-rm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:0 4px}
+.g-rm-btn{
+  border:0;background:transparent;color:var(--danger);font-size:12px;font-weight:720;
+  display:inline-flex;align-items:center;gap:5px;padding:4px 2px;
+}
+
+.g-act{display:flex;gap:11px;margin-top:24px}
+.gb{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:54px;padding:0 20px;border-radius:18px;font-size:15px;font-weight:760;letter-spacing:-0.015em;
+  color:var(--text);background:var(--surface);border:1px solid var(--hairline);
+  white-space:nowrap;transition:transform .1s ease,opacity .18s ease,border-color .18s ease;
+}
+.gb:active:not(:disabled){transform:scale(0.98)}
+.gb:hover:not(:disabled){border-color:var(--rim)}
+.gb.sm{padding:0 18px;flex-shrink:0}
+.gb.pri{
+  flex:1;min-width:0;color:var(--btn-ink);border:0;background:var(--btn-bg);
+  box-shadow:0 16px 32px -14px rgba(245,166,35,0.52),inset 0 1px 0 rgba(255,255,255,0.55);
+}
+.gb.pri::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,0.52) 50%,transparent 62%);
+  transform:translateX(-130%);
+}
+@media(hover:hover) and (pointer:fine){
+  .gb.pri:not(:disabled):hover::after{transform:translateX(130%);transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+}
+.gb:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+
+.g-prog{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:24px}
+.g-prog div{
+  width:7px;height:7px;border-radius:7px;background:var(--hairline);
+  transition:width .32s cubic-bezier(.2,.8,.2,1),background .25s ease;
+}
+.g-prog div.on{width:28px;background:var(--gold);box-shadow:0 0 12px rgba(245,166,35,0.48)}
+.g-prog div.done{background:var(--cyan)}
+
+.modal-bg{
+  position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(0,0,0,0.86);
+}
+.modal-bg.active{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translate3d(0,18px,0) scale(0.96)}to{opacity:1;transform:none}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes orbitRev{to{transform:rotate(-360deg)}}
+@keyframes breath{0%,100%{opacity:.3;transform:scale(0.92)}50%{opacity:.65;transform:scale(1.06)}}
+.modal{
+  width:min(410px,100%);max-height:90dvh;overflow-y:auto;padding:22px 18px 18px;border-radius:30px;
+  background:radial-gradient(320px 180px at 50% -10%,rgba(245,166,35,0.14),transparent 70%),var(--modal-bg);
+  border:1px solid var(--rim);box-shadow:var(--shadow);animation:popIn .3s cubic-bezier(.16,1,.3,1);
+}
+.m-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.m-hl{display:flex;align-items:center;gap:10px;min-width:0}
+.m-ic{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--gold-bg);border:1px solid var(--gold-bd);color:var(--gold);font-size:15px;
+}
+.m-ey{font-size:9px;font-weight:780;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.m-tt{font-size:15.5px;font-weight:780;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-hr{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.m-timer{
+  height:28px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;
+  background:var(--field-bg);border:1px solid var(--hairline);
+  font-size:11.5px;font-weight:740;color:var(--text-2);font-variant-numeric:tabular-nums;
+}
+.m-timer i{color:var(--cyan);font-size:10px}
+.m-x{
+  width:32px;height:32px;border-radius:999px;border:1px solid var(--hairline);
+  background:var(--field-bg);color:var(--text-2);display:grid;place-items:center;
+}
+.m-x:disabled{opacity:.35;cursor:not-allowed}
+
+.stage{position:relative;width:162px;height:162px;margin:10px auto 12px;display:grid;place-items:center}
+.halo{
+  position:absolute;inset:22px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(245,166,35,0.28) 0%,rgba(34,211,238,0.08) 52%,transparent 74%);
+  animation:breath 2.8s ease-in-out infinite;will-change:transform,opacity;
+}
+.stage.done .halo{animation:none;opacity:.85;transform:scale(1)}
+.stage.err .halo{background:radial-gradient(circle,rgba(248,113,113,0.28) 0%,transparent 70%);animation:none;opacity:.7}
+.orbit-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit-o{transform-origin:81px 81px;animation:orbitSpin 16s linear infinite;will-change:transform}
+.orbit-i{transform-origin:81px 81px;animation:orbitRev 7s linear infinite;will-change:transform}
+.stage.done .orbit-o,.stage.done .orbit-i,.stage.err .orbit-o,.stage.err .orbit-i{animation-play-state:paused}
+.ring-tr{fill:none;stroke:var(--hairline);stroke-width:6}
+.ring-arc{
+  fill:none;stroke:url(#crGrad);stroke-width:6;stroke-linecap:round;
+  transform:rotate(-90deg);transform-origin:81px 81px;
+  stroke-dasharray:389.56;stroke-dashoffset:360;
+  transition:stroke-dashoffset .45s cubic-bezier(.22,1,.36,1);
+}
+.stage.done .ring-arc{stroke:var(--gold)}
+.stage.err .ring-arc{stroke:var(--danger)}
+.stage.queued .ring-arc{stroke:var(--cyan);stroke-dasharray:80 309.56;animation:orbitSpin 3.4s linear infinite;transform-origin:81px 81px}
+.stage.queued .halo{background:radial-gradient(circle,rgba(34,211,238,0.26) 0%,rgba(245,166,35,0.12) 56%,transparent 75%)}
+.core{
+  position:relative;z-index:2;width:100px;height:100px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--rim);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.pct{font-size:26px;font-weight:820;letter-spacing:-0.04em;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
+.stage.queued .pct{font-size:32px;color:var(--gold);text-shadow:0 0 18px rgba(245,166,35,0.34)}
+.stage.done .pct{color:var(--gold)}
+.stage.err .pct{color:var(--danger)}
+.st-lbl{font-size:9px;font-weight:760;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.stage.queued .st-lbl{color:var(--cyan)}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.sp{
+  padding:6px 4px;border-radius:10px;text-align:center;font-size:9.5px;font-weight:740;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--field-bg);border:1px solid var(--hairline);color:var(--text-3);
+}
+.sp.active{background:var(--cyan-bg);border-color:var(--cyan-bd);color:var(--cyan)}
+.sp.done{background:var(--gold-bg);border-color:var(--gold-bd);color:var(--gold)}
+
+.live-line{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;
+  padding:8px 12px;border-radius:12px;margin-bottom:12px;text-align:center;
+  background:var(--field-bg);border:1px solid var(--hairline);
+  font-size:12px;font-weight:640;color:var(--text-2);
+}
+.live-line.err{border-color:var(--danger-bd);background:var(--danger-bg);color:var(--danger)}
+.live-line.queued{border-color:var(--cyan-bd);background:var(--cyan-bg);color:var(--text)}
+.spin-sm{width:12px;height:12px;border-radius:50%;border:2px solid var(--hairline);border-top-color:var(--cyan);animation:orbitSpin .8s linear infinite;flex-shrink:0}
+
+.url-card{
+  display:none;padding:13px;border-radius:16px;margin-bottom:12px;
+  background:var(--gold-bg);border:1px solid var(--gold-bd);
+}
+.url-card.show{display:block;animation:popIn .25s ease}
+.url-lbl{font-size:9.5px;font-weight:780;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.url-box{
+  padding:10px 11px;border-radius:11px;background:var(--bg);border:1px solid var(--hairline);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;color:var(--text);word-break:break-all;margin-bottom:10px;
+}
+.url-acts{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+.u-btn{
+  height:42px;border-radius:12px;border:1px solid var(--rim);background:var(--surface-2);
+  color:var(--text);font-size:12.5px;font-weight:740;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  text-decoration:none;
+}
+.u-btn.pri{background:var(--btn-bg);color:var(--btn-ink);border:0}
+.url-warn{margin-top:9px;font-size:10.5px;color:var(--text-2);text-align:center}
+
+.m-foot{
+  width:100%;height:46px;border-radius:14px;
+  background:var(--surface-2);border:1px solid var(--hairline);color:var(--text);
+  font-size:13px;font-weight:740;
+}
+.m-foot:disabled{opacity:.55;cursor:not-allowed}
+
+.toast-wrap{
+  position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));right:22px;z-index:9900;
+  display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;pointer-events:none;
+  width:max-content;max-width:min(360px,calc(100vw - 24px));
+}
+@keyframes toastIn{from{opacity:0;transform:translate3d(0,18px,0) scale(0.94)}to{opacity:1;transform:none}}
+@keyframes toastOut{from{opacity:1;transform:none}to{opacity:0;transform:translate3d(0,12px,0) scale(0.95)}}
+.toast{
+  display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border-radius:14px;
+  background:#0a0910;border:1px solid var(--rim);color:var(--text);
+  font-size:12.5px;font-weight:680;box-shadow:0 12px 26px -14px rgba(0,0,0,0.8);
+  animation:toastIn .28s cubic-bezier(.16,1,.3,1) both;
+}
+.toast.out{animation:toastOut .2s ease forwards}
+.toast.success{border-color:var(--gold-bd)}.toast.success i{color:var(--gold)}
+.toast.error{border-color:var(--danger-bd);color:var(--danger)}
+.toast.info i{color:var(--cyan)}
+
+@media(max-width:480px){
+  .g-card{padding:20px 16px 18px;border-radius:28px}
+  .g-pv{padding:14px;gap:13px;margin-bottom:20px}
+  .g-logo{width:56px;height:56px}
+  .g-pn{font-size:1.3rem}
+  .g-step h2{font-size:1.55rem}
+  .g-field{height:56px}
+  .g-act{gap:9px;margin-top:20px}
+  .toast-wrap{left:50%;right:auto;transform:translateX(-50%);align-items:center;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .toast{border-radius:999px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aura-canvas" aria-hidden="true"></div>
+
+<main class="g-shell">
+  <section class="g-card" aria-label="Create Modal Website Wizard">
+    <div class="g-pv">
+      <div class="g-logo" id="gLogo">
+        <i class="fa-solid fa-crown" aria-hidden="true"></i>
+        <img id="gPvImg" alt="">
+      </div>
+      <div class="g-pt">
+        <div class="g-pn ph" id="gPn">Your site name</div>
+        <div class="g-ps"><span class="dot"></span><span>Modal 24/7 · 4 Bots Max</span></div>
+      </div>
+    </div>
+
+    <form id="creator-form" novalidate="">
+      <div class="g-step" id="gs1">
+        <span class="g-kicker"><i class="fa-solid fa-signature"></i>Step 1 of 4</span>
+        <h2>Name your website</h2>
+        <p>This name replaces AURA FFX everywhere on your deployed Modal panel.</p>
+        <div class="g-field" id="gf1">
+          <i class="fa-solid fa-bolt g-ico"></i>
+          <input id="brand-name" name="brand_name" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="e.g. SOHAN FFX" aria-label="Website Name">
+          <span class="g-cnt" id="gCnt">0/32</span>
+        </div>
+        <div class="g-msg" id="gm1"><i class="fa-solid fa-circle-info"></i><span>Enter at least 1 character to continue</span></div>
+        <div class="g-act">
+          <button type="button" class="gb pri" id="gNext1" disabled="">
+            <span>Next</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="g-step" id="gs2" hidden="">
+        <span class="g-kicker"><i class="fa-solid fa-image"></i>Step 2 of 4</span>
+        <h2>Add your logo</h2>
+        <p>Shown on the Login screen and Dashboard topbar. You can also skip to keep the default emblem.</p>
+        <label class="g-up" id="upload-box" for="logo-file">
+          <input id="logo-file" name="logo" type="file" accept="image/png,image/jpeg,image/webp">
+          <div class="g-up-ic"><i class="fa-solid fa-cloud-arrow-up"></i><img id="up-thumb" alt=""></div>
+          <div class="g-up-tx">
+            <b id="upload-title">Tap to upload picture</b>
+            <small id="upload-sub">PNG, JPG or WEBP · max 4 MB</small>
+          </div>
+        </label>
+        <div class="g-rm-row" id="gRmRow" hidden="">
+          <span style="font-size:11.5px;color:var(--gold);font-weight:700"><i class="fa-solid fa-circle-check"></i> Applied to preview above</span>
+          <button type="button" class="g-rm-btn" id="logo-rm-btn"><i class="fa-solid fa-xmark"></i>Remove</button>
+        </div>
+        <div class="g-msg" id="gm2"><i class="fa-solid fa-circle-info"></i><span>Optional · optimized automatically for fast upload</span></div>
+        <div class="g-act">
+          <button type="button" class="gb sm" id="gBack2"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+          <button type="button" class="gb pri" id="gNext2">
+            <span id="gNext2Txt">Skip &amp; Next</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="g-step" id="gs3" hidden="">
+        <span class="g-kicker"><i class="fa-solid fa-key"></i>Step 3 of 4</span>
+        <h2>Set site password</h2>
+        <p>This becomes the private login password for your deployed website.</p>
+        <div class="g-field" id="gf3">
+          <i class="fa-solid fa-lock g-ico"></i>
+          <input id="site-password" name="site_password" type="password" maxlength="128" autocomplete="new-password" placeholder="Minimum 4 characters" aria-label="Website Password">
+          <button type="button" class="g-eye" id="pw-eye" aria-label="Show password">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+        <div class="g-msg" id="gm3"><i class="fa-solid fa-shield-halved"></i><span>Never saved on Render · injected securely into Modal</span></div>
+        <div class="g-act">
+          <button type="button" class="gb sm" id="gBack3"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+          <button type="button" class="gb pri" id="gNext3" disabled="">
+            <span>Next</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="g-step" id="gs4" hidden="">
+        <span class="g-kicker cyan"><i class="fa-solid fa-terminal"></i>Step 4 of 4</span>
+        <h2>Connect Modal API</h2>
+        <p>Paste your full <code>modal token set</code> command to deploy directly to your Modal account.</p>
+        <div class="g-ta-wrap" id="gf4">
+          <textarea class="g-ta" id="modal-token" name="modal_token" spellcheck="false" autocomplete="off" placeholder="modal token set --token-id ak-... --token-secret as-..."></textarea>
+        </div>
+        <div class="g-msg" id="gm4"><i class="fa-solid fa-shield-halved"></i><span>Passed strictly in memory during deploy only</span></div>
+        <div class="g-act">
+          <button type="button" class="gb sm" id="gBack4"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+          <button type="button" class="gb pri" id="deploy-btn" disabled="">
+            <i class="fa-solid fa-rocket"></i><span>Deploy Website</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="g-prog" id="gProg" aria-hidden="true">
+      <div class="on"></div><div></div><div></div><div></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-bg" id="deploy-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal">
+    <div class="m-head">
+      <div class="m-hl">
+        <div class="m-ic"><i id="m-icon" class="fa-solid fa-rocket"></i></div>
+        <div style="min-width:0">
+          <div class="m-ey" id="m-ey">MODAL DEPLOYMENT</div>
+          <div class="m-tt" id="m-title">Deploying website</div>
+        </div>
+      </div>
+      <div class="m-hr">
+        <div class="m-timer"><i class="fa-regular fa-clock"></i><span id="m-elapsed">0:00</span></div>
+        <button type="button" class="m-x" id="m-close" aria-label="Close" disabled=""><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="stage" id="m-stage">
+      <div class="halo"></div>
+      <svg class="orbit-svg" viewBox="0 0 162 162" aria-hidden="true">
+        <defs>
+          <linearGradient id="crGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:var(--ring-a)"></stop>
+            <stop offset="100%" style="stop-color:var(--ring-b)"></stop>
+          </linearGradient>
+        </defs>
+        <g class="orbit-o">
+          <circle cx="81" cy="81" r="75" fill="none" stroke="var(--rim)" stroke-width="1" stroke-dasharray="6 10" opacity="0.65"></circle>
+          <circle cx="81" cy="6" r="3" style="fill:var(--gold)"></circle>
+          <circle cx="81" cy="156" r="2.2" style="fill:var(--cyan)"></circle>
+        </g>
+        <g class="orbit-i">
+          <circle cx="81" cy="81" r="52" fill="none" stroke="var(--hairline)" stroke-width="1.2" stroke-dasharray="26 38"></circle>
+        </g>
+        <circle class="ring-tr" cx="81" cy="81" r="62"></circle>
+        <circle class="ring-arc" id="m-arc" cx="81" cy="81" r="62"></circle>
+      </svg>
+      <div class="core">
+        <div class="pct" id="m-pct">8%</div>
+        <div class="st-lbl" id="m-step-lbl">STEP 1/4</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="sp active" id="sp-1">Verify</div>
+      <div class="sp" id="sp-2">Package</div>
+      <div class="sp" id="sp-3">Deploy</div>
+      <div class="sp" id="sp-4">Live</div>
+    </div>
+
+    <div class="live-line" id="m-live">
+      <span class="spin-sm" id="m-spin"></span>
+      <span id="m-stage-txt">Starting deployment…</span>
+    </div>
+
+    <div class="url-card" id="url-card">
+      <div class="url-lbl"><i class="fa-solid fa-circle-check"></i>Your website is live</div>
+      <div class="url-box" id="live-url">—</div>
+      <div class="url-acts">
+        <button type="button" class="u-btn" id="copy-url-btn"><i class="fa-regular fa-copy"></i>Copy Link</button>
+        <a class="u-btn pri" id="open-url" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open Website</a>
+      </div>
+      <div class="url-warn">Copy and save this link now — nothing is stored on Render.</div>
+    </div>
+
+    <button type="button" class="m-foot" id="m-foot" disabled="">Deploying… please wait</button>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+const API_BASE = "https://jxe-glory-v5-u1x0.onrender.com";
+const q = id => document.getElementById(id);
+const CIRC = 389.56;
+const _MODAL_URL_OK = /^https:\/\/[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.modal\.run(?:\/[a-zA-Z0-9._/-]*)?$/i;
+
+let _step = 1;
+let _logoDataUrl = "";
+let _timerInt = null;
+let _pollTimer = null;
+let _startedAt = 0;
+let _liveUrl = "";
+let _deploySucceeded = false;
+let _currentJobId = "";
+let _currentJobToken = "";
+let _isQueued = false;
+let _clientToken = "";
+let _pollFn = null;
+
+async function _refreshSession(){
+  try{
+    const r = await fetch(API_BASE + "/api/creator/session", {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit",
+      cache: "no-store",
+      headers: {"X-Requested-With": "XMLHttpRequest"},
+    });
+    if(!r.ok) return false;
+    const d = await r.json();
+    if(d && d.ok && d.token){
+      _clientToken = String(d.token);
+      return true;
+    }
+  }catch(_){}
+  return false;
+}
+
+function _apiHeaders(extra, jobToken){
+  const h = Object.assign({"X-Requested-With": "XMLHttpRequest"}, extra || {});
+  if(_clientToken) h["X-Client-Token"] = _clientToken;
+  if(jobToken) h["X-Job-Token"] = jobToken;
+  return h;
+}
+
+function _fmtEta(sec){
+  const s = Math.max(0, Number(sec || 0));
+  if(!s) return "";
+  if(s < 60) return "~" + Math.ceil(s) + "s";
+  const m = Math.round(s / 60);
+  if(m < 60) return "~" + m + "m";
+  const hr = Math.floor(m / 60);
+  const rem = m % 60;
+  return "~" + hr + "h" + (rem ? " " + rem + "m" : "");
+}
+
+function toast(msg, type="info"){
+  const w = q("toast-wrap");
+  if(!w) return;
+  while(w.children.length >= 3) w.firstElementChild.remove();
+  const t = document.createElement("div");
+  const safe = (type==="success"||type==="error") ? type : "info";
+  t.className = "toast " + safe;
+  const ic = document.createElement("i");
+  ic.className = safe==="success" ? "fa-solid fa-circle-check" : (safe==="error" ? "fa-solid fa-circle-exclamation" : "fa-solid fa-circle-info");
+  const sp = document.createElement("span");
+  sp.textContent = String(msg||"");
+  t.appendChild(ic); t.appendChild(sp); w.appendChild(t);
+  setTimeout(()=>{ t.classList.add("out"); setTimeout(()=>t.remove(), 220); }, 2800);
+}
+
+function setMsg(id, text, cls){
+  const el = q(id);
+  if(!el) return;
+  el.className = "g-msg" + (cls ? " " + cls : "");
+  const iconCls = cls==="ok" ? "fa-solid fa-circle-check" : (cls==="err" ? "fa-solid fa-triangle-exclamation" : (cls==="gold" ? "fa-solid fa-circle-check" : "fa-solid fa-circle-info"));
+  el.textContent = "";
+  const ic = document.createElement("i");
+  ic.className = iconCls;
+  el.appendChild(ic);
+  const sp = document.createElement("span");
+  sp.textContent = text;
+  el.appendChild(sp);
+}
+
+function setStep(n, back){
+  _step = n;
+  for(let i = 1; i <= 4; i++){
+    const s = q("gs" + i);
+    if(!s) continue;
+    s.hidden = (i !== n);
+    s.classList.toggle("back", !!back);
+  }
+  [...q("gProg").children].forEach((dot, i) => {
+    dot.className = (i + 1 < n) ? "done" : (i + 1 === n ? "on" : "");
+  });
+  setTimeout(() => {
+    if(n === 1) q("brand-name").focus();
+    else if(n === 3) q("site-password").focus();
+    else if(n === 4) q("modal-token").focus();
+  }, 60);
+}
+
+function syncName(){
+  const raw = q("brand-name").value || "";
+  const trimmed = raw.trim();
+  q("gCnt").textContent = raw.length + "/32";
+  const pn = q("gPn");
+  pn.textContent = trimmed || "Your site name";
+  pn.classList.toggle("ph", !trimmed);
+  q("gNext1").disabled = !trimmed;
+  q("gf1").classList.remove("bad");
+  if(trimmed) setMsg("gm1", "Replaces AURA FFX with \"" + trimmed + "\"", "gold");
+  else setMsg("gm1", "Enter at least 1 character to continue", "");
+}
+q("brand-name").addEventListener("input", syncName);
+q("brand-name").addEventListener("keydown", e => {
+  if(e.key === "Enter"){ e.preventDefault(); if(q("brand-name").value.trim()) setStep(2, false); }
+});
+q("gNext1").addEventListener("click", () => {
+  if(!q("brand-name").value.trim()){ q("gf1").classList.add("bad"); return; }
+  setStep(2, false);
+});
+
+function _compressLogoToDataUrl(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read selected image."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Invalid image file."));
+      img.onload = () => {
+        try{
+          const maxDim = 384;
+          let w = img.naturalWidth || img.width || 384;
+          let h = img.naturalHeight || img.height || 384;
+          if(w > maxDim || h > maxDim){
+            const scale = maxDim / Math.max(w, h);
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        }catch(_){
+          resolve(typeof reader.result === "string" ? reader.result : "");
+        }
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleLogoSelect(input){
+  const f = input && input.files && input.files[0];
+  if(!f){ clearLogo(); return; }
+  const box = q("upload-box");
+  box.classList.remove("bad");
+  if(!/^image\/(png|jpeg|webp)$/i.test(f.type || "") && !/\.(png|jpe?g|webp)$/i.test(f.name || "")){
+    box.classList.add("bad");
+    setMsg("gm2", "Please pick a PNG, JPG, or WEBP image.", "err");
+    input.value = "";
+    return;
+  }
+  if(f.size > 4 * 1024 * 1024){
+    box.classList.add("bad");
+    setMsg("gm2", "Logo must be 4 MB or smaller.", "err");
+    input.value = "";
+    return;
+  }
+  try{
+    const durl = await _compressLogoToDataUrl(f);
+    _logoDataUrl = durl;
+    const kb = Math.max(1, Math.round((durl.length * 0.75) / 1024));
+    q("up-thumb").src = durl;
+    q("gPvImg").src = durl;
+    q("gLogo").classList.add("has");
+    box.classList.add("has");
+    q("upload-title").textContent = (f.name || "Logo selected").length > 28 ? f.name.slice(0, 25) + "…" : (f.name || "Logo selected");
+    q("upload-sub").textContent = kb + " KB (optimized) · Tap to change";
+    q("gRmRow").hidden = false;
+    q("gNext2Txt").textContent = "Next";
+    setMsg("gm2", "Logo ready for Login & Dashboard topbar (" + kb + " KB).", "ok");
+  }catch(ex){
+    _logoDataUrl = "";
+    input.value = "";
+    box.classList.add("bad");
+    setMsg("gm2", ex.message || "Could not load image.", "err");
+  }
+}
+
+function clearLogo(){
+  const inp = q("logo-file");
+  if(inp) inp.value = "";
+  _logoDataUrl = "";
+  q("upload-box").classList.remove("has", "bad");
+  q("gLogo").classList.remove("has");
+  q("gPvImg").removeAttribute("src");
+  q("up-thumb").removeAttribute("src");
+  q("upload-title").textContent = "Tap to upload picture";
+  q("upload-sub").textContent = "PNG, JPG or WEBP · max 4 MB";
+  q("gRmRow").hidden = true;
+  q("gNext2Txt").textContent = "Skip & Next";
+  setMsg("gm2", "Optional · optimized automatically for fast upload", "");
+}
+
+const upBox = q("upload-box");
+["dragenter", "dragover"].forEach(ev => upBox.addEventListener(ev, e => { e.preventDefault(); upBox.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => upBox.addEventListener(ev, e => { e.preventDefault(); upBox.classList.remove("over"); }));
+upBox.addEventListener("drop", e => {
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f){
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    q("logo-file").files = dt.files;
+    handleLogoSelect(q("logo-file"));
+  }
+});
+q("gBack2").addEventListener("click", () => setStep(1, true));
+q("gNext2").addEventListener("click", () => setStep(3, false));
+
+function togglePw(){
+  const inp = q("site-password");
+  const btn = q("pw-eye");
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  btn.textContent = "";
+  const ic = document.createElement("i");
+  ic.className = show ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+  btn.appendChild(ic);
+}
+function syncPw(){
+  const pw = (q("site-password").value || "").trim();
+  const ok = pw.length >= 4 && pw.length <= 128;
+  q("gNext3").disabled = !ok;
+  q("gf3").classList.toggle("bad", pw.length > 0 && pw.length < 4);
+  if(ok) setMsg("gm3", "Password ready · encrypted in Modal secret only", "ok");
+  else if(pw.length > 0) setMsg("gm3", "Enter at least 4 characters (" + pw.length + "/4)", "err");
+  else setMsg("gm3", "Never saved on Render · injected securely into Modal", "");
+}
+q("site-password").addEventListener("input", syncPw);
+q("site-password").addEventListener("keydown", e => {
+  if(e.key === "Enter"){ e.preventDefault(); if(!q("gNext3").disabled) setStep(4, false); }
+});
+q("gBack3").addEventListener("click", () => setStep(2, true));
+q("gNext3").addEventListener("click", () => {
+  const pw = (q("site-password").value || "").trim();
+  if(pw.length < 4){ q("gf3").classList.add("bad"); return; }
+  setStep(4, false);
+});
+
+function detectToken(){
+  const raw = (q("modal-token").value || "").trim();
+  const wrap = q("gf4");
+  if(!raw){
+    wrap.classList.remove("bad");
+    q("deploy-btn").disabled = true;
+    setMsg("gm4", "Passed strictly in memory during deploy only", "");
+    return false;
+  }
+  const hasId = /(?:--token-id|MODAL_TOKEN_ID)[\s=]+["']?[A-Za-z0-9._-]{10,}|\bak-[A-Za-z0-9._-]{8,}/.test(raw);
+  const hasSec = /(?:--token-secret|MODAL_TOKEN_SECRET)[\s=]+["']?[A-Za-z0-9._-]{10,}|\bas-[A-Za-z0-9._-]{8,}/.test(raw);
+  const valid = hasId && hasSec;
+  wrap.classList.toggle("bad", !valid);
+  q("deploy-btn").disabled = !valid;
+  if(valid) setMsg("gm4", "Token ID + Secret detected · Ready to deploy", "ok");
+  else setMsg("gm4", "Paste the full command containing both ak-... and as-...", "err");
+  return valid;
+}
+q("modal-token").addEventListener("input", detectToken);
+q("gBack4").addEventListener("click", () => setStep(3, true));
+q("deploy-btn").addEventListener("click", startDeploy);
+
+function _setQueueState(pos, activeCnt, brand, waitingCnt, etaSec){
+  const st = q("m-stage");
+  st.classList.remove("done", "err");
+  st.classList.add("queued");
+  q("m-arc").style.strokeDashoffset = "0";
+  q("m-pct").textContent = "#" + pos;
+  q("m-step-lbl").textContent = waitingCnt > 0 ? ("OF " + (waitingCnt + (activeCnt || 0))) : "IN QUEUE";
+  q("m-ey").textContent = "WAITING IN QUEUE";
+  q("m-title").textContent = "You're #" + pos + " in line";
+  q("m-icon").className = "fa-solid fa-hourglass-half";
+  for(let i = 1; i <= 4; i++) q("sp-" + i).className = "sp";
+  q("m-live").className = "live-line queued";
+  q("m-spin").style.display = "block";
+  const ahead = Math.max(1, pos - 1);
+  const etaTxt = _fmtEta(etaSec);
+  q("m-stage-txt").textContent = ahead + " ahead · " + (activeCnt || 0) + " deploying now" + (etaTxt ? " · " + etaTxt + " wait" : "") + " · auto-starts";
+  q("m-close").disabled = false;
+  q("m-foot").disabled = false;
+  q("m-foot").textContent = "Leave Queue";
+}
+
+function _setProgress(step, pct, stageTxt, isDone, isErr){
+  const st = q("m-stage");
+  st.classList.remove("queued");
+  st.classList.toggle("done", Boolean(isDone && !isErr));
+  st.classList.toggle("err", Boolean(isErr));
+  const clamped = Math.max(0, Math.min(100, Number(pct || 0)));
+  q("m-arc").style.strokeDashoffset = (CIRC * (1 - clamped / 100)).toFixed(2);
+  q("m-pct").textContent = isErr ? "!" : (clamped + "%");
+  q("m-step-lbl").textContent = isErr ? "FAILED" : (isDone ? "LIVE" : ("STEP " + Math.min(4, Math.max(1, step)) + "/4"));
+  for(let i = 1; i <= 4; i++){
+    const el = q("sp-" + i);
+    el.className = "sp" + ((isDone && !isErr) || i < step ? " done" : (i === step && !isErr ? " active" : ""));
+  }
+  q("m-live").className = "live-line" + (isErr ? " err" : "");
+  q("m-spin").style.display = (isDone || isErr) ? "none" : "block";
+  q("m-stage-txt").textContent = stageTxt || "";
+}
+
+function _stopPolling(){
+  if(_pollTimer){ clearTimeout(_pollTimer); _pollTimer = null; }
+}
+
+function closeModal(){
+  if(_isQueued && _currentJobId){
+    const cancelId = _currentJobId;
+    const cancelTok = _currentJobToken;
+    _isQueued = false;
+    _currentJobId = "";
+    _currentJobToken = "";
+    _pollFn = null;
+    fetch(API_BASE + "/api/creator/cancel/" + encodeURIComponent(cancelId), {
+      method: "POST",
+      mode: "cors",
+      credentials: "omit",
+      headers: _apiHeaders({}, cancelTok),
+    }).catch(() => {});
+    toast("Left deployment queue", "info");
+  } else {
+    _pollFn = null;
+  }
+  if(_timerInt){ clearInterval(_timerInt); _timerInt = null; }
+  _stopPolling();
+  const m = q("deploy-modal");
+  m.classList.remove("active");
+  m.setAttribute("aria-hidden", "true");
+  if(_deploySucceeded){
+    _deploySucceeded = false;
+    q("brand-name").value = "";
+    q("site-password").value = "";
+    q("modal-token").value = "";
+    clearLogo();
+    syncName();
+    syncPw();
+    detectToken();
+    setStep(1, true);
+  } else {
+    detectToken();
+  }
+}
+
+async function copyUrl(){
+  if(!_liveUrl) return;
+  let ok = false;
+  try{ if(navigator.clipboard){ await navigator.clipboard.writeText(_liveUrl); ok = true; } }catch(_){}
+  if(!ok){
+    const ta = document.createElement("textarea");
+    ta.value = _liveUrl; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ ok = document.execCommand("copy"); }catch(_){}
+    ta.remove();
+  }
+  toast(ok ? "Website link copied!" : "Copy manually from the box", ok ? "success" : "error");
+}
+
+async function startDeploy(){
+  const brand = (q("brand-name").value || "").trim();
+  const pw = (q("site-password").value || "").trim();
+  const tok = (q("modal-token").value || "").trim();
+  if(!brand){ setStep(1, true); toast("Enter your website name", "error"); return; }
+  if(pw.length < 4){ setStep(3, true); toast("Password must be at least 4 characters", "error"); return; }
+  if(!detectToken()){ toast("Paste a valid Modal.com API token command", "error"); return; }
+
+  _liveUrl = "";
+  _deploySucceeded = false;
+  q("deploy-btn").disabled = true;
+  q("url-card").classList.remove("show");
+  q("m-close").disabled = true;
+  q("m-foot").disabled = true;
+  q("m-foot").textContent = "Deploying… please wait";
+  q("m-title").textContent = "Deploying " + brand;
+  q("m-ey").textContent = "MODAL DEPLOYMENT";
+  q("m-icon").className = "fa-solid fa-rocket";
+  q("m-elapsed").textContent = "0:00";
+  _setProgress(1, 8, "Connecting securely…", false, false);
+
+  const modal = q("deploy-modal");
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+
+  _startedAt = Date.now();
+  if(_timerInt) clearInterval(_timerInt);
+  _timerInt = setInterval(() => {
+    const sec = Math.max(0, Math.floor((Date.now() - _startedAt) / 1000));
+    q("m-elapsed").textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }, 500);
+
+  const payloadObj = {
+    brand_name: brand,
+    site_password: pw,
+    modal_token: tok,
+    logo_data_url: _logoDataUrl || ""
+  };
+
+  async function _postDeploy(){
+    if(!_clientToken){
+      const okSess = await _refreshSession();
+      if(!okSess) throw new Error("External deploy server is offline or does not allow requests from this domain. Connect your own backend or check Telegram (@DevSohanAura).");
+    }
+    let lastEx = null;
+    let sessRetried = false;
+    for(let attempt = 0; attempt < 4; attempt++){
+      try{
+        const resp = await fetch(API_BASE + "/api/creator/deploy", {
+          method: "POST",
+          mode: "cors",
+          credentials: "omit",
+          headers: _apiHeaders({"Content-Type": "application/json"}),
+          body: JSON.stringify(payloadObj),
+        });
+        const rawTxt = await resp.text();
+        let data = null;
+        try{ data = JSON.parse(rawTxt); }catch(_){}
+        if(resp.status === 403 && data && data.code === "SESSION_EXPIRED" && !sessRetried){
+          sessRetried = true;
+          if(await _refreshSession()) continue;
+        }
+        if(resp.status === 503 && attempt < 3){
+          const ra = parseInt(resp.headers.get("Retry-After") || "2", 10);
+          const waitMs = Math.min(8000, Math.max(1200, (isNaN(ra) ? 2 : ra) * 1000)) + Math.floor(Math.random() * 600);
+          q("m-stage-txt").textContent = "High traffic — retrying automatically…";
+          await new Promise(res => setTimeout(res, waitMs));
+          continue;
+        }
+        if(!data) throw new Error("Server returned HTTP " + resp.status);
+        return data;
+      }catch(ex){
+        lastEx = ex;
+        if(attempt < 2) await new Promise(res => setTimeout(res, 900 + Math.floor(Math.random() * 500)));
+      }
+    }
+    throw lastEx || new Error("Connection failed");
+  }
+
+  try{
+    const d = await _postDeploy();
+    if(!d.ok){
+      _setProgress(1, 100, d.error || "Could not start deployment", false, true);
+      q("m-close").disabled = false;
+      q("m-foot").disabled = false;
+      q("m-foot").textContent = "Close & Fix Input";
+      clearInterval(_timerInt);
+      return;
+    }
+    q("modal-token").value = "";
+    q("site-password").value = "";
+    detectToken();
+
+    const jobId = d.job_id;
+    const jobTok = String(d.job_token || "");
+    _currentJobId = jobId;
+    _currentJobToken = jobTok;
+    _isQueued = Boolean(d.queued && d.queue_pos > 0);
+    if(_isQueued){
+      _setQueueState(d.queue_pos, d.active_count || 0, brand, d.waiting_count || 0, d.eta_sec || 0);
+    }
+
+    let _wasQueued = _isQueued;
+    let _sessPollRetried = false;
+    const scheduleNext = (ms) => {
+      _stopPolling();
+      const mult = document.hidden ? 2 : 1;
+      _pollTimer = setTimeout(poll, ms * mult);
+    };
+
+    const poll = async () => {
+      if(_currentJobId !== jobId) return;
+      let nextDelay = 1600;
+      try{
+        const sr = await fetch(API_BASE + "/api/creator/status/" + encodeURIComponent(jobId), {
+          method: "GET",
+          mode: "cors",
+          credentials: "omit",
+          cache: "no-store",
+          headers: _apiHeaders({}, jobTok),
+        });
+        if(sr.status === 429 || sr.status === 503 || sr.status === 502 || sr.status === 504){
+          const ra = parseInt(sr.headers.get("Retry-After") || "4", 10);
+          nextDelay = Math.min(25000, Math.max(2500, (isNaN(ra) ? 4 : ra) * 1000)) + Math.floor(Math.random() * 1200);
+          scheduleNext(nextDelay);
+          return;
+        }
+        const sd = await sr.json();
+        if(sr.status === 403 && sd && sd.code === "SESSION_EXPIRED" && !_sessPollRetried){
+          _sessPollRetried = true;
+          await _refreshSession();
+          scheduleNext(600);
+          return;
+        }
+        if(!sd.ok){
+          _isQueued = false; _currentJobId = ""; _currentJobToken = ""; _pollFn = null;
+          _stopPolling(); clearInterval(_timerInt);
+          _setProgress(1, 100, sd.error || "Deployment status lost", false, true);
+          q("m-close").disabled = false;
+          q("m-foot").disabled = false;
+          q("m-foot").textContent = "Close";
+          return;
+        }
+        _sessPollRetried = false;
+        if(sd.done){
+          _isQueued = false; _currentJobId = ""; _currentJobToken = ""; _pollFn = null;
+          _stopPolling(); clearInterval(_timerInt);
+          q("m-close").disabled = false;
+          q("m-foot").disabled = false;
+          if(sd.error){
+            _setProgress(sd.step || 3, sd.pct || 100, sd.error, false, true);
+            q("m-title").textContent = "Deployment failed";
+            q("m-foot").textContent = "Close & Try Again";
+            toast("Deployment failed", "error");
+          } else {
+            const candidateUrl = String(sd.url || "").trim();
+            if(!_MODAL_URL_OK.test(candidateUrl)){
+              _setProgress(4, 100, "Invalid deployment URL received.", false, true);
+              q("m-title").textContent = "Verification error";
+              q("m-foot").textContent = "Close";
+              return;
+            }
+            _liveUrl = candidateUrl;
+            _deploySucceeded = true;
+            _setProgress(4, 100, "Your website is live on Modal.com!", true, false);
+            q("m-title").textContent = (sd.brand_name || brand) + " is Live";
+            q("m-ey").textContent = "READY TO USE";
+            q("m-icon").className = "fa-solid fa-circle-check";
+            q("live-url").textContent = _liveUrl;
+            q("open-url").href = _liveUrl;
+            q("url-card").classList.add("show");
+            q("m-foot").textContent = "Create Another Website";
+            toast("Website deployed successfully!", "success");
+          }
+          return;
+        }
+        if(sd.queued && sd.queue_pos > 0){
+          _isQueued = true;
+          _wasQueued = true;
+          _setQueueState(sd.queue_pos, sd.active_count || 0, brand, sd.waiting_count || 0, sd.eta_sec || 0);
+          const srvMs = Number(sd.poll_ms || 0);
+          if(srvMs >= 1000) nextDelay = srvMs + Math.floor(Math.random() * Math.min(2000, Math.max(300, Math.floor(srvMs * 0.15))));
+          else if(sd.queue_pos > 200) nextDelay = 14000 + Math.floor(Math.random() * 2000);
+          else if(sd.queue_pos > 50) nextDelay = 8000 + Math.floor(Math.random() * 1500);
+          else if(sd.queue_pos > 10) nextDelay = 4500 + Math.floor(Math.random() * 800);
+          else nextDelay = 2500 + Math.floor(Math.random() * 400);
+        } else {
+          if(_wasQueued){
+            _wasQueued = false;
+            _isQueued = false;
+            _startedAt = Date.now();
+            q("m-elapsed").textContent = "0:00";
+            q("m-ey").textContent = "MODAL DEPLOYMENT";
+            q("m-title").textContent = "Deploying " + brand;
+            q("m-icon").className = "fa-solid fa-rocket";
+            q("m-close").disabled = true;
+            q("m-foot").disabled = true;
+            q("m-foot").textContent = "Deploying… please wait";
+            toast("It's your turn! Deployment started.", "info");
+          }
+          _setProgress(sd.step || 2, sd.pct || 25, sd.stage || "Deploying…", false, false);
+          nextDelay = Number(sd.poll_ms || 1500);
+        }
+      }catch(_){
+        nextDelay = _isQueued ? (6000 + Math.floor(Math.random() * 2000)) : 2600;
+      }
+      scheduleNext(nextDelay);
+    };
+    _pollFn = poll;
+    scheduleNext(_isQueued ? (Number(d.poll_ms || 2500)) : 700);
+  }catch(err){
+    clearInterval(_timerInt);
+    const reason = (err && err.message) ? ("Network error: " + err.message) : "Network error while contacting server.";
+    _setProgress(1, 100, reason, false, true);
+    q("m-close").disabled = false;
+    q("m-foot").disabled = false;
+    q("m-foot").textContent = "Close & Retry";
+  }
+}
+
+q("creator-form").addEventListener("submit", e => e.preventDefault());
+q("logo-file").addEventListener("change", e => handleLogoSelect(e.target));
+q("logo-rm-btn").addEventListener("click", clearLogo);
+q("pw-eye").addEventListener("click", togglePw);
+q("m-close").addEventListener("click", closeModal);
+q("m-foot").addEventListener("click", closeModal);
+q("copy-url-btn").addEventListener("click", copyUrl);
+document.addEventListener("visibilitychange", () => {
+  if(!document.hidden && _currentJobId && _pollFn){
+    _stopPolling();
+    _pollTimer = setTimeout(_pollFn, 250);
+  }
+});
+_refreshSession();
+setTimeout(() => q("brand-name").focus(), 120);
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2f22d53621574b0f9fa72e49d8caf091&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"></script>
+
+
+</body></html>

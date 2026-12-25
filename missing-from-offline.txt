@@ -1,0 +1,154 @@
+1. https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/FFX%20bot%201.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap
+
+2. https://cdn.tailwindcss.com/
+   Page  : http://127.0.0.1:45065/version%20html/FFX%206.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://cdn.tailwindcss.com/
+
+3. https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+   Page  : http://127.0.0.1:45065/version%20html/FFX%209.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+
+4. https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;600;700;800&family=Orbitron:wght@500;600;700;900&display=swap
+   Page  : http://127.0.0.1:45065/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;600;700;800&family=Orbitron:wght@500;600;700;900&display=swap
+
+5. https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap
+   Page  : http://127.0.0.1:45065/_external/t.me/auraffxofficial/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap
+
+6. https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap
+   Page  : http://127.0.0.1:45065/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap
+
+7. https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/FFX%205.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap
+
+8. https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/FFX%204.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap
+
+9. https://www.dropbox.com/scl/fi/a99tr3805ezd3e91u8u8z/AURA.mp4?rlkey=81ens1m59b7wsn7zzw0b33x5o&st=z31nzxh6&raw=1
+   Page  : http://127.0.0.1:45065/version%20html/FFX%204.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://www.dropbox.com/scl/fi/a99tr3805ezd3e91u8u8z/AURA.mp4?rlkey=81ens1m59b7wsn7zzw0b33x5o&st=z31nzxh6&raw=1
+
+10. https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/custom%20apk%201.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap
+
+11. https://ffxbot-yashds.hf.space/api/handshake
+   Page  : http://127.0.0.1:45065/version%20html/custom%20apk%201.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://ffxbot-yashds.hf.space/api/handshake
+
+12. https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&family=Hind+Siliguri:wght@500;600;700&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/FFX%20Bot%202.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&family=Hind+Siliguri:wght@500;600;700&display=swap
+
+13. https://i.ibb.co/Y7gMZXkq/1000007326.webp
+   Page  : http://127.0.0.1:45065/version%20html/FFX%20Bot%202.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://i.ibb.co/Y7gMZXkq/1000007326.webp
+
+14. https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/FFX%203.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap
+
+15. https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css
+   Page  : http://127.0.0.1:45065/version%20html/FFX%203.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css
+
+16. https://i.postimg.cc/Zn16VgjT/1000009952.jpg
+   Page  : http://127.0.0.1:45065/version%20html/FFX%203.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://i.postimg.cc/Zn16VgjT/1000009952.jpg
+
+17. https://api.gameskinbo.com/api/usage
+   Page  : http://127.0.0.1:45065/version%20html/FFX%203.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://api.gameskinbo.com/api/usage
+
+18. https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/FFX%206.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap
+
+19. https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200
+   Page  : http://127.0.0.1:45065/version%20html/FFX%206.5/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200
+
+20. https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;500;600;700;800;900&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/ffxh/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;500;600;700;800;900&display=swap
+
+21. https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css
+   Page  : http://127.0.0.1:45065/version%20html/ffxh/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css
+
+22. https://i.ibb.co/5xzPskBr/1000005589.jpg
+   Page  : http://127.0.0.1:45065/version%20html/ffxh/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://i.ibb.co/5xzPskBr/1000005589.jpg
+
+23. https://auraffx.bond/api/user
+   Page  : http://127.0.0.1:45065/version%20html/ffxh/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://auraffx.bond/api/user
+
+24. https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/FFX%204.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap
+
+25. https://i.postimg.cc/LXqvsgZL/1000020888.jpg
+   Page  : http://127.0.0.1:45065/version%20html/FFX%204.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://i.postimg.cc/LXqvsgZL/1000020888.jpg
+
+26. https://cdn.tailwindcss.com/?plugins=forms,container-queries
+   Page  : http://127.0.0.1:45065/version%20html/FFX%207.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://cdn.tailwindcss.com/?plugins=forms,container-queries
+
+27. https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css
+   Page  : http://127.0.0.1:45065/version%20html/FFX%207.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css
+
+28. https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/FFX%207.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap
+
+29. https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg
+   Page  : http://127.0.0.1:45065/version%20html/FFX%207.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg
+
+30. https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js
+   Page  : http://127.0.0.1:45065/version%20html/FFX%204.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js
+
+31. https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap
+   Page  : http://127.0.0.1:45065/version%20html/FFX%209.0/index.html
+   Reason: External un-rewritten request triggered offline
+   Remote: https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap

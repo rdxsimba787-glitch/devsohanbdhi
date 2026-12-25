@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en" class="lite"><head><script data-sitesaver-shim="true" data-sitesaver-prefix="../../" src="../../offline-shim.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Dev Sohan — free API keys and endpoints.">
+    <meta name="robots" content="index, follow">
+    <title>API | Dev Sohan</title>
+    <style>html,body{background:#000;margin:0}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Inter:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+
+    <script>
+        /* Same "lite" detection as the main site: weak phones get cheaper paint only */
+        (function () {
+            try {
+                var n = navigator, c = n.connection || {};
+                var weak = (n.deviceMemory && n.deviceMemory <= 4) ||
+                           (n.hardwareConcurrency && n.hardwareConcurrency <= 4) ||
+                           c.saveData === true || /2g/.test(c.effectiveType || '');
+                if (weak) document.documentElement.classList.add('lite');
+            } catch (e) {}
+        })();
+    </script>
+
+    <style>
+        :root {
+            --ice: #B4C0FF;
+            --blue: #4C6FFF;
+            --navy: #14246b;
+            --glow-rgb: 76, 111, 255;
+            --text-muted: rgba(255, 255, 255, 0.6);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { background: #05070f; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background: #05070f; color: #fff;
+            min-height: 100vh; min-height: 100dvh;
+            display: flex; flex-direction: column; overflow-x: hidden; position: relative;
+        }
+
+        /* Background: dark navy + particles + grid */
+        .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #05070f; }
+        .bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        .bg-dim { position: absolute; inset: 0; background: rgba(5, 8, 22, 0.35); }
+        .bg-glow { position: absolute; inset: 0; background: radial-gradient(70% 45% at 20% 18%, rgba(40, 70, 200, 0.28), transparent 70%), linear-gradient(180deg, rgba(10,20,60,0.55), transparent 55%); }
+        .bg-grid {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 4rem 4rem;
+        }
+
+        /* Top bar */
+        .topbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 12px;
+            background: linear-gradient(180deg, rgba(16, 28, 82, 0.95), rgba(9, 16, 48, 0.95));
+            border-bottom: 1px solid rgba(70, 105, 220, 0.7);
+            box-shadow: 0 6px 24px rgba(40, 80, 220, 0.25);
+            -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+        .logo-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.9); box-shadow: 0 0 8px rgba(var(--glow-rgb), 0.45); }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.05; }
+        .brand-row { display: flex; align-items: center; gap: 4px; }
+        .verified { display: inline-flex; align-items: center; }
+        .verified svg { width: 16px; height: 16px; flex-shrink: 0; fill: #00F2FE; filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.9)); }
+        .brand-name { text-shadow: 0 1px 8px rgba(0,0,0,0.8); font-weight: 900; font-size: 1.05rem; letter-spacing: -0.01em; white-space: nowrap; }
+        .brand-tagline { font-weight: 700; font-size: 0.54rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--ice); white-space: nowrap; margin-top: 2px; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 7px 14px 7px 10px; border-radius: 999px;
+            color: #fff; text-decoration: none; font-size: 0.78rem; font-weight: 600;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3), inset 0 1px 1.5px rgba(255,255,255,0.25);
+            -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+            transition: background 0.3s ease, transform 0.2s ease; -webkit-tap-highlight-color: transparent;
+        }
+        .back-link svg { transition: transform 0.3s ease; }
+        .back-link:hover { background: rgba(255,255,255,0.14); }
+        .back-link:hover svg { transform: translateX(-3px); }
+        .back-link:active { transform: scale(0.95); }
+        .back-link:focus-visible, .api-copy-btn:focus-visible, .logo:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+
+        /* Main */
+        main { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; align-items: center; padding: calc(env(safe-area-inset-top, 0px) + 100px) 5% 2rem; }
+
+        /* Title: same as the home hero (light weight, white to ice-blue) */
+        .page-head { text-align: center; width: 100%; margin-bottom: 2rem; }
+        .page-title {
+            font-weight: 300; font-size: clamp(3rem, 13vw, 5.2rem);
+            line-height: 1; letter-spacing: -0.045em;
+            background: linear-gradient(to bottom, #fff 0%, #fff 45%, var(--ice) 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .page-sub {
+            margin-top: 0.7rem;
+            font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400;
+            font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+            background: linear-gradient(90deg, #D4DBFF, var(--ice), #7C93FF);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* Glass panel */
+        .api-panel {
+            width: 100%; max-width: 560px; border-radius: 24px; padding: 1rem;
+            background: rgba(18,22,38,0.65);
+            border: 1px solid rgba(255,255,255,0.14);
+            -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            box-shadow: 0 20px 50px rgba(0, 8, 40, 0.6), 0 0 22px rgba(var(--glow-rgb), 0.18), inset 0 1px 1.5px rgba(255,255,255,0.3);
+        }
+        .api-list { display: flex; flex-direction: column; }
+        .api-item {
+            border-radius: 16px; padding: 0.9rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+        .api-item:hover { border-color: rgba(var(--glow-rgb), 0.55); background: rgba(255,255,255,0.09); }
+        .api-item-head { display: flex; align-items: center; gap: 10px; }
+
+        .api-logo { flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; }
+        .api-emblem { position: relative; width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .api-emblem svg { width: 100%; height: 100%; position: relative; z-index: 2; filter: drop-shadow(0 0 6px rgba(var(--glow-rgb), 0.55)); }
+        .api-emblem-ring { position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid var(--blue); opacity: 0; animation: apiLgPulse 2.6s ease-out infinite; }
+        .api-logo-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; line-height: 1; }
+        .api-logo-top { font-weight: 700; font-size: 0.58rem; letter-spacing: 2.2px; color: var(--ice); white-space: nowrap; }
+        .api-logo-main { font-weight: 800; font-size: 0.95rem; letter-spacing: -0.01em; white-space: nowrap; color: #fff; }
+        .api-logo-main b { font-weight: 800; color: var(--ice); }
+        @keyframes apiLgPulse { 0% { opacity: 0.55; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.35); } }
+
+        /* Copy button: glass pill, turns white on hover (like the home CTA) */
+        .api-copy-btn {
+            position: relative; overflow: hidden; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+            height: 40px; min-width: 94px; padding: 0 16px;
+            border-radius: 999px; cursor: pointer;
+            font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 700;
+            color: #fff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.35);
+            transition: transform 0.2s ease, background 0.3s ease, color 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .api-copy-btn:hover, .api-copy-btn.copied { color: var(--navy); background: #fff; }
+        .api-copy-btn:hover { transform: translateY(-2px); }
+        .api-copy-btn:active { transform: scale(0.94); }
+        .api-copy-btn.copied { transform: none; }
+        .api-copy-btn .ic-check { display: none; }
+        .api-copy-btn.copied .ic-copy { display: none; }
+        .api-copy-btn.copied .ic-check { display: block; animation: apiCheckPop 0.35s ease-out; }
+        .api-copy-shine { position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); transform: translateX(-160%) skewX(-20deg); animation: cardShine 4s ease-in-out infinite; pointer-events: none; }
+        .api-copy-btn span, .api-copy-btn svg { position: relative; z-index: 1; }
+        @keyframes cardShine { 0%, 55% { transform: translateX(-160%) skewX(-20deg); } 85%, 100% { transform: translateX(330%) skewX(-20deg); } }
+        @keyframes apiCheckPop { 0% { transform: scale(0.3); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+        .api-sep { height: 1px; margin: 0.9rem 6%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); }
+
+        footer { position: relative; z-index: 10; text-align: center; padding: 1.5rem 0 calc(env(safe-area-inset-bottom, 0px) + 2.2rem); color: rgba(255,255,255,0.4); font-size: 0.78rem; letter-spacing: 1px; }
+
+        .rise { opacity: 0; animation: riseIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes riseIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar-track { background: #02040c; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--ice), var(--blue)); border-radius: 10px; }
+
+        @media (min-width: 1024px) {
+            .topbar { padding: 16px 5.2vw; }
+            .logo-img { width: 44px; height: 44px; }
+            .brand-name { font-size: 1.2rem; }
+            .verified svg { width: 18px; height: 18px; }
+            .brand-tagline { font-size: 0.6rem; }
+        }
+        @media (max-width: 480px) {
+            .api-item { padding: 0.75rem; }
+            .api-emblem { width: 38px; height: 38px; }
+            .api-logo { gap: 8px; }
+            .api-logo-top { font-size: 0.5rem; letter-spacing: 1.8px; }
+            .api-logo-main { font-size: 0.78rem; }
+            .api-copy-btn { height: 36px; min-width: 84px; padding: 0 12px; font-size: 0.74rem; }
+        }
+        html.lite .api-panel, html.lite .back-link, html.lite .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+        html.lite .api-panel { background: rgba(14, 18, 34, 0.85); }
+        @media (prefers-reduced-motion: reduce) {
+            .rise { animation: none; opacity: 1; }
+            .api-copy-shine, .api-emblem-ring { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed background: dark navy + glowing particles + grid -->
+    <div class="bg" aria-hidden="true">
+        <canvas id="lightning" width="1440" height="900" style="width: 1440px; height: 900px;"></canvas>
+        <div class="bg-dim"></div>
+        <div class="bg-glow"></div>
+    </div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="topbar rise">
+        <a href="../../index.html" class="logo" title="Dev Sohan">
+            <img decoding="async" src="../../profile.jpg" alt="Dev Sohan" class="logo-img">
+            <div class="logo-text">
+                <span class="brand-row">
+                    <span class="brand-name">Dev Sohan</span>
+                    <span class="verified" title="Verified Creator">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.2 14.2l-3.5-3.5 1.4-1.4 2.1 2.1 5.3-5.3 1.4 1.4-6.7 6.7z"></path></svg>
+                    </span>
+                </span>
+                <span class="brand-tagline">Official Website</span>
+            </div>
+        </a>
+        <a href="../../index.html" class="back-link" aria-label="Back to home">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Home
+        </a>
+    </header>
+
+    <main>
+        <div class="page-head rise" style="animation-delay: 0.1s;">
+            <h1 class="page-title">API Key</h1>
+            <p class="page-sub">All free API coming soon</p>
+        </div>
+
+        <div class="api-panel rise" style="animation-delay: 0.22s;">
+            
+            <div class="api-list">
+
+                <div class="api-item">
+                    <div class="api-item-head">
+                        <div class="api-logo">
+                            <div class="api-emblem">
+                                <span class="api-emblem-ring"></span>
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <defs>
+                                        <linearGradient id="apiLgS" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B4C0FF"></stop><stop offset="1" stop-color="#4C6FFF"></stop></linearGradient>
+                                        <linearGradient id="apiLgF" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B4C0FF" stop-opacity="0.3"></stop><stop offset="1" stop-color="#4C6FFF" stop-opacity="0.1"></stop></linearGradient>
+                                    </defs>
+                                    <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="url(#apiLgF)" stroke="url(#apiLgS)" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                                    <path d="M24 10c1.2 5-4.6 7-4.6 13a6.6 6.6 0 0 0 13.2 0c0-2.8-1.4-4.6-2.4-6.4-.5 1.6-1.4 2.6-2.4 3 .8-3.6-.4-7.4-3.8-9.6z" fill="#fff"></path>
+                                    <path d="M24 37a3.6 3.6 0 0 1-3.6-3.6c0-2 1.8-3 3.6-5.4 1.8 2.4 3.6 3.4 3.6 5.4A3.6 3.6 0 0 1 24 37z" fill="#B4C0FF"></path>
+                                </svg>
+                            </div>
+                            <div class="api-logo-text">
+                                <span class="api-logo-top">FREE FIRE</span>
+                                <span class="api-logo-main">UID CHECKER <b>API</b></span>
+                            </div>
+                        </div>
+                        <button type="button" class="api-copy-btn copied" data-copy-text="https://auraffxserverinfocheckerapi.onrender.com/api/player?uid=8674177274" aria-label="Copy API link">
+                            <i class="api-copy-shine"></i>
+                            <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3" ry="3"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg>
+                            <span>Copied!</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="api-sep"></div>
+
+                <div class="api-item">
+                    <div class="api-item-head">
+                        <div class="api-logo">
+                            <div class="api-emblem">
+                                <span class="api-emblem-ring"></span>
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <defs>
+                                        <linearGradient id="wxLgS" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B4C0FF"></stop><stop offset="1" stop-color="#4C6FFF"></stop></linearGradient>
+                                        <linearGradient id="wxLgF" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B4C0FF" stop-opacity="0.3"></stop><stop offset="1" stop-color="#4C6FFF" stop-opacity="0.1"></stop></linearGradient>
+                                    </defs>
+                                    <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="url(#wxLgF)" stroke="url(#wxLgS)" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                                    <circle cx="30" cy="17.5" r="4.6" fill="#B4C0FF"></circle>
+                                    <path d="M16.5 32.5a5.2 5.2 0 0 1 .6-10.3 6.6 6.6 0 0 1 12.7 1.3 4.5 4.5 0 0 1-.5 9z" fill="#fff"></path>
+                                    <path d="M19 36.2l-1.3 2.6M24 36.2l-1.3 2.6M29 36.2l-1.3 2.6" stroke="#B4C0FF" stroke-width="1.8" stroke-linecap="round"></path>
+                                </svg>
+                            </div>
+                            <div class="api-logo-text">
+                                <span class="api-logo-top">LIVE WEATHER</span>
+                                <span class="api-logo-main">WEATHER <b>API</b></span>
+                            </div>
+                        </div>
+                        <button type="button" class="api-copy-btn copied" data-copy-text="https://api.open-meteo.com/v1/forecast?latitude=23.8103&amp;longitude=90.4125&amp;current=temperature_2m,rain,weather_code,is_day&amp;timezone=auto" aria-label="Copy API link">
+                            <i class="api-copy-shine"></i>
+                            <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3" ry="3"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg>
+                            <span>Copied!</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Dev Sohan. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Copy buttons (same behaviour as before) -->
+    <script>
+        (function () {
+            function fallbackCopy(text) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+                document.body.appendChild(ta);
+                ta.focus(); ta.select(); ta.setSelectionRange(0, 99999);
+                var ok = false;
+                try { ok = document.execCommand('copy'); } catch (err) {}
+                document.body.removeChild(ta);
+                if (!ok) window.prompt('Copy manually:', text);
+            }
+            document.querySelectorAll('.api-copy-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var text = btn.getAttribute('data-copy-text');
+                    if (!text) return;
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+                    } else {
+                        fallbackCopy(text);
+                    }
+                    var label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(function () {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1600);
+                });
+            });
+        })();
+    </script>
+
+    <!-- Falling glowing particles (thin streaks with a glowing dot) -->
+    <script>
+        (function () {
+            var canvas = document.getElementById('lightning');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var lite = document.documentElement.classList.contains('lite');
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var W = 0, H = 0, parts = [];
+
+            function rand(a, b) { return a + Math.random() * (b - a); }
+
+            function make(initial) {
+                var long = Math.random() < 0.55;
+                return {
+                    x: rand(0, W),
+                    y: initial ? rand(-H * 0.2, H) : rand(-120, -10),
+                    len: long ? rand(30, 90) : rand(0, 6),
+                    speed: rand(14, 42),
+                    r: rand(1.4, 3.2),
+                    a: rand(0.55, 1),
+                    c: Math.random() < 0.7 ? '111,140,255' : '255,255,255'
+                };
+            }
+
+            function resize() {
+                W = window.innerWidth; H = window.innerHeight;
+                canvas.width = Math.round(W * dpr);
+                canvas.height = Math.round(H * dpr);
+                canvas.style.width = W + 'px';
+                canvas.style.height = H + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                var count = Math.round(Math.min(34, Math.max(12, W / 26)) * (lite ? 0.6 : 1));
+                parts = [];
+                for (var i = 0; i < count; i++) parts.push(make(true));
+            }
+
+            function draw(p) {
+                if (p.len > 4) {
+                    var g = ctx.createLinearGradient(0, p.y - p.len, 0, p.y);
+                    g.addColorStop(0, 'rgba(' + p.c + ',0)');
+                    g.addColorStop(1, 'rgba(' + p.c + ',' + (p.a * 0.55) + ')');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(p.x - 0.5, p.y - p.len, 1, p.len);
+                }
+                var rg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+                rg.addColorStop(0, 'rgba(' + p.c + ',' + p.a + ')');
+                rg.addColorStop(0.35, 'rgba(90,125,255,' + (p.a * 0.45) + ')');
+                rg.addColorStop(1, 'rgba(90,125,255,0)');
+                ctx.fillStyle = rg;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.2832); ctx.fill();
+                ctx.fillStyle = 'rgba(' + p.c + ',' + p.a + ')';
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.7, 0, 6.2832); ctx.fill();
+            }
+
+            var last = 0, raf = 0;
+            function frame(now) {
+                raf = requestAnimationFrame(frame);
+                var dt = Math.min((now - last) / 1000 || 0.016, 0.05);
+                last = now;
+                ctx.clearRect(0, 0, W, H);
+                for (var i = 0; i < parts.length; i++) {
+                    var p = parts[i];
+                    p.y += p.speed * dt;
+                    if (p.y - p.len > H + 10) parts[i] = p = make(false);
+                    draw(p);
+                }
+            }
+
+            resize();
+            var rt;
+            window.addEventListener('resize', function () {
+                clearTimeout(rt);
+                rt = setTimeout(function () {
+                    // ignore small height changes (phone address bar)
+                    if (Math.abs(window.innerWidth - W) < 2 && Math.abs(window.innerHeight - H) < 120) return;
+                    resize();
+                }, 150);
+            });
+
+            if (reduce) { parts.forEach(draw); return; }
+            raf = requestAnimationFrame(frame);
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) cancelAnimationFrame(raf);
+                else { last = performance.now(); raf = requestAnimationFrame(frame); }
+            });
+        })();
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2f22d53621574b0f9fa72e49d8caf091&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"></script>
+
+
+</body></html>

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel — Dev Sohan</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #05080f;
+        --panel: rgba(13, 20, 34, 0.88);
+        --card: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #5e93ff;
+        --accent-hover: #7aa7ff;
+        --danger: #f87171;
+        --success: #34d399;
+        --text: #f3f6fc;
+        --muted: rgba(226, 234, 248, 0.62);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background:
+          radial-gradient(circle at 15% 15%, rgba(94, 147, 255, 0.16), transparent 40%),
+          radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.1), transparent 40%),
+          var(--bg);
+        color: var(--text);
+      }
+      .hidden { display: none !important; }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        padding: 9px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.86rem;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, transform 0.1s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .btn:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.22); }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary {
+        background: var(--accent);
+        color: #061021;
+        border-color: transparent;
+      }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-danger { color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
+      .btn-danger:hover { background: rgba(248, 113, 113, 0.12); }
+      .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+      input, textarea, select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(3, 7, 15, 0.8);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.9rem;
+        outline: none;
+      }
+      input:focus, textarea:focus, select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(94, 147, 255, 0.18);
+      }
+      label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      /* Login Screen */
+      .login-wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .login-card {
+        width: 100%;
+        max-width: 390px;
+        padding: 32px 28px;
+        border-radius: 20px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(18px);
+      }
+      .login-card h1 {
+        margin: 0 0 6px;
+        font-size: 1.45rem;
+        font-weight: 800;
+      }
+      .login-card p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .error-text {
+        color: var(--danger);
+        font-size: 0.85rem;
+        min-height: 20px;
+        margin: 10px 0 0;
+      }
+      /* Dashboard Layout */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 14px 24px;
+        background: rgba(5, 8, 15, 0.86);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+      .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+      .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .stat-card {
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+      }
+      .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+      .stat-value { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .tab {
+        padding: 9px 16px;
+        border-radius: 10px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+      }
+      .tab.active {
+        background: rgba(94, 147, 255, 0.16);
+        border-color: rgba(94, 147, 255, 0.55);
+        color: var(--text);
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+      }
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .panel-head h2 { margin: 0; font-size: 1.15rem; }
+      .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .search-input { width: 220px; padding: 8px 12px; font-size: 0.85rem; }
+      .item-list { display: flex; flex-direction: column; gap: 10px; }
+      .item-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .item-row.hidden-item { opacity: 0.55; }
+      .item-title { font-weight: 700; font-size: 0.96rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .item-sub { color: var(--muted); font-size: 0.84rem; margin-top: 4px; word-break: break-word; }
+      .item-meta { color: rgba(157, 184, 255, 0.78); font-size: 0.75rem; margin-top: 4px; }
+      .tag {
+        font-size: 0.68rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        background: rgba(52, 211, 153, 0.14);
+        color: var(--success);
+      }
+      .tag.off { background: rgba(248, 113, 113, 0.14); color: var(--danger); }
+      .row-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+      .field-full { grid-column: 1 / -1; }
+      .switch-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+      .switch-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+      .toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 100;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: #0f1b33;
+        border: 1px solid rgba(94, 147, 255, 0.45);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 0.88rem;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      }
+      .toast.error { border-color: rgba(248, 113, 113, 0.6); color: #fecaca; }
+      /* Modal */
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(3, 6, 12, 0.8);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-card {
+        width: 100%;
+        max-width: 500px;
+        background: #0c1322;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-card h3 { margin: 0 0 16px; font-size: 1.15rem; }
+      .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+      .divider { height: 1px; background: var(--border); margin: 22px 0; }
+      @media (max-width: 640px) {
+        .item-row { grid-template-columns: 1fr; }
+        .row-actions { justify-content: flex-start; }
+        .search-input { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Login View -->
+    <div id="loginView" class="login-wrap">
+      <div class="login-card">
+        <h1>Admin Login</h1>
+        <p>Enter your admin password to manage versions, links, and site settings.</p>
+        <form id="loginForm" autocomplete="off">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" type="password" required placeholder="Enter password" autofocus />
+          <div style="margin-top: 16px;">
+            <button id="loginBtn" type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 11px;">
+              Sign In
+            </button>
+          </div>
+          <p id="loginError" class="error-text" role="alert"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboardView" class="hidden">
+      <header class="topbar">
+        <div class="brand">
+          <img src="/assets/brand/avatar-160.jpg" alt="Dev Sohan" />
+          <span>Dev Sohan Admin</span>
+        </div>
+        <div class="top-actions">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn">Open Site</a>
+          <button id="saveAllBtn" type="button" class="btn btn-primary">Save Changes</button>
+          <button id="logoutBtn" type="button" class="btn btn-danger">Logout</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="stats" id="statsGrid"></section>
+
+        <nav class="tabs" aria-label="Admin sections">
+          <button type="button" class="tab active" data-tab="versions">Website Versions</button>
+          <button type="button" class="tab" data-tab="botVersions">Bot Versions</button>
+          <button type="button" class="tab" data-tab="extras">Modals & Links</button>
+          <button type="button" class="tab" data-tab="settings">Site Settings</button>
+        </nav>
+
+        <!-- Website Versions Tab -->
+        <section id="tab-versions" class="panel">
+          <div class="panel-head">
+            <h2>Website Versions</h2>
+            <div class="toolbar">
+              <input id="versionSearch" class="search-input" type="search" placeholder="Search versions..." />
+              <button id="autoRenumberBtn" type="button" class="btn">Auto Renumber</button>
+              <button id="addVersionBtn" type="button" class="btn btn-primary">+ Add Version</button>
+            </div>
+          </div>
+          <div id="versionsList" class="item-list"></div>
+        </section>
+
+        <!-- Bot Versions Tab -->
+        <section id="tab-botVersions" class="panel hidden">
+          <div class="panel-head">
+            <h2>Bot Versions</h2>
+            <div class="toolbar">
+              <button id="addBotVersionBtn" type="button" class="btn btn-primary">+ Add Bot Version</button>
+            </div>
+          </div>
+          <div id="botVersionsList" class="item-list"></div>
+        </section>
+
+        <!-- Extras Tab -->
+        <section id="tab-extras" class="panel hidden">
+          <div class="panel-head">
+            <h2>Security, Custom APK & GitHub Links</h2>
+            <div class="toolbar">
+              <button id="addExtraBtn" type="button" class="btn btn-primary">+ Add Item</button>
+            </div>
+          </div>
+          <div id="extrasList" class="item-list"></div>
+        </section>
+
+        <!-- Settings Tab -->
+        <section id="tab-settings" class="panel hidden">
+          <div class="panel-head">
+            <h2>Site Settings</h2>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="setSiteTitle">Site Title</label>
+              <input id="setSiteTitle" type="text" />
+            </div>
+            <div>
+              <label for="setSiteDesc">Site Description</label>
+              <input id="setSiteDesc" type="text" />
+            </div>
+            <div class="field-full">
+              <div class="switch-row">
+                <input id="setMaintenance" type="checkbox" />
+                <label for="setMaintenance" style="margin: 0; text-transform: none; color: var(--text);">Enable Maintenance Mode</label>
+              </div>
+            </div>
+            <div class="field-full">
+              <label for="setMaintenanceMsg">Maintenance Message</label>
+              <textarea id="setMaintenanceMsg" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h3 style="margin: 0 0 14px; font-size: 1rem;">Telegram Popup</h3>
+          <div class="form-grid">
+            <div class="field-full">
+              <div class="switch-row">
+                <input id="setTgEnabled" type="checkbox" />
+                <label for="setTgEnabled" style="margin: 0; text-transform: none; color: var(--text);">Show Telegram Popup on Site</label>
+              </div>
+            </div>
+            <div>
+              <label for="setTgTitle">Popup Title</label>
+              <input id="setTgTitle" type="text" />
+            </div>
+            <div>
+              <label for="setTgBtn">Button Text</label>
+              <input id="setTgBtn" type="text" />
+            </div>
+            <div class="field-full">
+              <label for="setTgMsg">Popup Message</label>
+              <textarea id="setTgMsg" rows="2"></textarea>
+            </div>
+            <div class="field-full">
+              <label for="setTgUrl">Telegram URL</label>
+              <input id="setTgUrl" type="text" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h3 style="margin: 0 0 14px; font-size: 1rem;">Change Admin Password</h3>
+          <form id="changePasswordForm" class="form-grid" autocomplete="off">
+            <div>
+              <label for="curPw">Current Password</label>
+              <input id="curPw" type="password" required />
+            </div>
+            <div>
+              <label for="newPw">New Password (min 8 chars)</label>
+              <input id="newPw" type="password" required minlength="8" />
+            </div>
+            <div class="field-full" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button type="submit" class="btn">Update Password</button>
+              <span id="pwStatus" style="font-size: 0.85rem; color: var(--muted);"></span>
+            </div>
+          </form>
+
+          <div class="divider"></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div>
+              <div style="font-weight: 700;">Reset Defaults</div>
+              <div style="color: var(--muted); font-size: 0.84rem;">Restore the default 31 clean versions and settings.</div>
+            </div>
+            <button id="resetBtn" type="button" class="btn btn-danger">Reset to Defaults</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3 id="editModalTitle">Edit Item</h3>
+        <form id="editForm">
+          <div class="form-grid">
+            <div id="fieldModalWrap" class="field-full hidden">
+              <label for="editModalSelect">Target Modal</label>
+              <select id="editModalSelect">
+                <option value="securityModal">Security Modal</option>
+                <option value="customApkVersionsModal">Custom APK Modal</option>
+                <option value="githubProjectModal">GitHub Project Modal</option>
+              </select>
+            </div>
+            <div class="field-full">
+              <label for="editLabel">Title / Version Label</label>
+              <input id="editLabel" type="text" required />
+            </div>
+            <div class="field-full">
+              <label for="editDesc">Description</label>
+              <input id="editDesc" type="text" />
+            </div>
+            <div>
+              <label for="editButtonText">Button Text</label>
+              <input id="editButtonText" type="text" value="VIEW" />
+            </div>
+            <div id="fieldDataVersionWrap">
+              <label for="editDataKey">Internal View ID (optional)</label>
+              <input id="editDataKey" type="text" placeholder="e.g. 5.0" />
+            </div>
+            <div class="field-full">
+              <label for="editHref">Link URL (use # to open internal view)</label>
+              <input id="editHref" type="text" placeholder="#" />
+            </div>
+            <div class="field-full">
+              <div class="switch-row">
+                <input id="editVisible" type="checkbox" checked />
+                <label for="editVisible" style="margin: 0; text-transform: none; color: var(--text);">Visible on site</label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="cancelEditBtn" type="button" class="btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Apply</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirmModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+      <div class="modal-card" style="max-width: 400px;">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <p id="confirmMessage" style="color: var(--muted); margin: 0 0 18px; line-height: 1.5;"></p>
+        <div class="modal-actions">
+          <button id="confirmCancelBtn" type="button" class="btn">Cancel</button>
+          <button id="confirmOkBtn" type="button" class="btn btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>
